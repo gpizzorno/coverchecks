@@ -1,0 +1,468 @@
+{
+ "dataset": "email-enron-snap",
+ "n_nodes": 36692,
+ "n_arcs": 367662,
+ "depth": {
+  "runs": 3,
+  "higher_runs": 3
+ },
+ "threshold": 0.1,
+ "coverage": 0.5,
+ "oslom_binary": "oslom_undir",
+ "records": [
+  {
+   "seed": 42,
+   "seconds": 1057.1,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3126,
+     "k_above_floor": 455,
+     "debris_pct": 68.39411388355727,
+     "coverage_pct": 100.0,
+     "max_size": 1303,
+     "median_size": 1,
+     "overlap_pct": 6.832552054943856,
+     "memberships_per_node": 1.085495475853047
+    },
+    {
+     "level": 1,
+     "k": 2115,
+     "k_above_floor": 128,
+     "debris_pct": 87.61229314420804,
+     "coverage_pct": 100.0,
+     "max_size": 3348,
+     "median_size": 1,
+     "overlap_pct": 9.451651586176823,
+     "memberships_per_node": 1.1187179766706639
+    },
+    {
+     "level": 2,
+     "k": 1899,
+     "k_above_floor": 3,
+     "debris_pct": 95.20800421274355,
+     "coverage_pct": 100.0,
+     "max_size": 33119,
+     "median_size": 1,
+     "overlap_pct": 0.010901558922925979,
+     "memberships_per_node": 1.0001090155892292
+    }
+   ]
+  },
+  {
+   "seed": 43,
+   "seconds": 1102.7,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3142,
+     "k_above_floor": 423,
+     "debris_pct": 68.968809675366,
+     "coverage_pct": 100.0,
+     "max_size": 1384,
+     "median_size": 1,
+     "overlap_pct": 6.530033794832661,
+     "memberships_per_node": 1.0828518478142375
+    },
+    {
+     "level": 1,
+     "k": 2085,
+     "k_above_floor": 110,
+     "debris_pct": 88.10551558752998,
+     "coverage_pct": 100.0,
+     "max_size": 3358,
+     "median_size": 1,
+     "overlap_pct": 9.3371852174861,
+     "memberships_per_node": 1.10860678076965
+    },
+    {
+     "level": 2,
+     "k": 1889,
+     "k_above_floor": 4,
+     "debris_pct": 95.18263631551085,
+     "coverage_pct": 100.0,
+     "max_size": 33064,
+     "median_size": 1,
+     "overlap_pct": 0.0054507794614629896,
+     "memberships_per_node": 1.0000545077946146
+    }
+   ]
+  },
+  {
+   "seed": 44,
+   "seconds": 1130.7,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3115,
+     "k_above_floor": 433,
+     "debris_pct": 69.08507223113965,
+     "coverage_pct": 100.0,
+     "max_size": 1362,
+     "median_size": 1,
+     "overlap_pct": 6.194810857952687,
+     "memberships_per_node": 1.0775100839420038
+    },
+    {
+     "level": 1,
+     "k": 2124,
+     "k_above_floor": 135,
+     "debris_pct": 86.95856873822976,
+     "coverage_pct": 100.0,
+     "max_size": 2117,
+     "median_size": 1,
+     "overlap_pct": 11.23133108034449,
+     "memberships_per_node": 1.1296467894908973
+    },
+    {
+     "level": 2,
+     "k": 1896,
+     "k_above_floor": 3,
+     "debris_pct": 95.042194092827,
+     "coverage_pct": 100.0,
+     "max_size": 33127,
+     "median_size": 1,
+     "overlap_pct": 0.010901558922925979,
+     "memberships_per_node": 1.0001090155892292
+    }
+   ]
+  },
+  {
+   "seed": 45,
+   "seconds": 1180.1,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3165,
+     "k_above_floor": 443,
+     "debris_pct": 69.00473933649289,
+     "coverage_pct": 100.0,
+     "max_size": 1237,
+     "median_size": 1,
+     "overlap_pct": 6.5245830153711974,
+     "memberships_per_node": 1.0821432464842473
+    },
+    {
+     "level": 1,
+     "k": 2155,
+     "k_above_floor": 123,
+     "debris_pct": 86.72853828306265,
+     "coverage_pct": 100.0,
+     "max_size": 1923,
+     "median_size": 1,
+     "overlap_pct": 11.277662705766925,
+     "memberships_per_node": 1.1290744576474436
+    },
+    {
+     "level": 2,
+     "k": 1905,
+     "k_above_floor": 4,
+     "debris_pct": 94.85564304461943,
+     "coverage_pct": 100.0,
+     "max_size": 33066,
+     "median_size": 1,
+     "overlap_pct": 0.016352338384388966,
+     "memberships_per_node": 1.000163523383844
+    },
+    {
+     "level": 3,
+     "k": 1904,
+     "k_above_floor": 3,
+     "debris_pct": 94.90546218487394,
+     "coverage_pct": 100.0,
+     "max_size": 33089,
+     "median_size": 1,
+     "overlap_pct": 0.016352338384388966,
+     "memberships_per_node": 1.000163523383844
+    }
+   ]
+  },
+  {
+   "seed": 46,
+   "seconds": 1128.2,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3140,
+     "k_above_floor": 443,
+     "debris_pct": 68.78980891719745,
+     "coverage_pct": 100.0,
+     "max_size": 1378,
+     "median_size": 1,
+     "overlap_pct": 6.500054507794614,
+     "memberships_per_node": 1.0827700861223155
+    },
+    {
+     "level": 1,
+     "k": 2116,
+     "k_above_floor": 136,
+     "debris_pct": 87.00378071833649,
+     "coverage_pct": 100.0,
+     "max_size": 2856,
+     "median_size": 1,
+     "overlap_pct": 17.68505396271667,
+     "memberships_per_node": 1.2059849558486864
+    },
+    {
+     "level": 2,
+     "k": 1891,
+     "k_above_floor": 3,
+     "debris_pct": 95.18773135906928,
+     "coverage_pct": 100.0,
+     "max_size": 33166,
+     "median_size": 1,
+     "overlap_pct": 0.0054507794614629896,
+     "memberships_per_node": 1.0000545077946146
+    }
+   ]
+  },
+  {
+   "seed": 47,
+   "seconds": 1133.8,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3140,
+     "k_above_floor": 452,
+     "debris_pct": 68.6624203821656,
+     "coverage_pct": 100.0,
+     "max_size": 1217,
+     "median_size": 1,
+     "overlap_pct": 6.282023329336095,
+     "memberships_per_node": 1.080916821105418
+    },
+    {
+     "level": 1,
+     "k": 2109,
+     "k_above_floor": 124,
+     "debris_pct": 87.33997155049786,
+     "coverage_pct": 100.0,
+     "max_size": 2145,
+     "median_size": 1,
+     "overlap_pct": 11.261310367382537,
+     "memberships_per_node": 1.141911043279189
+    },
+    {
+     "level": 2,
+     "k": 1901,
+     "k_above_floor": 3,
+     "debris_pct": 95.05523408732246,
+     "coverage_pct": 100.0,
+     "max_size": 33108,
+     "median_size": 1,
+     "overlap_pct": 0.010901558922925979,
+     "memberships_per_node": 1.0001090155892292
+    }
+   ]
+  },
+  {
+   "seed": 48,
+   "seconds": 1106.8,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3137,
+     "k_above_floor": 439,
+     "debris_pct": 69.36563595792158,
+     "coverage_pct": 100.0,
+     "max_size": 1362,
+     "median_size": 1,
+     "overlap_pct": 7.034230895017987,
+     "memberships_per_node": 1.0874305025618662
+    },
+    {
+     "level": 1,
+     "k": 2102,
+     "k_above_floor": 110,
+     "debris_pct": 88.4395813510942,
+     "coverage_pct": 100.0,
+     "max_size": 3484,
+     "median_size": 1,
+     "overlap_pct": 9.029216177913442,
+     "memberships_per_node": 1.1093153820996402
+    },
+    {
+     "level": 2,
+     "k": 1894,
+     "k_above_floor": 3,
+     "debris_pct": 95.19535374868005,
+     "coverage_pct": 100.0,
+     "max_size": 33158,
+     "median_size": 1,
+     "overlap_pct": 0.010901558922925979,
+     "memberships_per_node": 1.0001090155892292
+    }
+   ]
+  },
+  {
+   "seed": 49,
+   "seconds": 1107.4,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3127,
+     "k_above_floor": 440,
+     "debris_pct": 69.20370962583947,
+     "coverage_pct": 100.0,
+     "max_size": 1242,
+     "median_size": 1,
+     "overlap_pct": 6.6608525019077724,
+     "memberships_per_node": 1.0845143355499836
+    },
+    {
+     "level": 1,
+     "k": 2125,
+     "k_above_floor": 125,
+     "debris_pct": 87.01176470588236,
+     "coverage_pct": 100.0,
+     "max_size": 3396,
+     "median_size": 1,
+     "overlap_pct": 8.377848032268615,
+     "memberships_per_node": 1.1006486427559141
+    },
+    {
+     "level": 2,
+     "k": 1984,
+     "k_above_floor": 24,
+     "debris_pct": 92.54032258064517,
+     "coverage_pct": 100.0,
+     "max_size": 8881,
+     "median_size": 1,
+     "overlap_pct": 19.625531450997492,
+     "memberships_per_node": 1.2055488934917693
+    },
+    {
+     "level": 3,
+     "k": 1890,
+     "k_above_floor": 3,
+     "debris_pct": 95.23809523809523,
+     "coverage_pct": 100.0,
+     "max_size": 33158,
+     "median_size": 1,
+     "overlap_pct": 0.0027253897307314948,
+     "memberships_per_node": 1.0000272538973074
+    }
+   ]
+  },
+  {
+   "seed": 50,
+   "seconds": 1071.5,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3157,
+     "k_above_floor": 445,
+     "debris_pct": 68.98954703832753,
+     "coverage_pct": 100.0,
+     "max_size": 1368,
+     "median_size": 1,
+     "overlap_pct": 6.557287692139976,
+     "memberships_per_node": 1.0820069769977108
+    },
+    {
+     "level": 1,
+     "k": 2138,
+     "k_above_floor": 129,
+     "debris_pct": 86.99719363891487,
+     "coverage_pct": 100.0,
+     "max_size": 1478,
+     "median_size": 1,
+     "overlap_pct": 10.500926632508449,
+     "memberships_per_node": 1.1241960100294341
+    },
+    {
+     "level": 2,
+     "k": 1998,
+     "k_above_floor": 35,
+     "debris_pct": 91.94194194194193,
+     "coverage_pct": 100.0,
+     "max_size": 4229,
+     "median_size": 1,
+     "overlap_pct": 9.217268069333914,
+     "memberships_per_node": 1.135424615720048
+    },
+    {
+     "level": 3,
+     "k": 1972,
+     "k_above_floor": 10,
+     "debris_pct": 93.10344827586206,
+     "coverage_pct": 100.0,
+     "max_size": 13415,
+     "median_size": 1,
+     "overlap_pct": 5.48893491769323,
+     "memberships_per_node": 1.0562792979396054
+    }
+   ]
+  },
+  {
+   "seed": 51,
+   "seconds": 1147.4,
+   "levels": [
+    {
+     "level": 0,
+     "k": 3155,
+     "k_above_floor": 449,
+     "debris_pct": 68.68462757527733,
+     "coverage_pct": 100.0,
+     "max_size": 1384,
+     "median_size": 1,
+     "overlap_pct": 6.606344707293143,
+     "memberships_per_node": 1.0843508121661398
+    },
+    {
+     "level": 1,
+     "k": 2140,
+     "k_above_floor": 138,
+     "debris_pct": 86.96261682242991,
+     "coverage_pct": 100.0,
+     "max_size": 1850,
+     "median_size": 1,
+     "overlap_pct": 9.383516842908536,
+     "memberships_per_node": 1.1122588030088303
+    },
+    {
+     "level": 2,
+     "k": 1903,
+     "k_above_floor": 4,
+     "debris_pct": 95.06043089858119,
+     "coverage_pct": 100.0,
+     "max_size": 32978,
+     "median_size": 1,
+     "overlap_pct": 0.0054507794614629896,
+     "memberships_per_node": 1.0000545077946146
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "level": 0,
+   "seeds": 10,
+   "k_min": 3115,
+   "k_max": 3165,
+   "k_mean": 3140.4
+  },
+  {
+   "level": 1,
+   "seeds": 10,
+   "k_min": 2085,
+   "k_max": 2155,
+   "k_mean": 2120.9
+  },
+  {
+   "level": 2,
+   "seeds": 10,
+   "k_min": 1889,
+   "k_max": 1998,
+   "k_mean": 1916.0
+  },
+  {
+   "level": 3,
+   "seeds": 3,
+   "k_min": 1890,
+   "k_max": 1972,
+   "k_mean": 1922.0
+  }
+ ],
+ "complete": true
+}
