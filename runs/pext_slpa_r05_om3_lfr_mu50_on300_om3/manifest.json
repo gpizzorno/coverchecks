@@ -1,0 +1,350 @@
+{
+  "dataset": "lfr:r05_om3_lfr_mu50_on300_om3",
+  "graph_label": "r05_om3_lfr_mu50_on300_om3",
+  "grid": {
+    "threshold": [
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5
+    ],
+    "max_iterations": [
+      20
+    ],
+    "size_arm": [
+      {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      }
+    ],
+    "use_dlpa_weights": [
+      false,
+      true
+    ]
+  },
+  "combinations": [
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "9fe4df17ff87"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "a255adb4f3e1"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "e0eb33831fe4"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "4f7e1bd3fab0"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.35,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "e537d8410a6c"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.35,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "129430052ea6"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.4,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "99ee1c8451ff"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.4,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "9983305945e7"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.5,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "2c569f65942d"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.5,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "431bf84dbfd9"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "e98f4e568db9"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "067811a56e47"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "4a6a5b2e7abe"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "0bd8dcd9c91d"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.35,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "201b64974e1f"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.35,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "c817b8345958"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.4,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "2800d68905be"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.4,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "c8756299a216"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.5,
+      "use_dlpa_weights": false,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "0cff145890fb"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.5,
+      "use_dlpa_weights": true,
+      "graph_label": "r05_om3_lfr_mu50_on300_om3",
+      "combination_id": "79f71f533da9"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 5,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega",
+    "onmi_max"
+  ],
+  "keep_covers": true,
+  "method": "slpa"
+}

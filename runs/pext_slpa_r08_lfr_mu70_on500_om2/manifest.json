@@ -1,0 +1,350 @@
+{
+  "dataset": "lfr:r08_lfr_mu70_on500_om2",
+  "graph_label": "r08_lfr_mu70_on500_om2",
+  "grid": {
+    "threshold": [
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5
+    ],
+    "max_iterations": [
+      20
+    ],
+    "size_arm": [
+      {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      }
+    ],
+    "use_dlpa_weights": [
+      false,
+      true
+    ]
+  },
+  "combinations": [
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "aa4595af74d0"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "c7025f164a7f"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "d66c9003dcd9"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "7296b90236d1"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.35,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "fec63a30aae2"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.35,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "25996d68deea"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.4,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "6d0155211184"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.4,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "53fa67742f58"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.5,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "e42ba2dadfa8"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 10,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.5,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "40c1d79fee03"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "f5563f01ef06"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "15665c6b07d0"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "378f74c274dd"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "5039359947d5"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.35,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "0c34c3e596cb"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.35,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "afe42d27459b"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.4,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "fffed5493ac4"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.4,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "89a47ef62a32"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.5,
+      "use_dlpa_weights": false,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "38976b9f3cbf"
+    },
+    {
+      "max_iterations": 20,
+      "size_arm": {
+        "min_community_size": 20,
+        "max_community_size": 150,
+        "target_size_range": [
+          30,
+          100
+        ]
+      },
+      "threshold": 0.5,
+      "use_dlpa_weights": true,
+      "graph_label": "r08_lfr_mu70_on500_om2",
+      "combination_id": "30457faea254"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 5,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega",
+    "onmi_max"
+  ],
+  "keep_covers": true,
+  "method": "slpa"
+}

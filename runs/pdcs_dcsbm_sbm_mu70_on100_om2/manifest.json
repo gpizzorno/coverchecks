@@ -1,0 +1,31 @@
+{
+  "dataset": "sbm:sbm_mu70_on100_om2",
+  "graph_label": "sbm_mu70_on100_om2",
+  "grid": {
+    "model": [
+      "flat",
+      "nested"
+    ]
+  },
+  "combinations": [
+    {
+      "model": "flat",
+      "graph_label": "sbm_mu70_on100_om2",
+      "combination_id": "77830d115e57"
+    },
+    {
+      "model": "nested",
+      "graph_label": "sbm_mu70_on100_om2",
+      "combination_id": "4f9eb597d1b4"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 2,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega"
+  ],
+  "keep_covers": true,
+  "method": "dcsbm"
+}

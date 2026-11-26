@@ -1,0 +1,50 @@
+{
+  "dataset": "lfr:r03_om3_lfr_mu40_on500_om3",
+  "graph_label": "r03_om3_lfr_mu40_on500_om3",
+  "grid": {
+    "resolution": [
+      2.5,
+      3.0,
+      4.0,
+      6.0,
+      8.0
+    ]
+  },
+  "combinations": [
+    {
+      "resolution": 2.5,
+      "graph_label": "r03_om3_lfr_mu40_on500_om3",
+      "combination_id": "1b176f24bd17"
+    },
+    {
+      "resolution": 3.0,
+      "graph_label": "r03_om3_lfr_mu40_on500_om3",
+      "combination_id": "a9862aef71cd"
+    },
+    {
+      "resolution": 4.0,
+      "graph_label": "r03_om3_lfr_mu40_on500_om3",
+      "combination_id": "c162e7160dcc"
+    },
+    {
+      "resolution": 6.0,
+      "graph_label": "r03_om3_lfr_mu40_on500_om3",
+      "combination_id": "9bf15620344b"
+    },
+    {
+      "resolution": 8.0,
+      "graph_label": "r03_om3_lfr_mu40_on500_om3",
+      "combination_id": "4af11a08c346"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 1,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega",
+    "onmi_max"
+  ],
+  "keep_covers": true,
+  "method": "leiden"
+}

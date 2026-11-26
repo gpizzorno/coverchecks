@@ -1,0 +1,31 @@
+{
+  "dataset": "lfr:r06_om4_lfr_mu20_on300_om4",
+  "graph_label": "r06_om4_lfr_mu20_on300_om4",
+  "grid": {
+    "model": [
+      "flat",
+      "nested"
+    ]
+  },
+  "combinations": [
+    {
+      "model": "flat",
+      "graph_label": "r06_om4_lfr_mu20_on300_om4",
+      "combination_id": "3feb0b8b811e"
+    },
+    {
+      "model": "nested",
+      "graph_label": "r06_om4_lfr_mu20_on300_om4",
+      "combination_id": "e6d827e5bc2d"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 2,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega"
+  ],
+  "keep_covers": true,
+  "method": "dcsbm"
+}
