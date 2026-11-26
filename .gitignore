@@ -1,0 +1,43 @@
+# third-party code built in place, from the archives in vendor/ or the upstream sources indicated in their READMEs
+vendor/oslom/*.tar.gz
+
+# every corpus under data/ is downloaded or built (data/README.md), except the planted suites and the weight samples
+data/*/
+!data/lfr-benchmarks/
+!data/sbm-benchmarks/
+!data/weight-samples/
+# realisations 1 to 9 of each planted graph are in the data record
+data/lfr-benchmarks/r0[1-9]_*
+data/sbm-benchmarks/r0[1-9]_*
+
+# covers are in the data record's archives
+runs/*/covers/
+
+# the floats both papers typeset are released in build/
+build/*
+!build/criteria/
+!build/comparison/
+build/criteria/*
+build/comparison/*
+!build/criteria/tables/
+!build/criteria/figures/
+!build/comparison/tables/
+!build/comparison/figures/
+
+# the papers' arXiv sources
+tex/
+
+# job logs, restored from the data record
+logs/
+
+# Python, tools and editors
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-latest/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+dist/

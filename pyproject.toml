@@ -1,0 +1,179 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coverchecks"
+version = "1.0.0"
+description = "Code and results for two papers on overlapping community detection: 'Quality, Stability, and Selection', and 'Covers and Partitions'"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gabriel H. Pizzorno", email = "pizzorno@fas.harvard.edu" }]
+requires-python = ">=3.12"
+# pinned to the versions the results were computed with
+dependencies = [
+  "igraph==1.0.0",
+  "leidenalg==0.12.0",
+  "infomap==2.15.1",
+  # reference implementations used by the validation scripts
+  "cdlib==0.4.1",
+  "matplotlib==3.11.1",
+  "networkx==3.6.1",
+  "numpy==2.5.3",
+  "pandas==3.0.5",
+  "PyYAML==6.0.3",
+  # drives the emitters and the identifier of every deposited cover
+  "research-helpers==1.5.1",
+  "scikit-learn==1.9.0",
+  "scipy==1.18.1",
+  # imported by `research_helpers.figures`, which renders every figure
+  # pinned because the figure checks compare rendered bytes
+  "seaborn==0.13.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "pytest-cov==7.0.0", "pytest-xdist==3.8.0", "ruff==0.14.2", "ty==0.0.107"]
+parquet = ["pyarrow"]
+
+[project.urls]
+Repository = "https://github.com/gpizzorno/coverchecks"
+
+[tool.research-helpers.paper]
+manuscript = false
+tables-dir = "build/criteria/tables"
+figures-dir = "build/criteria/figures"
+build-dir = "build/criteria"
+text-width-pt = 468.295
+column-width-pt = 220.147
+
+[tool.research-helpers.documents.comparison]
+manuscript = false
+tables-dir = "build/comparison/tables"
+figures-dir = "build/comparison/figures"
+build-dir = "build/comparison"
+
+[tool.research-helpers.figures]
+profile = "print"
+palette = "colorblind"
+dpi = 300
+
+[tool.research-helpers.sweep]
+contention-factor = 1.8
+
+[tool.research-helpers.latex]
+text-math = true
+
+[tool.setuptools.packages.find]
+include = ["coverchecks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-include = ["*.ipynb"]
+
+[tool.ruff.lint]
+ignore = [
+  "D100",   # missing docstring in public module
+  "D104",   # missing docstring in public package
+  "FBT002", # boolean default in function definition
+  "RUF012", # mutable-class-default annotated with ClassVar
+  "T201", # print statements
+  "PTH123", # use Pathlib instead of built in open
+]
+select = [
+  "A",
+  "ARG",
+  "B",
+  "BLE",
+  "C4",
+  "C90",
+  "COM",
+  "D",
+  "DTZ",
+  "DJ",
+  "E",
+  "EM",
+  "F",
+  "FBT",
+  "FLY",
+  "G",
+  "I",
+  "ICN",
+  "INP",
+  "INT",
+  "ISC",
+  "N",
+  "PGH",
+  "PIE",
+  "PLC",
+  "PLE",
+  "PLR",
+  "PLW",
+  "PT",
+  "PTH",
+  "Q",
+  "RET",
+  "RUF",
+  "RSE",
+  "SLF",
+  "SIM",
+  "T",
+  "T10",
+  "T20",
+  "TID",
+  "TRY",
+  "UP",
+  "W",
+]
+
+[tool.ruff.lint.flake8-quotes]
+docstring-quotes = "double"
+inline-quotes = "single"
+
+[tool.ruff.format]
+quote-style = "single" # prefer single quotes over double quotes
+
+[tool.ruff.lint.isort]
+section-order = [
+  "future",
+  "standard-library",
+  "third-party",
+  "first-party",
+  "local-folder",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["E402"] # ignore import violations in init files
+"*test*" = [
+  "D103",    # undocumented-public-function
+  "B018",    # useless-expression
+  "INP001",  # implicit-namespace-package
+  "PLR0913", # too-many-arguments
+  "PLR2004", # magic-value-comparison - expected values are the point of a test
+  "N806",    # non-lowercase-variable-in-function - G/DG for graphs is the field convention
+]
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 130 # to detect extra-long lines that the formatter can't automatically split
+
+[tool.ty.environment]
+python-version = "3.11"
+python-platform = "linux"
+root = ["."]
+
+[tool.ty.src]
+exclude = [
+  ".venv/",
+]
+
+[tool.ty.analysis]
+# graph-tool is installed in its own environment (scripts/build_graph_tool_env.sh)
+allowed-unresolved-imports = ["graph_tool", "graph_tool.**"]
+
+[tool.ty.rules]
+unused-ignore-comment = "warn"
+unused-type-ignore-comment = "warn"
