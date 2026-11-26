@@ -1,0 +1,171 @@
+{
+  "dataset": "wikitopcats:sub04",
+  "graph_label": "sub04",
+  "grid": {
+    "threshold": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "coverage": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "werw_arm": [
+      {
+        "werw": "none"
+      }
+    ]
+  },
+  "combinations": [
+    {
+      "coverage": 0.1,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "b2ef96924270"
+    },
+    {
+      "coverage": 0.1,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "cbc4f372e9a5"
+    },
+    {
+      "coverage": 0.1,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "aeec9a50a393"
+    },
+    {
+      "coverage": 0.3,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "e0c606e6d5e6"
+    },
+    {
+      "coverage": 0.3,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "d6d08a18a63d"
+    },
+    {
+      "coverage": 0.3,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "f8955a0fefd3"
+    },
+    {
+      "coverage": 0.5,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "c1a1f26f0ad3"
+    },
+    {
+      "coverage": 0.5,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "975eaf334f22"
+    },
+    {
+      "coverage": 0.5,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "77d895633b96"
+    },
+    {
+      "coverage": 0.7,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "a0a8cf11c32a"
+    },
+    {
+      "coverage": 0.7,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "8ef1197b4165"
+    },
+    {
+      "coverage": 0.7,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "b4b3378b07ce"
+    },
+    {
+      "coverage": 0.9,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "5187f36a8de1"
+    },
+    {
+      "coverage": 0.9,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "6fbc602d49d9"
+    },
+    {
+      "coverage": 0.9,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "sub04",
+      "combination_id": "caff29f7b60b"
+    }
+  ],
+  "n_seeds": 3,
+  "random_seed_base": 42,
+  "n_tasks": 15,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega",
+    "onmi",
+    "ari"
+  ],
+  "keep_covers": true,
+  "method": "oslom"
+}
