@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc}
+  \toprule
+  \scriptsize\textbf{Dataset} & \scriptsize\textbf{Measure} & \scriptsize\textbf{\textit{n}} & \scriptsize\textbf{At ref.} & \scriptsize\textbf{Random merges} & \scriptsize\textbf{Structural split} & \scriptsize\textbf{Noise} & \scriptsize\textbf{Peak \textit{k}} & \scriptsize\textbf{Gap} \\
+  \midrule
+  \multirow{3}{*}{LFR, partition} & \textit{EQ} & 9 & 7/9 & 9/9 & 9/9 & 9/9 & 21 (19--21) & −0.0006 \\
+   & \textit{Q}\tmsubx{\textit{ov}} & 9 & 0/9 & 0/9 & 9/9 & 9/9 & 2 (2--5) & +0.1197 \\
+   & \textit{Q}\tmsubx{\textit{dwo}} & 9 & 2/9 & 2/9 & 9/9 & 9/9 & 17 (2--21) & +0.0008 \\
+  \cmidrule(lr){1-9}
+  \multirow{3}{*}{LFR, overlapping} & \textit{EQ} & 27 & 25/27 & 16/27 & 18/27 & 27/27 & 26 (22--30) & −0.0005 \\
+   & \textit{Q}\tmsubx{\textit{ov}} & 27 & 0/27 & 0/27 & 19/27 & 27/27 & 2 (2--4) & +0.1877 \\
+   & \textit{Q}\tmsubx{\textit{dwo}} & 27 & 13/27 & 2/27 & 27/27 & 27/27 & 7 (3--30) & +0.0023 \\
+  \cmidrule(lr){1-9}
+  \multirow{3}{*}{DBLP} & \textit{EQ} & 10 & 3/10 & 1/10 & 1/10 & 10/10 & 58.5 (53--60) & +0.0004 \\
+   & \textit{Q}\tmsubx{\textit{ov}} & 10 & 0/10 & 0/10 & 10/10 & 10/10 & 2 & +0.1716 \\
+   & \textit{Q}\tmsubx{\textit{dwo}} & 10 & 0/10 & 0/10 & 2/10 & 10/10 & 37.5 (11--56) & +0.0145 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{The overlapping modularity \textit{EQ} of Shen et al.\ on the validation ladders, beside \textit{Q}\tmsubx{\textit{ov}} and \textit{Q}\tmsubx{\textit{dwo}}, on the main suite and on ten distinct \corpus{DBLP} subsamples scored against the venue cover. \textit{EQ} is computed on each graph's undirected view, and \textit{n} is the number of graphs. The count columns give the graphs on which the reference cover, planted on the main suite and the venue cover on \corpus{DBLP}, scored at least as well as every cover on the named ladder. \tabterm{At ref.} combines the merge and random-split ladders, and \tabterm{Random merges} requires it on the ladders of all three seeds. \tabterm{Noise} counts the graphs on which the mean score over 30 draws at each level never rose as memberships were randomized. \tabterm{Peak \textit{k}} is the median number of communities at the maximum over the reference cover and the merge ladder, with its range. \tabterm{Gap} is the median amount by which the best rival on either ladder outscored the reference cover, negative where the reference cover scored highest.}
+  \label{tab:eq-checks}  % chktex 24
+\end{table}

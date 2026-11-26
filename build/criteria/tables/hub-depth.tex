@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
+  \toprule
+   & \multicolumn{2}{c}{\scriptsize\textbf{Hub in place}} & \scriptsize\textbf{Hub removed} & \multicolumn{4}{c}{\scriptsize\textbf{Removing the hub, paired difference}} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-8}
+  \scriptsize\textbf{Search depth} & \scriptsize\textbf{Ω} & \scriptsize\textbf{Very small} & \scriptsize\textbf{Ω} & \scriptsize\textbf{Ω} & \scriptsize\textbf{Overlap \%} & \scriptsize\textbf{Very small \%} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{ov}}} \\
+  \midrule
+  3/3 & 0.500 & 16.9\% & 0.434 & \textbf{−0.066} & +0.37 & \textbf{+1.4} & 0.000 \\
+  5/5 & 0.522 & 16.6\% & 0.451 & \textbf{−0.071} & −0.02 & \textbf{+1.1} & +0.003 \\
+  10/50 & 0.526 & 16.1\% & 0.454 & \textbf{−0.071} & +0.15 & \textbf{+1.1} & +0.002 \\
+  20/50 & 0.520 & 15.7\% & 0.447 & \textbf{−0.073} & +0.31 & \textbf{+1.1} & +0.001 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Stability and cover shape on the internal \corpus{Enron} graph with a connector hub in place and with it removed before detection, at four of OSLOM's search depths (\texttt{-r}/\texttt{-hr}), on the same node at the same 20 seeds. A connector hub is a node adjacent to at least half of all communities but placed in only one, and \tabterm{Very small} communities have five or fewer members. Each difference is paired over a bootstrap of the shared seeds, in percentage points for the two shares, and set in bold where its 95 percent interval excludes zero.}
+  \label{tab:hub-depth}  % chktex 24
+\end{table}

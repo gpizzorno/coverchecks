@@ -1,0 +1,22 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabularx}{\textwidth}{l>{\hsize=0.68\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\raggedright\arraybackslash}X>{\hsize=1.48\hsize\raggedright\arraybackslash}X}
+  \toprule
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Code} & \scriptsize\textbf{Checked against} & \scriptsize\textbf{Departure from the publication} \\
+  \midrule
+  OSLOM & Authors' binary, version 2.5 & --- & None \\
+  SLPA & Implementation & Score magnitudes of \emph{cdlib} 0.4.1 & Direction and edge weights, a fallback label, grouping without connected components, nested communities kept, and a size-shaping stage \\
+  ego-splitting & Implementation & The published construction, and the undirected method on reciprocated graphs & Direction and edge weights \\
+  CD-DAWN & Reimplementation & The authors' compiled binary & Follows the authors' code in three respects where it departs from their pseudocode \\
+  CPMd & Implementation & A brute-force search, and \emph{NetworkX} on reciprocated graphs & None \\
+  LinkCommunities & Reimplementation & \emph{linkcomm} 1.0-15 & The package's directed form, which keeps one edge of each reciprocated pair \\
+  CoDA & Authors' library in \emph{SNAP}, with a driver & The authors' example binary & The authors' first-order membership threshold, a node joining a community only through both of its memberships there, and the fit on one thread \\
+  Leiden & Package \emph{leidenalg}, version 0.12.0 & --- & None \\
+  Infomap & Authors' package \emph{infomap}, version 2.15.1 & The authors' command-line binary & None \\
+  DC-SBM & Library \emph{graph-tool}, version 3.9 & The library's own fit, run outside the wrapper & None \\
+  WECAN & Authors' R package, version 0.0.0.9000, with a wrapper & --- & Covers read from the edge clusters, without the noise component \\
+  \bottomrule
+  \end{tabularx}
+  \caption{How the code run for each method relates to its publication: the seven overlapping methods, the partition baseline, the two controls, Infomap and the DC-SBM, and WECAN, which was measured outside the main comparison, in the order of this appendix's subsections. \tabterm{Code} is the authors' own, a published library, a reimplementation validated against an existing binary or package, or an implementation validated by other means (Section~\ref{sec:implementation}). \tabterm{Checked against} names what the output was compared with, and the last column the departures from the published description that each subsection documents.}
+  \label{tab:validation}  % chktex 24
+\end{table}

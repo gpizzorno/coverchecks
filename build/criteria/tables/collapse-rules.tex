@@ -1,0 +1,18 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc}
+  \toprule
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Detected overlap} & \scriptsize\textbf{Cells} & \scriptsize\textbf{Mean} & \scriptsize\textbf{First} & \scriptsize\textbf{Largest} & \scriptsize\textbf{Most edges} & \scriptsize\textbf{Random} \\
+  \midrule
+  \multirow{3}{*}{OSLOM} & at most 1\% & 9,386 & 0.1\% & +0.0006 & +0.0005 & +0.0002 & +0.0009 \\
+   & 1\% to 10\% & 16,046 & 5.4\% & +0.0250 & +0.0193 & +0.0056 & +0.0359 \\
+   & more than 10\% & 12,008 & 17.0\% & +0.0715 & +0.0532 & +0.0304 & +0.0944 \\
+  \cmidrule(lr){1-8}
+  \multirow{3}{*}{SLPA} & at most 1\% & 4,677 & 0.2\% & +0.0008 & +0.0006 & +0.0000 & +0.0007 \\
+   & 1\% to 10\% & 3,796 & 4.3\% & +0.0131 & +0.0063 & −0.0063 & +0.0113 \\
+   & more than 10\% & 4,487 & 35.7\% & +0.0742 & +0.0244 & −0.0876 & +0.0862 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Stability under Ω minus stability under the Adjusted Rand index on the same covers of the main suite, by range of detected overlap. The Adjusted Rand index is computed after collapsing each node to one of its communities by four rules: the first membership listed, its largest community, the community holding most of its edges, and a uniform choice (mean of 20 draws). Every setting of each method is included, at five seeds, on ten realizations of each graph. \tabterm{Cells} counts the graph-setting combinations in each range, \tabterm{Mean} is their mean detected overlap, and each difference is the mean over those combinations, positive where the Adjusted Rand index agreed less than Ω.}
+  \label{tab:collapse-rules}  % chktex 24
+\end{table}

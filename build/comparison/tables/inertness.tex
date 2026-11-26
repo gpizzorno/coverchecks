@@ -1,0 +1,18 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccc}
+  \toprule
+  \scriptsize\textbf{Suite} & \scriptsize\textbf{Weights} & \scriptsize\textbf{Parameter} & \scriptsize\textbf{Levels} & \scriptsize\textbf{Worst} & \scriptsize\textbf{Best} & \scriptsize\textbf{Spread} \\
+  \midrule
+  \multirow{2}{*}{Main} & \multirow{2}{*}{\texttt{-uw}} & threshold & 13 & 0.2940 & 0.5582 & 0.2642 \\
+   &  & coverage & 8 & 0.4178 & 0.5549 & 0.1371 \\
+  \cmidrule(lr){1-7}
+  \multirow{4}{*}{Weighted} & \multirow{2}{*}{\texttt{-uw}} & threshold & 3 & 0.7635 & 0.7687 & 0.0052 \\
+   &  & coverage & 5 & 0.7643 & 0.7671 & 0.0027 \\
+   & \multirow{2}{*}{\texttt{-w}} & threshold & 3 & 0.7339 & 0.7438 & 0.0098 \\
+   &  & coverage & 5 & 0.7309 & 0.7446 & 0.0138 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Mean accuracy at each level of OSLOM's two parameters, its threshold and its coverage, on the planted suites over ten realizations of each, averaged over the levels of the other parameter. \tabterm{Levels} is the number of values the parameter took, \tabterm{Worst} and \tabterm{Best} are the lowest and highest of those means, and \tabterm{Spread} is their difference. The suites are named as in Table~\ref{tab:corpora}.}
+  \label{tab:inertness}  % chktex 24
+\end{table}

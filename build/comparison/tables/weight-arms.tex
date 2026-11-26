@@ -1,0 +1,27 @@
+\begin{wraptable}{R}{0pt}
+ \sffamily\footnotesize%
+ \begin{tabular}{llcc}
+  \toprule
+   &  & \multicolumn{2}{c}{\scriptsize\textbf{Mean Ω}} \\
+  \cmidrule(lr){3-4}
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Weights} & \scriptsize\textbf{All 160} & \scriptsize\textbf{Overlapping} \\
+  \midrule
+  \multirow{2}{*}{OSLOM} & \texttt{-uw} & 0.7734 & 0.7477 \\
+   & \texttt{-w} & 0.7506 & 0.7241 \\
+  \cmidrule(lr){1-4}
+  \multirow{2}{*}{SLPA} & \texttt{-uw} & 0.5941 & 0.5322 \\
+   & \texttt{-w} & 0.5579 & 0.4999 \\
+  \cmidrule(lr){1-4}
+  \multirow{2}{*}{ego-splitting} & \texttt{-uw} & 0.4807 & 0.4821 \\
+   & \texttt{-w} & 0.4347 & 0.4349 \\
+  \cmidrule(lr){1-4}
+  \multirow{2}{*}{CD-DAWN} & \texttt{-uw} & 0.2910 & 0.2906 \\
+   & \texttt{-w} & 0.1416 & 0.1396 \\
+  \cmidrule(lr){1-4}
+  \multirow{2}{*}{Leiden} & \texttt{-uw} & 0.7688 & 0.7129 \\
+   & \texttt{-w} & 0.6264 & 0.5958 \\
+  \bottomrule
+  \end{tabular}
+  \caption{Mean Ω accuracy under the matched protocol on the weighted planted suite for the five methods run with and without the edge weights, each over its own grid. The two data columns give the mean over all 160 graph realizations and over the 90 with planted overlap at \textit{μ}\tmthick{}≤\tmthick{}0.5. The suite has 16 parameter sets in ten realizations each, every run at 20 seeds, and the two configurations of a method share graphs, grid, and seeds.}
+  \label{tab:weight-arms}  % chktex 24
+\end{wraptable}

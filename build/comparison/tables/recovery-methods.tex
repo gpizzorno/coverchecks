@@ -1,0 +1,21 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+  \toprule
+   &  & \multicolumn{2}{c}{\scriptsize\textbf{Overlapping nodes}} & \multicolumn{2}{c}{\scriptsize\textbf{Their memberships}} \\
+  \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Detected overlap} & \scriptsize\textbf{Precision} & \scriptsize\textbf{Recall} & \scriptsize\textbf{Precision} & \scriptsize\textbf{Recall} \\
+  \midrule
+  OSLOM & 13.1\% & 0.94 & 0.45 & 0.94 & 0.72 \\
+  SLPA & 13.2\% & 0.44 & 0.21 & 0.69 & 0.59 \\
+  ego-splitting & 44.2\% & 0.45 & 0.68 & 0.58 & 0.72 \\
+  CD-DAWN & 5.8\% & 0.48 & 0.09 & 0.48 & 0.38 \\
+  CPMd & 12.2\% & 0.56 & 0.24 & 0.84 & 0.42 \\
+  LinkCommunities & 60.5\% & 0.25 & 0.51 & 0.82 & 0.27 \\
+  CoDA & 24.7\% & 0.60 & 0.56 & 0.72 & 0.68 \\
+  Leiden (baseline) & 0.0\% & --- & 0.00 & --- & 0.60 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Recovery of planted overlap by each method on the 150 graphs of the main suite with planted overlap at \textit{μ}\tmthick{}≤\tmthick{}0.5, at the setting the matched protocol selects, as means over graphs. \tabterm{Detected overlap} is the percentage of nodes placed in more than one community, against planted levels of ten, 30, and 50 percent. \tabterm{Precision} and \tabterm{Recall} are those of the overlapping nodes and of their memberships (Section~\ref{sec:recovery}; Equations~\eqref{eq:membership-precision} and~\eqref{eq:membership-recall}). A precision is averaged over the graphs on which the cover placed a node in more than one community, and a dash marks a quantity that is undefined for a partition.}
+  \label{tab:recovery-methods}  % chktex 24
+\end{table}

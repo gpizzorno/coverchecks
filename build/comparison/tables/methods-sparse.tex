@@ -1,0 +1,23 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc}
+  \toprule
+   &  & \multicolumn{2}{c}{\scriptsize\textbf{\textit{μ}\tmthick{}≤\tmthick{}0.5}} \\
+  \cmidrule(lr){3-4}
+  \scriptsize\textbf{Method} & \scriptsize\textbf{all (\textit{n}\tmthick{}=\tmthick{}360)} & \scriptsize\textbf{all (\textit{n}\tmthick{}=\tmthick{}200)} & \scriptsize\textbf{ov. (\textit{n}\tmthick{}=\tmthick{}150)} \\
+  \midrule
+  Leiden (baseline) & 0.3623 & 0.6207 & 0.5238 \\
+  OSLOM & 0.3222 & 0.5570 & 0.4795 \\
+  DC-SBM (control) & 0.2720 & 0.4899 & 0.4094 \\
+  SLPA & 0.2812 & 0.4844 & 0.4028 \\
+  LinkCommunities & 0.2346 & 0.3970 & 0.3338 \\
+  ego-splitting & 0.2057 & 0.3543 & 0.3050 \\
+  Infomap (control) & 0.2013 & 0.3516 & 0.3033 \\
+  CPMd & 0.1657 & 0.2852 & 0.2349 \\
+  CoDA & 0.1559 & 0.2779 & 0.2299 \\
+  CD-DAWN & 0.0817 & 0.1431 & 0.1125 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Mean accuracy against the planted cover (Ω) on the sparse suite, whose graphs have 4.1 to 5.1 arcs per node. The protocol, the columns, the realizations, and the order of the methods are those of Table~\ref{tab:methods}.}
+  \label{tab:methods-sparse}  % chktex 24
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
+  \toprule
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Runs per graph} & \scriptsize\textbf{Matched} & \scriptsize\textbf{Held out} & \scriptsize\textbf{Default} & \scriptsize\textbf{Median} & \scriptsize\textbf{Unmatched} & \scriptsize\textbf{Inflation} \\
+  \midrule
+  OSLOM & 520 & 0.5922 & 0.5789 & 0.5577 & 0.5609 & 0.6054 & +0.0132 \\
+  SLPA & 180 & 0.4878 & 0.4714 & 0.4509 & 0.4533 & 0.5365 & +0.0487 \\
+  ego-splitting & 160 & 0.4180 & 0.3898 & 0.3109 & 0.3173 & 0.4231 & +0.0051 \\
+  CD-DAWN & 125 & 0.2834 & 0.2377 & 0.2493 & 0.1482 & 0.2939 & +0.0104 \\
+  Leiden (baseline) & 45 & 0.5714 & 0.5655 & 0.5209 & 0.5158 & 0.5811 & +0.0098 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{The same runs reduced to one score per graph in several ways, as mean Ω against the planted cover over the whole main suite. The matched protocol, used throughout, takes the mean over seeds first and the maximum over settings second. \tabterm{Held out} scores each graph at the setting that is best on average over the suite's graphs at other parameter sets, \tabterm{Default} is the method's documented setting (for SLPA, whose size-shaping stage has no published default, a threshold of 0.1 and a lower size threshold of ten), and \tabterm{Median} is the median over settings. The unmatched protocol takes the maximum over every single run, seeds and settings pooled, and \tabterm{Inflation} is the unmatched score minus the matched one.}
+  \label{tab:selection-protocol}  % chktex 24
+\end{table}

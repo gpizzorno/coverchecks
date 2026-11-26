@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc}
+  \toprule
+  \scriptsize\textbf{Reference} & \scriptsize\textbf{Target \textit{k}} & \scriptsize\textbf{\textit{n}} & \scriptsize\textbf{Null ratio} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{ov}} at ref.} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{ov}} gap} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{ov}} peak \textit{k}} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{d}} gap} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{d}} at ref.} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{dwo}} gap} \\
+  \midrule
+  \multirow{7}{*}{venues} & 5 & 10 & 3.0\tmmed{}×\tmmed{}10\tmsup{−2} & 0 & +0.0299 & 3 & --- & --- & −0.0191 \\
+   & 10 & 10 & 5.5\tmmed{}×\tmmed{}10\tmsup{−3} & 0 & +0.0891 & 3 & --- & --- & +0.0015 \\
+   & 20 & 10 & 9.8\tmmed{}×\tmmed{}10\tmsup{−4} & 0 & +0.1239 & 2 & --- & --- & +0.0052 \\
+   & 40 & 10 & 1.8\tmmed{}×\tmmed{}10\tmsup{−4} & 0 & +0.1576 & 2 & --- & --- & +0.0129 \\
+   & 60 & 10 & 7.8\tmmed{}×\tmmed{}10\tmsup{−5} & 0 & +0.1716 & 2 & --- & --- & +0.0145 \\
+   & 100 & 10 & 2.5\tmmed{}×\tmmed{}10\tmsup{−5} & 0 & +0.1983 & 2 & --- & --- & +0.0312 \\
+   & 150 & 10 & 9.7\tmmed{}×\tmmed{}10\tmsup{−6} & 0 & +0.2098 & 2 & --- & --- & +0.0397 \\
+  \cmidrule(lr){1-10}
+  \multirow{7}{*}{partition} & 5 & 10 & 6.4\tmmed{}×\tmmed{}10\tmsup{−2} & 1 & +0.0197 & 3 & −0.0080 & 8 & −0.0085 \\
+   & 10 & 10 & 2.0\tmmed{}×\tmmed{}10\tmsup{−2} & 0 & +0.0419 & 4 & −0.0006 & 6 & +0.0041 \\
+   & 20 & 10 & 4.4\tmmed{}×\tmmed{}10\tmsup{−3} & 0 & +0.0767 & 3 & +0.0001 & 5 & +0.0217 \\
+   & 40 & 10 & 1.2\tmmed{}×\tmmed{}10\tmsup{−3} & 0 & +0.1114 & 3 & +0.0006 & 1 & +0.0385 \\
+   & 60 & 10 & 6.3\tmmed{}×\tmmed{}10\tmsup{−4} & 0 & +0.1292 & 3 & +0.0022 & 0 & +0.0562 \\
+   & 100 & 10 & 2.4\tmmed{}×\tmmed{}10\tmsup{−4} & 0 & +0.1396 & 3 & +0.0005 & 0 & +0.0635 \\
+   & 150 & 10 & 1.1\tmmed{}×\tmmed{}10\tmsup{−4} & 0 & +0.1459 & 2.5 & +0.0002 & 0 & +0.0571 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{The granularity sweep, in which ten distinct \corpus{DBLP} subsamples at each of seven target numbers of reference communities (\tabterm{Target \textit{k}}) were scored against the venue cover and against the partition that keeps each author in one venue. \textit{n} is the number of subsamples. \tabterm{Null ratio} is the median ratio of the damped null term to Newman's at the reference cover. \tabterm{At ref.} counts the graphs on which the reference scored at least as well as every rung of either ladder, \tabterm{gap} is the median amount by which the best rung outscored the reference, and \tabterm{peak \textit{k}} is the median number of communities at the maximum of \textit{Q}\tmsubx{\textit{ov}}. \textit{Q}\tmsubx{\textit{d}} is shown only against the partition, where it is defined.}
+  \label{tab:granularity-dose}  % chktex 24
+\end{table}

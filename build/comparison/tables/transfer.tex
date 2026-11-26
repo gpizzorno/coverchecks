@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccccc}
+  \toprule
+   &  &  &  & \multicolumn{3}{c}{\scriptsize\textbf{Best setting}} & \multicolumn{3}{c}{\scriptsize\textbf{Median setting}} \\
+  \cmidrule(lr){5-7}\cmidrule(lr){8-10}
+  \scriptsize\textbf{Dataset} & \scriptsize\textbf{Method} & \scriptsize\textbf{Settings} & \scriptsize\textbf{Median \textit{k}} & \scriptsize\textbf{F\tmsub{1}} & \scriptsize\textbf{Ω} & \scriptsize\textbf{\textup{NMI}\tmsubx{\textup{max}}} & \scriptsize\textbf{F\tmsub{1}} & \scriptsize\textbf{Ω} & \scriptsize\textbf{\textup{NMI}\tmsubx{\textup{max}}} \\
+  \midrule
+  \multirow{2}{*}{\corpus{wiki-topcats}} & OSLOM & 15 & 366 & 0.1759 & 0.1510 & 0.0483 & 0.1677 & 0.1350 & 0.0395 \\
+   & SLPA & 240 & 64 & 0.3144 & 0.1746 & 0.0725 & 0.2676 & 0.1472 & 0.0498 \\
+  \cmidrule(lr){1-10}
+  \multirow{2}{*}{\corpus{email-Eu-core}} & OSLOM & 15 & 34 & 0.5651 & 0.5599 & 0.4605 & 0.5361 & 0.4627 & 0.3905 \\
+   & SLPA & 240 & 23 & 0.3532 & 0.3189 & 0.1557 & 0.3128 & 0.2798 & 0.1061 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{OSLOM at its default search depth (10/50) alone, and SLPA with its size-shaping stage, on the first five \corpus{wiki-topcats} subsamples and on \corpus{email-Eu-core}, at their best and median settings. \tabterm{Settings} and \tabterm{Median \textit{k}} are as in Table~\ref{tab:transfer-methods}, each setting is averaged over seeds and graphs before the best and the median are taken, and each index takes its own best setting. OSLOM was run at three seeds on \corpus{wiki-topcats} and five on \corpus{email-Eu-core}, and SLPA at five on both.}
+  \label{tab:transfer}  % chktex 24
+\end{table}

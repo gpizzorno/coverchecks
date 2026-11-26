@@ -1,0 +1,19 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccc}
+  \toprule
+   &  & \multicolumn{4}{c}{\scriptsize\textbf{Mean NMI}} & \multicolumn{3}{c}{\scriptsize\textbf{Gains/losses against no weights}} \\
+  \cmidrule(lr){3-6}\cmidrule(lr){7-9}
+  \scriptsize\textbf{\textit{μ}} & \scriptsize\textbf{Realized \textit{μ}} & \scriptsize\textbf{No weights} & \scriptsize\textbf{Constant} & \scriptsize\textbf{WERW-Kpath} & \scriptsize\textbf{Uniform} & \scriptsize\textbf{Constant} & \scriptsize\textbf{WERW-Kpath} & \scriptsize\textbf{Uniform} \\
+  \midrule
+  0.1 & 0.113 & 0.9999 & 1.0000 & 1.0000 & 1.0000 & 4/0 & 4/2 & 4/0 \\
+  0.2 & 0.212 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1/0 & 1/0 & 1/0 \\
+  0.3 & 0.313 & 0.9999 & 1.0000 & 1.0000 & 1.0000 & 5/0 & 5/2 & 5/0 \\
+  0.4 & 0.412 & 0.9994 & 0.9998 & 0.9996 & 0.9998 & 14/2 & 12/7 & 16/3 \\
+  0.5 & 0.511 & 0.9894 & 0.9885 & 0.9862 & 0.9880 & 15/5 & 10/17 & 17/10 \\
+  0.6 & 0.609 & 0.9115 & 0.8484 & 0.8437 & 0.8471 & 16/107 & 8/117 & 11/111 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{OSLOM with and without edge weights on undirected LFR graphs built to the conditions of the study that reported the weighting scheme's gain (Section~\ref{sec:preweighting}), 240 graphs at each mixing parameter, each run ten times, and scored by the normalized mutual information that study uses. The weighted runs assign unit weight to every edge (\tabterm{Constant}), \tabterm{WERW-Kpath} as published, or its uniform reading without the reinforcement (\tabterm{Uniform}). A graph counts as a gain or a loss when a paired \textit{t}-test over its ten runs gives \textit{p}\tmthick{}<\tmthick{}0.001, the original criterion.}
+  \label{tab:werw-replication}  % chktex 24
+\end{table}

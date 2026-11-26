@@ -1,0 +1,37 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabularx}{\textwidth}{ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xcc}
+  \toprule
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Parameter} & \scriptsize\textbf{Values} & \scriptsize\textbf{Default} & \scriptsize\textbf{Settings} & \scriptsize\textbf{Seeds} \\
+  \midrule
+  \multirow{2}{*}{OSLOM} & Significance threshold & 0.025 to 0.999 (13) & 0.1 & \multirow{2}{*}{104} & \multirow{2}{*}{5} \\
+   & Coverage & 0.05 to 1 (8) & 0.5 &  &  \\
+  \cmidrule(lr){1-6}
+  \multirow{3}{*}{SLPA} & Threshold \textit{r} & 0.05 to 0.5 (9) & 0.1 & \multirow{3}{*}{36} & \multirow{3}{*}{5} \\
+   & Lower size threshold \textit{s}\tmsubx{\textup{min}} & 10, 20 & 10 &  &  \\
+   & Direction-aware weights & no, yes & no &  &  \\
+  \cmidrule(lr){1-6}
+  \multirow{3}{*}{ego-splitting} & Local step & components, Leiden & components & \multirow{3}{*}{32} & \multirow{3}{*}{5} \\
+   & Resolution & 0.5 to 6 (8) & 1 &  &  \\
+   & Smallest community kept & 3, 10 & 3 &  &  \\
+  \cmidrule(lr){1-6}
+  \multirow{2}{*}{CD-DAWN} & Proximity threshold \textit{ρ}\tmsub{0} & 0.1 to 0.5 (5) & 0.3 & \multirow{2}{*}{25} & \multirow{2}{*}{5} \\
+   & Overlap threshold \textit{θ}\tmsub{0} & 0.1 to 0.5 (5) & 0.4 &  &  \\
+  \cmidrule(lr){1-6}
+  CPMd & Clique size \textit{k} & 3 to 20 (18) & rule of \S\ref{sec:settings} & 19 & 1 \\
+  \cmidrule(lr){1-6}
+  LinkCommunities & Cut factor \textit{f} & 0.5 to 5 (25) & 1 & 25 & 1 \\
+  \cmidrule(lr){1-6}
+  CoDA & Communities \textit{K} & \textit{n}/10 to \textit{n}/200 (15) & 100 & 16 & 5 \\
+  \cmidrule(lr){1-6}
+  Leiden (baseline) & Resolution & 0.5 to 8 (9) & 1 & 9 & 5 \\
+  \cmidrule(lr){1-6}
+  \multirow{2}{*}{Infomap} & Markov time & 0.3 to 1.5 (29) & 1 & \multirow{2}{*}{58} & \multirow{2}{*}{5} \\
+   & Trials & 1, 10 & 1 &  &  \\
+  \cmidrule(lr){1-6}
+  DC-SBM & Form & flat, nested & shorter description & 2 & 5 \\
+  \bottomrule
+  \end{tabularx}
+  \caption{Each method's grid on the six planted suites of 1,000 nodes: the parameters varied, the values each took, and the documented default, with the number of settings in the grid and of random seeds run at each setting. A parameter with more than three values is given as its range, with the number of its values in parentheses, and \textit{n} is the number of nodes. CPMd's default and CoDA's fixed default are each a further setting of their grids, and the default of the DC-SBM is, on each graph, the form with the shorter description length. CPMd and LinkCommunities are deterministic, and each of their settings was run once.}
+  \label{tab:grids}  % chktex 24
+\end{table}

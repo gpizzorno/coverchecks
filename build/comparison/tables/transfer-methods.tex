@@ -1,0 +1,35 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \setlength{\tabcolsep}{3.5pt}%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccccc}
+  \toprule
+   &  &  &  & \multicolumn{3}{c}{\scriptsize\textbf{Ω}} & \multicolumn{3}{c}{\scriptsize\textbf{F\tmsub{1}}} \\
+  \cmidrule(lr){5-7}\cmidrule(lr){8-10}
+  \scriptsize\textbf{Dataset} & \scriptsize\textbf{Method} & \scriptsize\textbf{Settings} & \scriptsize\textbf{Median \textit{k}} & \scriptsize\textbf{Best} & \scriptsize\textbf{Median} & \scriptsize\textbf{Held out} & \scriptsize\textbf{Best} & \scriptsize\textbf{Median} & \scriptsize\textbf{Held out} \\
+  \midrule
+  \multirow{10}{*}{\corpus{wiki-topcats}} & OSLOM & 384 & 549 & 0.1959 & 0.1359 & 0.1926 & 0.1859 & 0.1493 & 0.1840 \\
+   & SLPA (no shaping) & 36 & 1653 & 0.1503 & 0.1182 & 0.1503 & 0.1457 & 0.1241 & 0.1457 \\
+   & ego-splitting & 32 & 168 & 0.1170 & 0.0946 & 0.1131 & 0.2485 & 0.1599 & 0.2445 \\
+   & CD-DAWN & 25 & 156 & 0.0258 & 0.0143 & 0.0239 & 0.0642 & 0.0580 & 0.0642 \\
+   & CPMd & 19 & 0 & 0.0458 & 0.0002 & 0.0458 & 0.0729 & 0.0228 & 0.0729 \\
+   & LinkCommunities & 25 & 592 & 0.2041 & 0.0998 & 0.1940 & 0.1813 & 0.1257 & 0.1763 \\
+   & CoDA & 16 & 101 & 0.0887 & 0.0351 & 0.0887 & 0.2257 & 0.1385 & 0.2257 \\
+   & Leiden & 9 & 184 & 0.2076 & 0.1942 & 0.2076 & 0.2266 & 0.2121 & 0.2266 \\
+   & Infomap & 58 & 597 & 0.1270 & 0.1008 & 0.1220 & 0.1452 & 0.1386 & 0.1409 \\
+   & DC-SBM & 2 & 55 & 0.1416 & 0.1341 & 0.1416 & 0.2673 & 0.2517 & 0.2673 \\
+  \cmidrule(lr){1-10}
+  \multirow{10}{*}{\corpus{email-Eu-core}} & OSLOM & 384 & 44 & 0.5806 & 0.4502 & --- & 0.5884 & 0.4921 & --- \\
+   & SLPA (no shaping) & 36 & 27 & 0.0064 & 0.0006 & --- & 0.1785 & 0.1220 & --- \\
+   & ego-splitting & 32 & 22 & 0.5609 & 0.3113 & --- & 0.5922 & 0.4509 & --- \\
+   & CD-DAWN & 25 & 5 & 0.0000 & −0.0001 & --- & 0.1207 & 0.0635 & --- \\
+   & CPMd & 19 & 7 & 0.0976 & 0.0318 & --- & 0.3786 & 0.2474 & --- \\
+   & LinkCommunities & 25 & 264 & 0.1545 & 0.0201 & --- & 0.3422 & 0.2709 & --- \\
+   & CoDA & 16 & 24 & 0.2625 & 0.2370 & --- & 0.3917 & 0.3800 & --- \\
+   & Leiden & 9 & 31 & 0.6046 & 0.5279 & --- & 0.5094 & 0.4876 & --- \\
+   & Infomap & 58 & 26 & 0.5548 & 0.1324 & --- & 0.4804 & 0.3219 & --- \\
+   & DC-SBM & 2 & 41 & 0.4593 & 0.4460 & --- & 0.4850 & 0.4613 & --- \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Accuracy of every method on the two real directed graphs that carry a reference cover. \corpus{wiki-topcats} is 25 subsamples of 40 to 60 editorial categories each, an overlapping reference, and \corpus{email-Eu-core} is one graph whose 42 departments form a partition. Leiden is the partition baseline, and Infomap and the DC-SBM are the controls. Each method's grid is its grid on the planted suites at 1,000 nodes (Section~\ref{sec:settings}), with three lower thresholds added for OSLOM, which is run at each of three search depths (3/3, 10/50, and 20/50). \tabterm{SLPA (no shaping)} is run without its size-shaping stage, and each stochastic method at five seeds. \tabterm{Settings} is the size of each grid, and \tabterm{Median \textit{k}} is the median community count over its settings. Each setting is averaged over seeds and graphs, and each index is read at its own best, median, and held-out setting. Held-out selection chooses each subsample's setting on the other 24, and is undefined on \corpus{email-Eu-core}, a single graph.}
+  \label{tab:transfer-methods}  % chktex 24
+\end{table}

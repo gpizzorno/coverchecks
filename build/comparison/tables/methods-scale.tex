@@ -1,0 +1,21 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \toprule
+   & \multicolumn{2}{c}{\scriptsize\textbf{10,000 nodes}} & \multicolumn{2}{c}{\scriptsize\textbf{50,000 nodes}} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  \scriptsize\textbf{Method} & \scriptsize\textbf{all (\textit{n}\tmthick{}=\tmthick{}180)} & \scriptsize\textbf{ov., \textit{μ}\tmthick{}≤\tmthick{}0.5 (\textit{n}\tmthick{}=\tmthick{}75)} & \scriptsize\textbf{all (\textit{n}\tmthick{}=\tmthick{}72)} & \scriptsize\textbf{ov., \textit{μ}\tmthick{}≤\tmthick{}0.5 (\textit{n}\tmthick{}=\tmthick{}45)} \\
+  \midrule
+  ego-splitting & 0.6155 & 0.8177 & 0.8874 & 0.9006 \\
+  OSLOM & 0.7556 & 0.8460 & 0.8774 & 0.8515 \\
+  CoDA & 0.5199 & 0.7704 & 0.7608 & 0.7855 \\
+  Leiden (baseline) & 0.7287 & 0.7337 & 0.8010 & 0.7365 \\
+  SLPA & 0.4452 & 0.6014 & 0.6034 & 0.6071 \\
+  CPMd & 0.4130 & 0.5603 & 0.6268 & 0.5767 \\
+  CD-DAWN & 0.2782 & 0.4107 & 0.4211 & 0.4135 \\
+  LinkCommunities & 0.1940 & 0.2720 & 0.1914 & 0.2064 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Mean accuracy against the planted cover (Ω) on the 10,000-node and 50,000-node suites. At 10,000 nodes, the full grid was evaluated in five realizations. At 50,000 nodes, the graphs at \textit{μ}\tmthick{}≤\tmthick{}0.6 were evaluated in three realizations. Each method is selected from its grid at that size, and the grids differ between the sizes (Section~\ref{sec:comparison-scale}). Scores follow the matched protocol of Table~\ref{tab:methods} and are reported for all graphs and for the subset with planted overlap (\tabterm{ov.}) at \textit{μ}\tmthick{}≤\tmthick{}0.5. The two columns for all graphs span different ranges of \textit{μ} and are not compared. Methods are ordered by the last column.}
+  \label{tab:methods-scale}  % chktex 24
+\end{table}

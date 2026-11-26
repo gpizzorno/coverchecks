@@ -1,0 +1,18 @@
+\begin{wraptable}{R}{0pt}
+ \sffamily\footnotesize%
+ \begin{tabular}{llcc}
+  \toprule
+   &  & \multicolumn{2}{c}{\scriptsize\textbf{Mean Ω}} \\
+  \cmidrule(lr){3-4}
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Weights} & \scriptsize\textbf{All 160} & \scriptsize\textbf{Overlapping} \\
+  \midrule
+  \multirow{2}{*}{OSLOM} & \texttt{-uw} & 0.7734 & 0.7477 \\
+   & \texttt{-w} & 0.7506 & 0.7241 \\
+  \cmidrule(lr){1-4}
+  \multirow{2}{*}{Leiden} & \texttt{-uw} & 0.7688 & 0.7129 \\
+   & \texttt{-w} & 0.6264 & 0.5958 \\
+  \bottomrule
+  \end{tabular}
+  \caption{Mean Ω accuracy under the matched protocol for OSLOM and the partition baseline on the weighted planted suite, each with and without the edge weights. \tabterm{All 160} covers every graph realization, and \tabterm{Overlapping} the 90 with planted overlap at \textit{μ}\tmthick{}≤\tmthick{}0.5. The suite has 16 parameter sets, each in ten realizations at 20 seeds, and both configurations of a method use the same graphs, grid, and seeds.}
+  \label{tab:weight-arms}  % chktex 24
+\end{wraptable}

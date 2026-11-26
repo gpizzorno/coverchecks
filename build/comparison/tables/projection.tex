@@ -1,0 +1,21 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+  \toprule
+   & \multicolumn{2}{c}{\scriptsize\textbf{Matched}} & \multicolumn{4}{c}{\scriptsize\textbf{Undirected minus directed}} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-7}
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Directed} & \scriptsize\textbf{Undirected} & \scriptsize\textbf{Matched} & \scriptsize\textbf{Held out} & \scriptsize\textbf{Default} & \scriptsize\textbf{Median} \\
+  \midrule
+  OSLOM & 0.8030 & 0.8298 & +0.0268 & +0.0290 & +0.0286 & +0.0107 \\
+  SLPA & 0.6234 & 0.7143 & +0.0909 & +0.0878 & +0.1090 & +0.1073 \\
+  ego-splitting & 0.6035 & 0.6025 & −0.0010 & −0.0016 & −0.0076 & −0.0005 \\
+  CD-DAWN & 0.4126 & 0.5226 & +0.1100 & +0.0918 & +0.0182 & +0.0153 \\
+  CPMd & 0.4516 & 0.4739 & +0.0223 & +0.0504 & +0.0250 & +0.0013 \\
+  LinkCommunities & 0.3925 & 0.3900 & −0.0025 & −0.0018 & +0.0018 & −0.0117 \\
+  CoDA & 0.6844 & 0.4056 & −0.2788 & −0.2946 & +0.0309 & −0.1750 \\
+  Leiden (baseline) & 0.7213 & 0.7194 & −0.0019 & −0.0053 & −0.0109 & −0.0060 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Mean accuracy against the planted cover (Ω) of each method on the directed graphs of the main suite and on their undirected projection, in which an edge joins two nodes wherever an arc runs between them, over the 150 graphs with planted overlap at \textit{μ}\tmthick{}≤\tmthick{}0.5. The first two columns are under the matched protocol of Table~\ref{tab:methods}. The last four give the mean difference, paired on the graph, under the matched protocol and the three protocols of Section~\ref{sec:protocol} that use no reference cover on the scored graph: held out, the method's default, and the median over settings. SLPA's grid on the projection omits its direction-aware weighting.}
+  \label{tab:projection}  % chktex 24
+\end{table}

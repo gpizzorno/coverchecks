@@ -1,0 +1,46 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}@{}cclccc}
+  \toprule
+   &  & \scriptsize\textbf{Method} & \scriptsize\textbf{all (\textit{n}\tmthick{}=\tmthick{}360)} & \scriptsize\textbf{\textit{μ}\tmthick{}≤\tmthick{}0.5 (\textit{n}\tmthick{}=\tmthick{}200)} & \scriptsize\textbf{\textit{μ}\tmthick{}≤\tmthick{}0.5, ov. (\textit{n}\tmthick{}=\tmthick{}150)} \\
+  \midrule
+   & \multirow{8}{*}{\rotatebox[origin=c]{90}{Block-model}} & OSLOM & 0.5969 & 0.8762 & 0.8404 \\
+   &  & Leiden (baseline) & 0.5277 & 0.7832 & 0.7136 \\
+   &  & CoDA & 0.3743 & 0.6158 & 0.5817 \\
+   &  & ego-splitting & 0.3715 & 0.5847 & 0.5638 \\
+   &  & SLPA & 0.4043 & 0.6071 & 0.5351 \\
+   &  & LinkCommunities & 0.2697 & 0.4328 & 0.3003 \\
+   &  & CPMd & 0.2385 & 0.3881 & 0.2667 \\
+   &  & CD-DAWN & 0.0744 & 0.1279 & 0.0832 \\
+  \cmidrule(lr){1-6}
+   & \multirow{8}{*}{\rotatebox[origin=c]{90}{Three-membership}} & OSLOM & 0.5043 & 0.7236 & 0.6315 \\
+   &  & Leiden (baseline) & 0.5043 & 0.7021 & 0.6028 \\
+   &  & CoDA & 0.3880 & 0.6353 & 0.5636 \\
+   &  & ego-splitting & 0.3858 & 0.5805 & 0.5440 \\
+   &  & SLPA & 0.4310 & 0.6116 & 0.5189 \\
+   &  & CPMd & 0.2800 & 0.4615 & 0.3657 \\
+   &  & LinkCommunities & 0.2877 & 0.4663 & 0.3492 \\
+   &  & CD-DAWN & 0.2458 & 0.4294 & 0.3280 \\
+  \cmidrule(lr){1-6}
+   & \multirow{8}{*}{\rotatebox[origin=c]{90}{Four-membership}} & OSLOM & 0.4495 & 0.6382 & 0.5177 \\
+   &  & Leiden (baseline) & 0.4570 & 0.6318 & 0.5091 \\
+   &  & ego-splitting & 0.3531 & 0.5288 & 0.4750 \\
+   &  & CoDA & 0.3471 & 0.5659 & 0.4711 \\
+   &  & SLPA & 0.3902 & 0.5512 & 0.4385 \\
+   &  & CPMd & 0.2671 & 0.4375 & 0.3336 \\
+   &  & LinkCommunities & 0.2722 & 0.4411 & 0.3155 \\
+   &  & CD-DAWN & 0.2035 & 0.3539 & 0.2274 \\
+  \cmidrule(lr){1-6}
+   & \multirow{8}{*}{\rotatebox[origin=c]{90}{Five-membership}} & Leiden (baseline) & 0.4327 & 0.5951 & 0.4601 \\
+   &  & OSLOM & 0.4212 & 0.5939 & 0.4586 \\
+   &  & ego-splitting & 0.3302 & 0.4924 & 0.4266 \\
+   &  & CoDA & 0.3232 & 0.5247 & 0.4162 \\
+   &  & SLPA & 0.3659 & 0.5161 & 0.3915 \\
+   &  & CPMd & 0.2554 & 0.4154 & 0.3042 \\
+   &  & LinkCommunities & 0.2626 & 0.4237 & 0.2924 \\
+   &  & CD-DAWN & 0.1719 & 0.2971 & 0.1516 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Mean accuracy against the planted cover (Ω) on the robustness suites of Section~\ref{sec:generalisation}, on the subsets of Table~\ref{tab:methods} and under its matched protocol. The block-model suite replaces the generator with the directed block model, and the other three raise the main suite to three, four, and five memberships per overlapping node. Every suite is built on the grid of the main suite, and each of its 36 graphs is drawn in ten realizations, each scored as a graph of its own. The heading \tabterm{ov.} marks the graphs with planted overlap. Suites are named as in Table~\ref{tab:corpora}. Within each suite the methods, the partition baseline amongst them, are ordered by the last column.}
+  \label{tab:methods-controls}  % chktex 24
+\end{table}

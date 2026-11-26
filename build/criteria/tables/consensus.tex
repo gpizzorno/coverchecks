@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccc}
+  \toprule
+   & \multicolumn{3}{c}{\scriptsize\textbf{\textit{τ}\tmthick{}=\tmthick{}0.5}} & \multicolumn{3}{c}{\scriptsize\textbf{\textit{τ}\tmthick{}=\tmthick{}0.7}} \\
+  \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+  \scriptsize\textbf{Runs} & \scriptsize\textbf{Ω} & \scriptsize\textbf{95\% interval} & \scriptsize\textbf{Overlap} & \scriptsize\textbf{Ω} & \scriptsize\textbf{95\% interval} & \scriptsize\textbf{Overlap} \\
+  \midrule
+  8 & 0.6367 & 0.6243--0.6488 & 8.90\% & 0.6961 & 0.6848--0.7081 & 4.19\% \\
+  16 & 0.7098 & 0.6959--0.7224 & 7.03\% & 0.7527 & 0.7416--0.7657 & 3.43\% \\
+  32 & 0.7505 & 0.7367--0.7659 & 6.42\% & 0.8024 & 0.7960--0.8090 & 3.43\% \\
+  64 & 0.7822 & 0.7701--0.7971 & 6.28\% & 0.8416 & 0.8272--0.8545 & 3.43\% \\
+  128 & 0.8114 & 0.7901--0.8328 & 6.19\% & 0.8717 & 0.8597--0.8829 & 3.37\% \\
+  256 & 0.8399 & 0.8322--0.8485 & 5.92\% & 0.9044 & 0.8950--0.9121 & 3.25\% \\
+  512 & 0.8720 & 0.8653--0.8803 & 5.99\% & 0.9245 & 0.9186--0.9308 & 3.34\% \\
+  1,024 & 0.8566 & 0.8384--0.8723 & 5.69\% & 0.9305 & 0.9254--0.9350 & 3.41\% \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Agreement between eight consensus streams of OSLOM on the \corpus{Advogato} trust network by number of input runs, at two co-association thresholds (\textit{τ}\tmthick{}=\tmthick{}0.5 left, \textit{τ}\tmthick{}=\tmthick{}0.7 right). Ω is the mean over the 28 pairs of streams, with a 95 percent percentile interval from resampling the streams, and \tabterm{Overlap} is the share of nodes placed in more than one community, averaged over the streams.}
+  \label{tab:consensus}  % chktex 24
+\end{table}

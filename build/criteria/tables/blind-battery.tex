@@ -1,0 +1,16 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc}
+  \toprule
+  \scriptsize\textbf{Dataset} & \scriptsize\textbf{Weights} & \scriptsize\textbf{Ω} & \scriptsize\textbf{\textup{NMI}\tmsubx{\textup{max}}} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{ov}}} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{dwo}}} & \scriptsize\textbf{Overlap} \\
+  \midrule
+  \multirow{2}{*}{\corpus{Enron}, internal} & \texttt{-uw} & 0.500 & 0.372 & 0.239 & 0.238 & 6.59\% \\
+   & \texttt{-w} & \textbf{0.597} & \textbf{0.473} & \textbf{0.403} & \textbf{0.257} & 2.57\% \\
+  \cmidrule(lr){1-7}
+  \multirow{2}{*}{\corpus{Enron}, unrestricted} & \texttt{-uw} & \textbf{0.626} & 0.535 & 0.359 & \textbf{0.135} & 3.87\% \\
+   & \texttt{-w} & 0.608 & \textbf{0.573} & \textbf{0.477} & 0.080 & 0.90\% \\
+  \bottomrule
+  \end{tabular*}
+  \caption{The four reference-free diagnostics for OSLOM with and without the graph's edge weights, on the internal and the unrestricted \corpus{Enron} graph, each the mean over 20 seeds. \tabterm{Overlap} is the fraction of nodes placed in more than one community. The better value of each pair is set in bold where a bootstrap that resamples the seeds the two configurations share resolved the difference at 95 percent. \textit{Q}\tmsubx{\textit{dwo}} is scored on the graph's own weights for both configurations.}
+  \label{tab:blind-battery}  % chktex 24
+\end{table}

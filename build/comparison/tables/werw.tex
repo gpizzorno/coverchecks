@@ -1,0 +1,20 @@
+\begin{wraptable}{R}{0pt}
+ \sffamily\footnotesize%
+ \begin{tabular}{lccccc}
+  \toprule
+   & \multicolumn{3}{c}{\scriptsize\textbf{Δ}} &  &  \\
+  \cmidrule(lr){2-4}
+  \scriptsize\textbf{Variant} & \scriptsize\textbf{Mean} & \scriptsize\textbf{Med.} & \scriptsize\textbf{\textit{μ}\tmthick{}≥\tmthick{}0.5} & \scriptsize\textbf{Wins} & \scriptsize\textbf{Loss.} \\
+  \midrule
+  R/→/20/D & −0.0686 & −0.0286 & −0.1002 & 0 & 435 \\
+  U/↔/20/D & −0.0684 & −0.0236 & −0.1018 & 6 & 380 \\
+  R/↔/5/D & −0.0663 & −0.0240 & −0.0985 & 0 & 395 \\
+  R/↔/20/D & −0.0654 & −0.0225 & −0.0974 & 0 & 394 \\
+  R/↔/20/U & −0.0642 & −0.0232 & −0.0965 & 0 & 395 \\
+  \cmidrule(lr){1-6}
+  Unit weights & −0.0682 & −0.0237 & −0.1015 & 7 & 379 \\
+  \bottomrule
+  \end{tabular}
+  \caption{Change in Ω accuracy for each WERW-Kpath pre-weighting variant relative to the unweighted control on the same graph, threshold, and coverage. Each variant is named by four choices: how a walk selects its next edge, reinforced (\tabterm{R}) by the weights accumulated so far, as published, or uniformly (\tabterm{U}), whether it traverses out-edges (\tabterm{→}) only or edges in both directions (\tabterm{↔}), its maximum length \textit{κ}, and whether its first vertex is drawn in proportion to degree (\tabterm{D}) or uniformly (\tabterm{U}). The last row gives unit weights passed to the weighted configuration, \texttt{-w}, at the same settings. Δ is the row's score minus the control score, its mean (also at \textit{μ}\tmthick{}≥\tmthick{}0.5 alone) and median (\tabterm{Med.}) over the paired comparisons. \tabterm{Wins} and \tabterm{Loss.} count the positive and negative differences. Each row has 540 comparisons, the 36 graphs of the suite's first realization at 15 settings, and all remaining pairs are exact ties.}
+  \label{tab:werw}  % chktex 24
+\end{wraptable}

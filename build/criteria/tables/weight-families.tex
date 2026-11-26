@@ -1,0 +1,25 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \setlength{\tabcolsep}{3.5pt}%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lclccccccccccc}
+  \toprule
+   &  &  & \multicolumn{2}{c}{\scriptsize\textbf{More accurate}} &  & \multicolumn{3}{c}{\scriptsize\textbf{Prefer \texttt{-w}}} & \multicolumn{3}{c}{\scriptsize\textbf{Change in Ω}} & \multicolumn{2}{c}{\scriptsize\textbf{Gains ≥\tmthick{}0.097}} \\
+  \cmidrule(lr){4-5}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(lr){13-14}
+  \scriptsize\textbf{Weights from} & \scriptsize\textbf{Tilt} & \scriptsize\textbf{Contrast} & \scriptsize\textbf{\texttt{-uw}} & \scriptsize\textbf{\texttt{-w}} & \scriptsize\textbf{Gain} & \scriptsize\textbf{Ω} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{ov}}} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{dwo}}} & \scriptsize\textbf{Own} & \scriptsize\textbf{Const.} & \scriptsize\textbf{Perm.} & \scriptsize\textbf{Cells} & \scriptsize\textbf{\texttt{-w} better} \\
+  \midrule
+  Power law & --- & 2.17--2.52 & 124 & 18 & 0.0195 & 49 & 88 & 117 & −0.016 & −0.002 & −0.065 & 14/4,234 & 9 \\
+  \cmidrule(lr){1-14}
+  \multirow{3}{*}{\corpus{Enron}} & 0.2 & 1.65--2.86 & 158 & 2 & 0.0487 & 28 & 54 & 154 & −0.046 & −0.002 & −0.103 & 8/4,790 & 6 \\
+   & 0.3 & 1.29--2.14 & 158 & 2 & 0.0741 & 19 & 43 & 156 & −0.062 & −0.002 & −0.103 & 5/4,800 & 4 \\
+   & 0.5 & 0.78--1.29 & 160 & 0 & 0.1319 & 18 & 35 & 160 & −0.104 & −0.002 & −0.102 & 7/4,800 & 1 \\
+  \cmidrule(lr){1-14}
+  \multirow{5}{*}{\corpus{Advogato}} & 0.0 & 1.19--1.21 & 125 & 14 & 0.0742 & 70 & 79 & 56 & +0.003 & −0.002 & −0.001 & 204/4,191 & 5 \\
+   & 0.1 & 1.15--1.17 & 127 & 12 & 0.0777 & 70 & 80 & 54 & +0.005 & −0.002 & −0.001 & 223/4,193 & 7 \\
+   & 0.2 & 1.11--1.12 & 126 & 13 & 0.0798 & 69 & 76 & 55 & +0.005 & −0.002 & 0.000 & 203/4,194 & 6 \\
+   & 0.3 & 1.07--1.08 & 126 & 13 & 0.0828 & 61 & 81 & 55 & +0.002 & −0.002 & −0.001 & 240/4,193 & 9 \\
+   & 0.5 & 0.99--1.01 & 123 & 15 & 0.0888 & 58 & 75 & 53 & −0.002 & −0.002 & −0.001 & 184/4,200 & 6 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{The diagnostics of Table~\ref{tab:planted-battery} under three kinds of edge weight, on the same 16 planted graphs in ten realizations each, at 20 seeds: the power law of the weighted planted suite, and weights drawn from \corpus{Enron}'s and \corpus{Advogato}'s own. \tabterm{Tilt} is the probability that an edge is given the weight that runs against its community, from 0 (every weight follows the planted communities) to 0.5 (none does), and the power law has none. \tabterm{Contrast} is the realized ratio of the mean internal to the mean external edge weight. At the setting used on \corpus{Enron}, \tabterm{More accurate} counts the realizations on which each configuration was the more accurate, and \tabterm{Gain} is the mean accuracy gained by withholding the weights. \tabterm{Prefer \texttt{-w}} counts, amongst the realizations on which the unweighted configuration was the more accurate, those on which each diagnostic preferred the weighted one. \tabterm{Change in Ω} is the mean change in stability from the unweighted configuration when the weighted code path read the graph's own weights (\tabterm{Own}), constant weights (\tabterm{Const.}), and weights permuted across edges (\tabterm{Perm.}, the mean of five permutations). Over every setting at both search depths, \tabterm{Cells} counts those in which the weighted configuration was the more stable by at least 0.097, the gain on \corpus{Enron}, amongst the cells whose configurations differed in accuracy, and \tabterm{\texttt{-w} better} counts those of them in which it was also the more accurate.}
+  \label{tab:weight-families}  % chktex 24
+\end{table}

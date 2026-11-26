@@ -1,0 +1,18 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccccc}
+  \toprule
+   &  &  &  & \multicolumn{4}{c}{\scriptsize\textbf{Prefer \texttt{-w}}} \\
+  \cmidrule(lr){5-8}
+  \scriptsize\textbf{Planted overlap} & \scriptsize\textbf{Graphs} & \scriptsize\textbf{\texttt{-uw} more accurate} & \scriptsize\textbf{Of which less resolved} & \scriptsize\textbf{Ω} & \scriptsize\textbf{\textup{NMI}\tmsubx{\textup{max}}} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{ov}}} & \scriptsize\textbf{\textit{Q}\tmsubx{\textit{dwo}}} \\
+  \midrule
+  0\% & 40 & 14 & 1 & 2 & 2 & 2 & 7 \\
+  10\% & 40 & 35 & 14 & 24 & 25 & 14 & 35 \\
+  30\% & 40 & 38 & 37 & 8 & 7 & 36 & 38 \\
+  50\% & 40 & 37 & 36 & 15 & 11 & 36 & 37 \\
+  All & 160 & 124 & 88 & 49 & 45 & 88 & 117 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{The reference-free diagnostics of Table~\ref{tab:blind-battery} on the weighted planted suite, for OSLOM with and without the graph's edge weights at the setting used on \corpus{Enron} (threshold 0.1, coverage 0.5, search depth 3/3) and 20 seeds, on the 16 graphs in ten realizations each. At each level of planted overlap, the table counts the realizations on which the unweighted configuration was the more accurate. Of those, it counts the ones on which the weighted configuration was also the less resolved, by the effective community count of Section~\ref{sec:discussion-composition}, and the less overlapping, and the ones on which each diagnostic preferred the weighted configuration. \textit{Q}\tmsubx{\textit{dwo}} is read on the graph's own weights, as on \corpus{Enron}.}
+  \label{tab:planted-battery}  % chktex 24
+\end{table}

@@ -1,0 +1,19 @@
+\begin{wraptable}{R}{0pt}
+ \sffamily\footnotesize%
+ \begin{tabular}{lcccccccc}
+  \toprule
+  \scriptsize\textbf{Method} & \scriptsize\textbf{1k} & \scriptsize\textbf{2k} & \scriptsize\textbf{5k} & \scriptsize\textbf{10k} & \scriptsize\textbf{20k} & \scriptsize\textbf{50k} & \scriptsize\textbf{Exp.} & \scriptsize\textbf{\textit{R}\tmsup{2}} \\
+  \midrule
+  Leiden & 0.11 & 0.24 & 0.71 & 1.60 & 3.59 & 10.1 & 1.16 & 1.000 \\
+  CPMd & 0.29 & 0.50 & 1.45 & 2.97 & 6.17 & 16.6 & 1.05 & 0.999 \\
+  SLPA & 0.34 & 0.60 & 1.79 & 4.12 & 8.55 & 20.7 & 1.08 & 0.998 \\
+  LinkCommunities & 0.57 & 1.34 & 3.61 & 7.60 & 15.8 & 41.8 & 1.09 & 0.999 \\
+  ego-splitting & 0.85 & 2.04 & 6.71 & 15.4 & 33.1 & 89.5 & 1.20 & 0.998 \\
+  CD-DAWN & 1.73 & 4.59 & 14.1 & 31.0 & 65.1 & 161 & 1.16 & 0.996 \\
+  CoDA & 18.9 & 22.9 & 31.8 & 66.4 & 144 & 380 & 0.78 & 0.942 \\
+  OSLOM & 20.0 & 46.6 & 145 & 345 & 979 & 4,157 & 1.35 & 0.996 \\
+  \bottomrule
+  \end{tabular}
+  \caption{Median wall-clock time in seconds per run over three seeds, on one core of cluster nodes of a single series, with each method at its documented default setting. Columns give the number of nodes in thousands (k). The graphs are a single planted family at constant density, so edges rise with nodes. \tabterm{Exp.} is the least-squares slope of \textup{log} seconds on \textup{log}\tmthin{}\textit{n}, and \textit{R}\tmsup{2} is the coefficient of determination of that fit. Methods are ordered by their time at 50,000 nodes, the fastest first.}
+  \label{tab:timing}  % chktex 24
+\end{wraptable}

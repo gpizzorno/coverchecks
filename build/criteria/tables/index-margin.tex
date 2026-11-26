@@ -1,0 +1,18 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \toprule
+  \scriptsize\textbf{Suite} & \scriptsize\textbf{Planted overlap} & \scriptsize\textbf{Ω} & \scriptsize\textbf{\textup{NMI}\tmsubx{\textup{max}}} & \scriptsize\textbf{\textit{F}\tmsub{1}} \\
+  \midrule
+  \multirow{3}{*}{Main} & 10\% & +0.0533 (45/50) & +0.0513 (43/50) & +0.0147 (41/50) \\
+   & 30\% & +0.1088 (50/50) & +0.1433 (49/50) & +0.0567 (49/50) \\
+   & 50\% & +0.0831 (43/50) & +0.2092 (48/50) & +0.1042 (48/50) \\
+  \cmidrule(lr){1-5}
+  \multirow{3}{*}{Three-membership} & 10\% & +0.0431 (36/50) & +0.0400 (33/50) & +0.0133 (33/50) \\
+   & 30\% & +0.0419 (34/50) & +0.1626 (49/50) & +0.0798 (47/50) \\
+   & 50\% & +0.0011 (26/50) & +0.0661 (40/50) & +0.0387 (30/50) \\
+  \bottomrule
+  \end{tabular*}
+  \caption{OSLOM's margin over the partition baseline under each of the three indices of Section~\ref{sec:accuracy}, on the graphs at \textit{μ}\tmthick{}≤\tmthick{}0.5, paired graph by graph over ten realizations of each suite, at the setting Ω selects. Parentheses give the number of graphs on which the margin was positive. Margins may be compared down a column and counts across a row, but margins may not be compared across columns, since the three indices do not share a scale.}
+  \label{tab:index-margin}  % chktex 24
+\end{table}

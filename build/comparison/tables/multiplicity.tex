@@ -1,0 +1,28 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+  \toprule
+   &  &  &  &  & \multicolumn{2}{c}{\scriptsize\textbf{Ω positive}} \\
+  \cmidrule(lr){6-7}
+  \scriptsize\textbf{Suite} & \scriptsize\textbf{Overlap} & \scriptsize\textbf{Ω} & \scriptsize\textbf{\textup{NMI}\tmsubx{\textup{max}}} & \scriptsize\textbf{F\tmsub{1}} & \scriptsize\textbf{Realizations} & \scriptsize\textbf{Mixing values} \\
+  \midrule
+  \multirow{3}{*}{Main} & 10\% & +0.0533 (45/50) & +0.0513 (43/50) & +0.0147 (41/50) & 10/10 & 5/5 \\
+   & 30\% & +0.1088 (50/50) & +0.1433 (49/50) & +0.0567 (49/50) & 10/10 & 5/5 \\
+   & 50\% & +0.0831 (43/50) & +0.2092 (48/50) & +0.1042 (48/50) & 10/10 & 4/5 \\
+  \cmidrule(lr){1-7}
+  \multirow{3}{*}{Three-membership} & 10\% & +0.0431 (36/50) & +0.0400 (33/50) & +0.0133 (33/50) & 10/10 & 4/5 \\
+   & 30\% & +0.0419 (34/50) & +0.1626 (49/50) & +0.0798 (47/50) & 10/10 & 3/5 \\
+   & 50\% & +0.0011 (26/50) & +0.0661 (40/50) & +0.0387 (30/50) & 7/10 & 3/5 \\
+  \cmidrule(lr){1-7}
+  \multirow{3}{*}{Four-membership} & 10\% & +0.0312 (37/50) & +0.0308 (35/50) & +0.0107 (33/50) & 10/10 & 4/5 \\
+   & 30\% & +0.0022 (21/50) & +0.1500 (49/50) & +0.0831 (47/50) & 4/10 & 2/5 \\
+   & 50\% & −0.0076 (21/50) & +0.0097 (36/50) & −0.0036 (23/50) & 1/10 & 2/5 \\
+  \cmidrule(lr){1-7}
+  \multirow{3}{*}{Five-membership} & 10\% & +0.0227 (32/50) & +0.0241 (31/50) & +0.0091 (29/50) & 10/10 & 3/5 \\
+   & 30\% & −0.0205 (8/50) & +0.0848 (49/50) & +0.0476 (47/50) & 0/10 & 1/5 \\
+   & 50\% & −0.0067 (22/50) & +0.0032 (33/50) & −0.0076 (15/50) & 1/10 & 3/5 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{OSLOM's margin over the partition baseline as the number of communities each overlapping node belongs to rises from two to five, on the graphs with planted overlap at \textit{μ}\tmthick{}≤\tmthick{}0.5, paired graph by graph over ten realizations of each, every method at five seeds under the matched protocol. Suites are named as in Table~\ref{tab:corpora}, and \tabterm{Overlap} is the percentage of nodes planted in more than one community. Parentheses give the graphs on which the margin was positive. The two columns under \tabterm{Ω positive} count the realizations whose Ω margin, averaged over the row's five mixing parameters, was positive, and the mixing parameters whose Ω margin, averaged over the ten realizations, was positive. \textup{NMI}\tmsubx{\textup{max}} and F\tmsub{1} are read at the setting Ω selects, and their margins may be read for sign but not compared in size with Ω's.}
+  \label{tab:multiplicity}  % chktex 24
+\end{table}

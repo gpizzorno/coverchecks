@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+  \toprule
+   & \multicolumn{3}{c}{\scriptsize\textbf{Seconds at 50,000 nodes}} & \multicolumn{3}{c}{\scriptsize\textbf{Exponent, 10,000 to 50,000 nodes}} \\
+  \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+  \scriptsize\textbf{Method} & \scriptsize\textbf{Degree 10} & \scriptsize\textbf{Degree 30} & \scriptsize\textbf{Degree 60} & \scriptsize\textbf{Degree 10} & \scriptsize\textbf{Degree 30} & \scriptsize\textbf{Degree 60} \\
+  \midrule
+  Leiden & 8.03 & 15.4 & 28.1 & 1.14 & 1.18 & 1.21 \\
+  CPMd & 5.65 & 283 & > 255,600 & 1.16 & 0.77 &  \\
+  SLPA & 17.1 & 39.7 & 72.7 & 1.14 & 1.14 & 1.12 \\
+  LinkCommunities & 15.4 & 273 & 1,789 & 1.09 & 1.07 & 1.13 \\
+  ego-splitting & 65.5 & 219 & 534 & 1.16 & 1.18 & 1.25 \\
+  CD-DAWN & 105 & 719 & 2,314 & 1.27 & 1.14 & 1.18 \\
+  CoDA & 208 & 1,361 & 5,124 & 1.04 & 1.01 & 0.95 \\
+  OSLOM & 3,265 & 6,684 & 9,887 & 1.52 & 1.47 & 1.47 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Wall-clock time against density. The planted family of Table~\ref{tab:timing}, which requests a mean degree of 15, was rebuilt at requested mean degrees of ten, 30, and 60, realized as 9.0, 25.8, and 47.9 at 50,000 nodes. Seconds are medians over three seeds. Each exponent is the slope between the two sizes, both timed in one job on one node, and the seconds at different degrees come from separate jobs. A cell in which every seed reached the time limit shows the limit as a lower bound and has no exponent. Methods are in the order of Table~\ref{tab:timing}.}
+  \label{tab:timing-density}  % chktex 24
+\end{table}

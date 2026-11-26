@@ -1,0 +1,19 @@
+\begin{wraptable}{R}{0pt}
+ \sffamily\footnotesize%
+ \begin{tabular}{lccc}
+  \toprule
+  \scriptsize\textbf{Method} & \scriptsize\textbf{100k} & \scriptsize\textbf{200k} & \scriptsize\textbf{500k} \\
+  \midrule
+  Leiden & 26.3 & 59.1 & 163 \\
+  CPMd & 29.4 & 64.3 & 215 \\
+  SLPA & 44.1 & 92.8 & 275 \\
+  LinkCommunities & 91.8 & 186 & 464 \\
+  ego-splitting & 219 & 470 & 1,580 \\
+  CD-DAWN & 380 & 703 & 1,778 \\
+  CoDA & 748 & 1,598 & 3,920 \\
+  OSLOM & 11,431 & 27,002 & 91,732 \\
+  \bottomrule
+  \end{tabular}
+  \caption{Median wall-clock time in seconds per run at three larger sizes of the planted family of Table~\ref{tab:timing}, in thousands of nodes (k), with that table's seeds, core, settings, node series, and order of methods. The requested density is unchanged, and the realized mean degree was 13.4 to 13.5. Each size of each method ran as a separate job.}
+  \label{tab:timing-large}  % chktex 24
+\end{wraptable}

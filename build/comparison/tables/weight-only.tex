@@ -1,0 +1,22 @@
+\begin{table}[b!]
+ \sffamily\footnotesize%
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccc}
+  \toprule
+   & \multicolumn{4}{c}{\scriptsize\textbf{OSLOM}} & \multicolumn{4}{c}{\scriptsize\textbf{Partition baseline}} \\
+  \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+   & \multicolumn{2}{c}{\scriptsize\textbf{Two-valued}} & \multicolumn{2}{c}{\scriptsize\textbf{Power law}} & \multicolumn{2}{c}{\scriptsize\textbf{Two-valued}} & \multicolumn{2}{c}{\scriptsize\textbf{Power law}} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\scriptsize\textbf{Contrast} & \scriptsize\textbf{150--300} & \scriptsize\textbf{30--100} & \scriptsize\textbf{150--300} & \scriptsize\textbf{30--100} & \scriptsize\textbf{150--300} & \scriptsize\textbf{30--100} & \scriptsize\textbf{150--300} & \scriptsize\textbf{30--100} \\
+  \midrule
+  99 & 0.641 & 0.098 & 0.254 & 0.036 & 0.710 & 0.282 & 0.549 & 0.163 \\
+  19 & 0.473 & 0.021 & 0.107 & 0.013 & 0.695 & 0.233 & 0.452 & 0.049 \\
+  9 & 0.070 & 0.000 & 0.034 & 0.006 & 0.673 & 0.186 & 0.273 & 0.023 \\
+  4 & 0.000 & 0.000 & 0.005 & 0.002 & 0.485 & 0.095 & 0.021 & 0.010 \\
+  2.3 & 0.000 & 0.000 & 0.002 & 0.001 & 0.110 & 0.042 & 0.007 & 0.004 \\
+  1.5 & 0.000 & 0.000 & 0.000 & 0.000 & 0.010 & 0.011 & 0.002 & 0.002 \\
+  1.0 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.001 & 0.000 \\
+  0.67 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Accuracy (Ω against the planted cover) of OSLOM and the partition baseline, each given the edge weights, on graphs whose communities are planted in the weights alone. Under \tabterm{Two-valued}, internal edges carry the printed multiple of the weight of external ones. Under \tabterm{Power law}, the weights follow the power law of the other weighted suites, and the printed contrast is the requested one. Columns give the planted community sizes. Each cell is the mean over the 20 graphs at that point, four levels of planted overlap in five realizations, with each method at its best setting (OSLOM at search depth 10/50, five seeds).}
+  \label{tab:weight-only}  % chktex 24
+\end{table}
