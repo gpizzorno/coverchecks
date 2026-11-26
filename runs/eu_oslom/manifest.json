@@ -1,0 +1,171 @@
+{
+  "dataset": "email-eu-core",
+  "graph_label": "email_eu_core",
+  "grid": {
+    "threshold": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "coverage": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "werw_arm": [
+      {
+        "werw": "none"
+      }
+    ]
+  },
+  "combinations": [
+    {
+      "coverage": 0.1,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "5961f2a1e65b"
+    },
+    {
+      "coverage": 0.1,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "2420d79292f6"
+    },
+    {
+      "coverage": 0.1,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "593fb0a87fc1"
+    },
+    {
+      "coverage": 0.3,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "99ed1117a74c"
+    },
+    {
+      "coverage": 0.3,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "d9e331d45f4f"
+    },
+    {
+      "coverage": 0.3,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "ece8b416a24b"
+    },
+    {
+      "coverage": 0.5,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "ac8b64f3fffb"
+    },
+    {
+      "coverage": 0.5,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "2226680cfd1a"
+    },
+    {
+      "coverage": 0.5,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "997c106d60d2"
+    },
+    {
+      "coverage": 0.7,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "4b2ad91ddd2a"
+    },
+    {
+      "coverage": 0.7,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "bfc6a8a70d42"
+    },
+    {
+      "coverage": 0.7,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "c34a2bb70c54"
+    },
+    {
+      "coverage": 0.9,
+      "threshold": 0.05,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "367310618280"
+    },
+    {
+      "coverage": 0.9,
+      "threshold": 0.1,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "edad74228511"
+    },
+    {
+      "coverage": 0.9,
+      "threshold": 0.2,
+      "werw_arm": {
+        "werw": "none"
+      },
+      "graph_label": "email_eu_core",
+      "combination_id": "51ee49876a51"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 15,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega",
+    "onmi",
+    "ari"
+  ],
+  "keep_covers": true,
+  "method": "oslom"
+}

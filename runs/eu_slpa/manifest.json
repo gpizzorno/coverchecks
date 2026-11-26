@@ -1,0 +1,3173 @@
+{
+  "dataset": "email-eu-core",
+  "graph_label": "email_eu_core",
+  "grid": {
+    "threshold": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "max_iterations": [
+      20,
+      50
+    ],
+    "min_community_size": [
+      5,
+      10,
+      20
+    ],
+    "max_community_size": [
+      120,
+      200
+    ],
+    "target_size_range": [
+      [
+        10,
+        60
+      ],
+      [
+        15,
+        80
+      ]
+    ],
+    "use_dlpa_weights": [
+      false,
+      true
+    ]
+  },
+  "combinations": [
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "4e6827e9f5b0"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "2b842efc44f5"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "37f88211afeb"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "54af03a38f86"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "198b61b6a90c"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "25b82221de73"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "365b0e1cecfc"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "96d4853d2823"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "2f7624f82f14"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "00fce8c8fadb"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "4a9146361f71"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "33d78c1d5171"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "3771b855e532"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "39c96d39eac5"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "aa324161af57"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "d896f3e9dce7"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "30c255b3c581"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "2d8eaa7d883a"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "10a69df16ff8"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "19d54d4210ff"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "dbfbf068440d"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "35bea7acda04"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "67596b653034"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "2a9aa40f1b5f"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "d51558345c0a"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "9ff23ceabf49"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "0d88c40da023"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "41b446f9dc93"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "bcee5a760e94"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "4b914100b8d5"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "0bf9e5843c11"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "0d979168fb4a"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "55de39762711"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "bcca5a6a3d9a"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "81cf4eacd13c"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "ffc90c6938b0"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "75f953675954"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "5e0a71f0ea42"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "941fefa20482"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "bbe095f527c5"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "c5264abbd2ec"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "2a9f2ce5c1e5"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "20a99bcd884f"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "71e5328a4737"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "80a5e9df9af1"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "424742caa623"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "6ccffd54e486"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "5668b0930314"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "58c817776693"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "b003ed996441"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "e479b148bfe6"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "bc2878f9d954"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "5abac2f4af36"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "337ad933ed82"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "f19d91ab0acf"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "cb391d66117e"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "a1e50faad9b6"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "7bf0608f6467"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "03d73ae74462"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "3c5204b714d9"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "5972ce2302db"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "2ef5bb9a8803"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "9756baa657e7"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "736984a964ec"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "d3acad6db8d3"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "c87b92c30cb2"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "2672562c9f4c"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "6222358a35e5"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "e2785f5744bc"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "db4fa0b05653"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "4600be723b51"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "fb8d0f2cd7be"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "09dbe4949691"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "e49e50731a0c"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "6cb67d8ff5cd"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "619911dc2f10"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "534d5f2fcf0c"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "e9a4d300d3e6"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "3c3e79335d1f"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "3cc790daf777"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "1501b1e8ba7e"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "6a6fb176d147"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "2be4d6db274f"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "3c1c2fac76b7"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "711d01d1f88b"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "1601b9839fad"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "8cda695ca0d4"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "539f0833d5ad"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "e7d264bc8cb8"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "f9265f0dd0d8"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "93aea6337d45"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "a116e32cac5f"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "db7097015a15"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "c34633a94fef"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "ce35f5cf5df6"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "4c026f05d78d"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "e10136dabceb"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "dd25d1f8cf95"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "10c1d08e6828"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "e1559eff2936"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "605b5eff19e0"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "389539f06893"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "828347b5d8d1"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "a65631148798"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "c4549fb730fe"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "38b40aa5d48e"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "707351f77c67"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "1f1b231225a5"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "2173abb47bf0"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "e83a39167fa2"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "b9e551174def"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "855abdaf7077"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "773f21bf4d28"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "e390a545f016"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "f1f19235c419"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "4db25aa43db4"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "91cca7647d23"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "e0bf7dd8d0dd"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "0d939e59f9ca"
+    },
+    {
+      "max_community_size": 120,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "8552d34d0bfd"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "c01a809a6c5f"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "6e2374ace3c0"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "384611072882"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "cdd24f996a89"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "ae2b8b9c382a"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "9c6cc55d6697"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "2e22b52abeaa"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "b66b460b8055"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "3634b6c50972"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "6e71cd80b1e2"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "1068836efc95"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "a1e5e50f76e8"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "f60e87def182"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "dadbe3d72765"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "5a6a15e44f25"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "701f7e430961"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "7b3a58b077b0"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "b75da0bc35a6"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "a518895633ee"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "3f120e15fb02"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "d81a01ae9b89"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "acdc3e38e92f"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "8b268452df9b"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "b7c2429f82aa"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "1f92ed305019"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "839c7666926c"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "941384190e1b"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "d63ddc5a0792"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "265d8e17e5c7"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "bb00adac2c92"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "3641c179c109"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "e01395616372"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "b211666cef19"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "2cc534297269"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "caeb09155532"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "2165740ce21e"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "8e2f6fee45c0"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "f9d09b7b5f89"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "506c3bc5caf2"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "f3f86b387e23"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "8ae7214d783d"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "96bcea9c7600"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "1a285198c0a0"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "ebe0cd069df6"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "57bb47ee594e"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "6e868dacc24b"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "f967848b1ed1"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "09a5ac5aa409"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "81c37e483eb3"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "0b92e3b63222"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "dff9561ed525"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "593060b3ccf6"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "4a3d430995bf"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "1e50acacc26b"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "0df73fdd7e43"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "063117b03bfa"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "c93e62615823"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "97cfc840feb3"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "96fa88ed488d"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 20,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "32bb8dc8f1ca"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "abf1f5dbb127"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "591b07f7cbe7"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "5260638f686b"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "42cd1d22d622"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "39bdf203db07"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "05f47eb7ffda"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "cccafb325c76"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "65ec363124ea"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "2d22aab3371b"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "a6699746a75a"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "a81419e39962"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "d926279b00f4"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "121bfdee2b09"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "bb46957cf1e0"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "c2040da64f74"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "590cefee8c17"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "439fab8b66b4"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "a9ca848f5d95"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "1bd99d53f1f4"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 5,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "62876986f937"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "9d3cb07e300e"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "207e3e6f56a2"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "d872139c1a66"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "9122998d4830"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "69f38db4de05"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "8e4e0d37378d"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "9ecebaf27c56"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "3e5e041e3c07"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "09d438e56be3"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "fbe443a2e898"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "38183bafc437"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "589a584c3b5a"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "76cc12cba34f"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "1c8c06aca75d"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "f956b8c3106e"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "4a63875a1f11"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "4436c5654de4"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "6d4b8f8c31eb"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "5f2044aa774c"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 10,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "4d04c2d18a19"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "04042b9ba353"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "a169d7ed8bee"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "bfca70350909"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "416bfdd31197"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "8dea2f257165"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "6ae444a66780"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "9eb2831f3d49"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "d8dfad6563bb"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "f37fafe23f69"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        10,
+        60
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "b31e48d00da4"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "e669e716a274"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.1,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "1342b987bd4a"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "1e21d79f47f9"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.15,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "9e38f62b6cd4"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "3d0ec542fd24"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.2,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "963d19f7b54f"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "3199ebfe6dde"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.25,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "df7d7553c24a"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": false,
+      "graph_label": "email_eu_core",
+      "combination_id": "0dcb3efd454b"
+    },
+    {
+      "max_community_size": 200,
+      "max_iterations": 50,
+      "min_community_size": 20,
+      "target_size_range": [
+        15,
+        80
+      ],
+      "threshold": 0.3,
+      "use_dlpa_weights": true,
+      "graph_label": "email_eu_core",
+      "combination_id": "1fa04aa7b584"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 24,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega",
+    "onmi",
+    "ari"
+  ],
+  "keep_covers": true,
+  "method": "slpa"
+}
