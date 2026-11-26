@@ -1,0 +1,31 @@
+{
+  "dataset": "email-eu-core",
+  "graph_label": "email_eu_core",
+  "grid": {
+    "model": [
+      "flat",
+      "nested"
+    ]
+  },
+  "combinations": [
+    {
+      "model": "flat",
+      "graph_label": "email_eu_core",
+      "combination_id": "076eae23a262"
+    },
+    {
+      "model": "nested",
+      "graph_label": "email_eu_core",
+      "combination_id": "7e1755062e3f"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 2,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega"
+  ],
+  "keep_covers": true,
+  "method": "dcsbm"
+}

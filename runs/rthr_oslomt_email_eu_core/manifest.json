@@ -1,0 +1,767 @@
+{
+  "dataset": "email-eu-core",
+  "graph_label": "email_eu_core",
+  "grid": {
+    "threshold": [
+      0.0025,
+      0.005,
+      0.01
+    ],
+    "coverage": [
+      0.05,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "depth_arm": [
+      {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      {
+        "runs": 20,
+        "higher_runs": 50
+      }
+    ]
+  },
+  "combinations": [
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "27aced2b0363"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "67ebadb97e90"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "db7a151e3d3e"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "9ba9509d4b65"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "7c2471eb3884"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "9e078d7b1af3"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "c9e23449b21c"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "c9aa9673addc"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "e1e14dbfdc2f"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "d44442839db2"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "312b7179544a"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "6b6e2dca7758"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "13c176e7b8a4"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "4c5b9505adb6"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "da1e13d760a9"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "1acf8104acdc"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "34bdcfc6f30a"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "16126729416a"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "188d3830106e"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "036e2c158ef6"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "9b115cbffd0c"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "eadeb8c1316d"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "ba3d460ce5ba"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "0f84e35d99d1"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "98b3427708f8"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "1e28decf0130"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "8230ea678100"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "1d3cccfe3819"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "93f223d0ab47"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "651aeddeed2c"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "472e5199910b"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "7eff77655d3d"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "cb4988fc653c"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "4e746ad72487"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "5aa0dcfcdf24"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "9685a59b5abe"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "dc64dd4e66e8"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "ee693d8bd58e"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "de22d4b37534"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "b41ce2fc1390"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "970d4a16fa53"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "da2b4c8275ca"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "415479d1d8e2"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "9b8c7d39062c"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "a5373901103b"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "fab78155348e"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "ea1279c8d982"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "eb28d9363025"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "f3a0fe6b27b4"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "36819baa16b5"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "ccf2a10cad5a"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "9e801d1f15a3"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "ed96a3582658"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "473be851eca8"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "4e77cac93bfa"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "10cb98b435b2"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "58c4e8e4397e"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "18f1ef4f68c4"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "fad8b54da2ee"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "73ab091a7040"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "16e83de45025"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "b1cdfbaece8a"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "ce605ae1b60d"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "5fe173430930"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "5d1a82f03cc0"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "339a916fe02a"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "ea22c3b621c8"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "90749730ad3c"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "54c4994be832"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "email_eu_core",
+      "combination_id": "d0b2d35bb29c"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "email_eu_core",
+      "combination_id": "4b13acdc359c"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "email_eu_core",
+      "combination_id": "9bfe0779bfc8"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 72,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega",
+    "onmi_max"
+  ],
+  "keep_covers": true,
+  "method": "oslom"
+}

@@ -1,0 +1,767 @@
+{
+  "dataset": "wikitopcats:sub04",
+  "graph_label": "wikitopcats_sub04",
+  "grid": {
+    "threshold": [
+      0.0025,
+      0.005,
+      0.01
+    ],
+    "coverage": [
+      0.05,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "depth_arm": [
+      {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      {
+        "runs": 20,
+        "higher_runs": 50
+      }
+    ]
+  },
+  "combinations": [
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "8e9d11c38955"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "fdc9511c5d1f"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "1827f2440377"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "dbdaf9876838"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "aa71b76b1d7a"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "bd4e9d005ce1"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "e5e4e6cd8a96"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "97e242e1ba70"
+    },
+    {
+      "coverage": 0.05,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "8e457784a5cc"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "b1bb19c27fd3"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "821375daa5d4"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "9b367f9ad3c8"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "9b0d1ad59df7"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "626954c147b8"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "432adb255021"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "0422a7d93a26"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "0d7ad02be7ba"
+    },
+    {
+      "coverage": 0.1,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "49647d33c544"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "c7c7a20b439c"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "35015813ca32"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "757ac567a8f5"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "ef172485d605"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "7a071abc1482"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "b44cd4022166"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "429605661787"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "b4b17febe36c"
+    },
+    {
+      "coverage": 0.3,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "21fc7a5f7f4d"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "7ee07833c611"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "0ef2f7c4370c"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "b8b6f12e162f"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "3c7b35c1ded9"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "2e7979a9566b"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "e3917c38a92f"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "9355a97f31a3"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "36cb79016afd"
+    },
+    {
+      "coverage": 0.5,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "a4dc86a8e696"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "1daefd9b6209"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "8d2b12d7d5ba"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "cc3e737c7b77"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "788bddb1dde1"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "eb71ba502448"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "684d48d6418c"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "6a9df4b3c7e2"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "cb464127cc1c"
+    },
+    {
+      "coverage": 0.7,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "ecc2094f5d4c"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "6e8103335d54"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "f579d584493f"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "addb96b2329d"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "25b74879dc07"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "a5bc124e0bee"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "cb7950936619"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "1a66eb4bebe9"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "139eb69a0535"
+    },
+    {
+      "coverage": 0.9,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "318ed316afa1"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "d0b55a6c386d"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "847328cac89d"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "4cf7c128b77b"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "1fb7f3635a2b"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "699f1317a516"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "a338b897963a"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "84a0c44e3d54"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "2ef469c87e70"
+    },
+    {
+      "coverage": 0.95,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "2b5efdabeba1"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "fcae960ce919"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "0ef7bf33bf5b"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 3,
+        "higher_runs": 3
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "0afb7dfe6a5f"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "d61c89f63100"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "89fdbee6150f"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 10,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "79c035ff9886"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.0025,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "18b0794f0088"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.005,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "ed970b08309a"
+    },
+    {
+      "coverage": 1.0,
+      "depth_arm": {
+        "runs": 20,
+        "higher_runs": 50
+      },
+      "threshold": 0.01,
+      "graph_label": "wikitopcats_sub04",
+      "combination_id": "ab56669a7e9e"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 72,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega",
+    "onmi_max"
+  ],
+  "keep_covers": true,
+  "method": "oslom"
+}

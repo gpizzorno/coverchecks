@@ -1,0 +1,31 @@
+{
+  "dataset": "wikitopcats:sub02",
+  "graph_label": "wikitopcats_sub02",
+  "grid": {
+    "model": [
+      "flat",
+      "nested"
+    ]
+  },
+  "combinations": [
+    {
+      "model": "flat",
+      "graph_label": "wikitopcats_sub02",
+      "combination_id": "8d4b94bac2ea"
+    },
+    {
+      "model": "nested",
+      "graph_label": "wikitopcats_sub02",
+      "combination_id": "5c8b4b9aa76a"
+    }
+  ],
+  "n_seeds": 5,
+  "random_seed_base": 42,
+  "n_tasks": 2,
+  "dataset_options": {},
+  "stability_metrics": [
+    "omega"
+  ],
+  "keep_covers": true,
+  "method": "dcsbm"
+}
