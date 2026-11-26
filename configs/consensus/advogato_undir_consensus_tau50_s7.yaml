@@ -1,0 +1,16 @@
+method: consensus
+dataset: advogato
+graph_label: advogato
+n_seeds: 1
+random_seed_base: 7042
+max_tasks: 8
+keep_covers: true
+stability_metrics: []
+
+grid:
+  n_runs: [8, 16, 32, 64, 128, 256, 512, 1024]
+  tau: [0.5]
+  max_iterations: [3]
+  runs: [3]
+  weighted: [true]
+  oslom_undir: [true]
