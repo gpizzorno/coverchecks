@@ -1,0 +1,36 @@
+#!/bin/bash
+set -euo pipefail
+mkdir -p logs runs/c3 runs/c6 runs/c10_undir runs/c11_undir runs/c14 runs/c15 runs/c15cal
+
+sbatch -t 2-00:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 100000 --methods OSLOM --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_oslom_100k.json
+sbatch -t 4-00:00 -p intermediate --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 200000 --methods OSLOM --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_oslom_200k.json
+sbatch -t 5-00:00 -p intermediate --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 500000 --methods OSLOM --seeds 42 --timeout 345600 --resume --out runs/c15/timing_oslom_500k_s42.json
+sbatch -t 5-00:00 -p intermediate --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 500000 --methods OSLOM --seeds 43 --timeout 345600 --resume --out runs/c15/timing_oslom_500k_s43.json
+sbatch -t 5-00:00 -p intermediate --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 500000 --methods OSLOM --seeds 44 --timeout 345600 --resume --out runs/c15/timing_oslom_500k_s44.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k10_ --sizes 10000 50000 --methods OSLOM --timeout 345600 --resume --out runs/c15/timing_oslom_k10.json
+sbatch -t 2-00:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k30_ --sizes 10000 50000 --methods OSLOM --timeout 345600 --resume --out runs/c15/timing_oslom_k30.json
+sbatch -t 4-00:00 -p intermediate --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k60_ --sizes 10000 50000 --methods OSLOM --timeout 345600 --resume --out runs/c15/timing_oslom_k60.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 100000 --methods SLPA --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_slpa_100k.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 200000 --methods SLPA --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_slpa_200k.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 500000 --methods SLPA --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_slpa_500k.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k10_ --sizes 10000 50000 --methods SLPA --timeout 345600 --resume --out runs/c15/timing_slpa_k10.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k30_ --sizes 10000 50000 --methods SLPA --timeout 345600 --resume --out runs/c15/timing_slpa_k30.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k60_ --sizes 10000 50000 --methods SLPA --timeout 345600 --resume --out runs/c15/timing_slpa_k60.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 100000 --methods Leiden --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_leiden_100k.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 200000 --methods Leiden --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_leiden_200k.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 500000 --methods Leiden --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_leiden_500k.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k10_ --sizes 10000 50000 --methods Leiden --timeout 345600 --resume --out runs/c15/timing_leiden_k10.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k30_ --sizes 10000 50000 --methods Leiden --timeout 345600 --resume --out runs/c15/timing_leiden_k30.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k60_ --sizes 10000 50000 --methods Leiden --timeout 345600 --resume --out runs/c15/timing_leiden_k60.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 100000 --methods ego-splitting --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_egosplitting_100k.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 200000 --methods ego-splitting --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_egosplitting_200k.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 500000 --methods ego-splitting --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_egosplitting_500k.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k10_ --sizes 10000 50000 --methods ego-splitting --timeout 345600 --resume --out runs/c15/timing_egosplitting_k10.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k30_ --sizes 10000 50000 --methods ego-splitting --timeout 345600 --resume --out runs/c15/timing_egosplitting_k30.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k60_ --sizes 10000 50000 --methods ego-splitting --timeout 345600 --resume --out runs/c15/timing_egosplitting_k60.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 100000 --methods CD-DAWN --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_cddawn_100k.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 200000 --methods CD-DAWN --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_cddawn_200k.json
+sbatch -t 0-08:00 --mem-per-cpu=64G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_ --sizes 500000 --methods CD-DAWN --seeds 42 43 44 --timeout 345600 --resume --out runs/c15/timing_cddawn_500k.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k10_ --sizes 10000 50000 --methods CD-DAWN --timeout 345600 --resume --out runs/c15/timing_cddawn_k10.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k30_ --sizes 10000 50000 --methods CD-DAWN --timeout 345600 --resume --out runs/c15/timing_cddawn_k30.json
+sbatch -t 0-08:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_timing.py --large --prefix scale_k60_ --sizes 10000 50000 --methods CD-DAWN --timeout 345600 --resume --out runs/c15/timing_cddawn_k60.json
