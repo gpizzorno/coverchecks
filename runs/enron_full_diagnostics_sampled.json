@@ -1,0 +1,308 @@
+[
+ {
+  "graph": "enron",
+  "method": "slpa",
+  "arm": "unweighted",
+  "threshold": 0.15,
+  "n_seeds": 3,
+  "oslom_runs": 3,
+  "n_nodes": 85741,
+  "n_edges": 360121,
+  "k": 10030.333,
+  "k_above_floor": 477.333,
+  "debris_pct": 90.967,
+  "coverage_pct": 100.0,
+  "max_size": 37726.667,
+  "median_size": 1.0,
+  "overlap_pct": 30.0,
+  "memberships_per_node": 1.375,
+  "k_std": 14.055,
+  "stability_skipped": "degenerate cover: Omega is quadratic in community size",
+  "omega_pairs": 1011414185,
+  "omega_estimate_gib": 291.8,
+  "omega_budget_gib": 8.0,
+  "omega_sampled_mean": 0.6412944040348691,
+  "omega_sampled_min": 0.5512298352508718,
+  "omega_sampled_low": 0.5498758586636112,
+  "omega_sampled_high": 0.7896577020127747,
+  "omega_samples": 2000000,
+  "omega_sample_seed": 42,
+  "onmi_max_mean": 0.6812048639213168,
+  "onmi_max_min": 0.6489978903989536,
+  "ov_modularity": 0.7337,
+  "dq_modularity": 0.3787,
+  "lq_modularity": 0.0162,
+  "seconds_per_seed": 245.4,
+  "hubs": [
+   {
+    "node": "jeff.dasovich@enron.com",
+    "degree": 1970,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "sally.beck@enron.com",
+    "degree": 1950,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "kenneth.lay@enron.com",
+    "degree": 1858,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "david.forster@enron.com",
+    "degree": 1648,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "outlook.team@enron.com",
+    "degree": 1605,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "tana.jones@enron.com",
+    "degree": 1601,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "jeff.skilling@enron.com",
+    "degree": 1573,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "sara.shackleton@enron.com",
+    "degree": 1501,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "louise.kitchen@enron.com",
+    "degree": 1388,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "klay@enron.com",
+    "degree": 1347,
+    "n_memberships": 1,
+    "community_sizes": [
+     44599
+    ],
+    "community_ids": [
+     "0"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {
+   "internal_only": false,
+   "min_weight": 1
+  },
+  "permuted_weights_seed": null
+ },
+ {
+  "graph": "enron",
+  "method": "slpa",
+  "arm": "weighted",
+  "threshold": 0.15,
+  "n_seeds": 3,
+  "oslom_runs": 3,
+  "n_nodes": 85741,
+  "n_edges": 360121,
+  "k": 10123.333,
+  "k_above_floor": 518.667,
+  "debris_pct": 90.667,
+  "coverage_pct": 100.0,
+  "max_size": 21626.333,
+  "median_size": 1.0,
+  "overlap_pct": 36.233,
+  "memberships_per_node": 1.479,
+  "k_std": 18.517,
+  "stability_skipped": "degenerate cover: Omega is quadratic in community size",
+  "omega_pairs": 341048312,
+  "omega_estimate_gib": 98.4,
+  "omega_budget_gib": 8.0,
+  "omega_sampled_mean": 0.7877039716151101,
+  "omega_sampled_min": 0.7518495446721453,
+  "omega_sampled_low": 0.7501814689330545,
+  "omega_sampled_high": 0.8462222807066703,
+  "omega_samples": 2000000,
+  "omega_sample_seed": 42,
+  "onmi_max_mean": 0.7114871839109583,
+  "onmi_max_min": 0.6926737368995036,
+  "ov_modularity": 0.5122,
+  "dq_modularity": 0.5565,
+  "lq_modularity": 0.0941,
+  "seconds_per_seed": 245.7,
+  "hubs": [
+   {
+    "node": "jeff.dasovich@enron.com",
+    "degree": 1970,
+    "n_memberships": 1,
+    "community_sizes": [
+     21556
+    ],
+    "community_ids": [
+     "1"
+    ]
+   },
+   {
+    "node": "sally.beck@enron.com",
+    "degree": 1950,
+    "n_memberships": 1,
+    "community_sizes": [
+     2945
+    ],
+    "community_ids": [
+     "18"
+    ]
+   },
+   {
+    "node": "kenneth.lay@enron.com",
+    "degree": 1858,
+    "n_memberships": 1,
+    "community_sizes": [
+     21556
+    ],
+    "community_ids": [
+     "1"
+    ]
+   },
+   {
+    "node": "david.forster@enron.com",
+    "degree": 1648,
+    "n_memberships": 1,
+    "community_sizes": [
+     12471
+    ],
+    "community_ids": [
+     "12"
+    ]
+   },
+   {
+    "node": "outlook.team@enron.com",
+    "degree": 1605,
+    "n_memberships": 1,
+    "community_sizes": [
+     12471
+    ],
+    "community_ids": [
+     "12"
+    ]
+   },
+   {
+    "node": "tana.jones@enron.com",
+    "degree": 1601,
+    "n_memberships": 1,
+    "community_sizes": [
+     12471
+    ],
+    "community_ids": [
+     "12"
+    ]
+   },
+   {
+    "node": "jeff.skilling@enron.com",
+    "degree": 1573,
+    "n_memberships": 1,
+    "community_sizes": [
+     21556
+    ],
+    "community_ids": [
+     "1"
+    ]
+   },
+   {
+    "node": "sara.shackleton@enron.com",
+    "degree": 1501,
+    "n_memberships": 1,
+    "community_sizes": [
+     12471
+    ],
+    "community_ids": [
+     "12"
+    ]
+   },
+   {
+    "node": "louise.kitchen@enron.com",
+    "degree": 1388,
+    "n_memberships": 1,
+    "community_sizes": [
+     21556
+    ],
+    "community_ids": [
+     "1"
+    ]
+   },
+   {
+    "node": "klay@enron.com",
+    "degree": 1347,
+    "n_memberships": 1,
+    "community_sizes": [
+     21556
+    ],
+    "community_ids": [
+     "1"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {
+   "internal_only": false,
+   "min_weight": 1
+  },
+  "permuted_weights_seed": null
+ }
+]

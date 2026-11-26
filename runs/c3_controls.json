@@ -1,0 +1,3746 @@
+[
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 310.3,
+  "k_above_floor": 104.0,
+  "debris_pct": 52.073231665396655,
+  "overlap_pct": 9.180407371483996,
+  "max_size": 199.95,
+  "omega": 0.4772974691146661,
+  "omega_low": 0.4655092101543881,
+  "omega_high": 0.48922759560189155,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.4265696129038368,
+  "onmi_max_low": 0.4157817784969694,
+  "onmi_max_high": 0.4370817473636711,
+  "q_ov": 0.30038750222768323,
+  "q_dwo_w": 0.27130875582226816,
+  "q_dwo_unit": 0.2764807161874877
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 222.95,
+  "k_above_floor": 62.05,
+  "debris_pct": 54.20628698399715,
+  "overlap_pct": 4.190106692531523,
+  "max_size": 379.8,
+  "omega": 0.5018094763021287,
+  "omega_low": 0.48235255111183195,
+  "omega_high": 0.5216263781943964,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.49968390196421014,
+  "onmi_max_low": 0.4849049596452363,
+  "onmi_max_high": 0.5151376334368573,
+  "q_ov": 0.3805987602109683,
+  "q_dwo_w": 0.25624717901369454,
+  "q_dwo_unit": 0.2593582875837942,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.024512007187462548,
+    "low": 0.004827726348220929,
+    "high": 0.04431349746429264,
+    "share_positive": 0.9898
+   },
+   "onmi_max": {
+    "difference": 0.07311428906037343,
+    "low": 0.05883269950587927,
+    "high": 0.08795109204008617,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08021125798328506,
+    "low": 0.07613681653503242,
+    "high": 0.08421435238357956,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.015061576808573663,
+    "low": -0.017644649136809274,
+    "high": -0.012598114228108168,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.01712242860369353,
+    "low": -0.019802430851836285,
+    "high": -0.014625824232694516,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 224.05,
+  "k_above_floor": 63.25,
+  "debris_pct": 54.30365365683194,
+  "overlap_pct": 4.372453928225024,
+  "max_size": 391.6,
+  "omega": 0.5061080867800145,
+  "omega_low": 0.4861683152350604,
+  "omega_high": 0.5240897752731618,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5044173950669973,
+  "onmi_max_low": 0.4907682014830778,
+  "onmi_max_high": 0.516897456165644,
+  "q_ov": 0.3778293946615935,
+  "q_dwo_w": 0.26091785387643396,
+  "q_dwo_unit": 0.26091785387643396,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.02881061766534837,
+    "low": 0.006971312887799452,
+    "high": 0.050689444861922506,
+    "share_positive": 0.9942
+   },
+   "onmi_max": {
+    "difference": 0.07784778216316052,
+    "low": 0.06119158279754189,
+    "high": 0.09389305061241898,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.07744189243391028,
+    "low": 0.07174119491883797,
+    "high": 0.08250227469851366,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.01039090194583418,
+    "low": -0.013383869482955566,
+    "high": -0.007487731723639243,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.015562862311053735,
+    "low": -0.01855456025814167,
+    "high": -0.012639863874818875,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 222.85,
+  "k_above_floor": 62.8,
+  "debris_pct": 54.67187042316787,
+  "overlap_pct": 4.031037827352085,
+  "max_size": 341.8,
+  "omega": 0.5214259891837563,
+  "omega_low": 0.5076102167684531,
+  "omega_high": 0.5365987976998262,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5071009873411264,
+  "onmi_max_low": 0.4913799968761229,
+  "onmi_max_high": 0.5222337555191755,
+  "q_ov": 0.3783513753264696,
+  "q_dwo_w": 0.25983308049497944,
+  "q_dwo_unit": 0.259878434703475,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.04412852006909013,
+    "low": 0.024512008743573177,
+    "high": 0.06596284547740744,
+    "share_positive": 1.0
+   },
+   "onmi_max": {
+    "difference": 0.08053137443728958,
+    "low": 0.06388796994400897,
+    "high": 0.09764071937565133,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.07796387309878641,
+    "low": 0.07446942103728318,
+    "high": 0.08145110390149826,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.011475675327288748,
+    "low": -0.013552909074331492,
+    "high": -0.009352872020659422,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.016602281484012722,
+    "low": -0.018708736194560656,
+    "high": -0.01442146889224515,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 222.9,
+  "k_above_floor": 63.75,
+  "debris_pct": 53.0661206783976,
+  "overlap_pct": 4.161978661493696,
+  "max_size": 346.2,
+  "omega": 0.511218200933608,
+  "omega_low": 0.49391467936751393,
+  "omega_high": 0.5295670410140702,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.49847610289366845,
+  "onmi_max_low": 0.4854260410216642,
+  "onmi_max_high": 0.5118734563193467,
+  "q_ov": 0.37687815611182673,
+  "q_dwo_w": 0.25749557169534976,
+  "q_dwo_unit": 0.2576651800314431,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.033920731818941896,
+    "low": 0.017820104879331222,
+    "high": 0.05243184844457366,
+    "share_positive": 1.0
+   },
+   "onmi_max": {
+    "difference": 0.07190648998983157,
+    "low": 0.05607430863168156,
+    "high": 0.08792415579535368,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.07649065388414349,
+    "low": 0.07112655535386886,
+    "high": 0.0817183160392466,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.013813184126918407,
+    "low": -0.01580270840284135,
+    "high": -0.011878170192965406,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.0188155361560446,
+    "low": -0.0208585798690381,
+    "high": -0.016855239438393586,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 225.1,
+  "k_above_floor": 63.1,
+  "debris_pct": 54.67281634405781,
+  "overlap_pct": 4.151309408341416,
+  "max_size": 415.9,
+  "omega": 0.5107804686071081,
+  "omega_low": 0.49345027867276703,
+  "omega_high": 0.528241768720065,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.51232471414705,
+  "onmi_max_low": 0.49800525272506546,
+  "onmi_max_high": 0.5266041810533522,
+  "q_ov": 0.37918460664974385,
+  "q_dwo_w": 0.2622205877336778,
+  "q_dwo_unit": 0.2625561310330005,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.03348299949244199,
+    "low": 0.013487281908163673,
+    "high": 0.054409738778120664,
+    "share_positive": 0.9994
+   },
+   "onmi_max": {
+    "difference": 0.08575510124321323,
+    "low": 0.06901133699454493,
+    "high": 0.1013486229732995,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.07879710442206067,
+    "low": 0.07323654194362511,
+    "high": 0.08447392912860593,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.00908816808859037,
+    "low": -0.01101685511982299,
+    "high": -0.007061411231693954,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.013924585154487232,
+    "low": -0.015909140238192707,
+    "high": -0.011867720961578843,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 221.2,
+  "k_above_floor": 61.25,
+  "debris_pct": 54.7113705476346,
+  "overlap_pct": 4.144519883608147,
+  "max_size": 388.9,
+  "omega": 0.5177651607890092,
+  "omega_low": 0.4988649266010678,
+  "omega_high": 0.5345468067826793,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5066734188305897,
+  "onmi_max_low": 0.4909464030553658,
+  "onmi_max_high": 0.5223263876273656,
+  "q_ov": 0.38126141647704964,
+  "q_dwo_w": 0.25779295045545003,
+  "q_dwo_unit": 0.2579926144588214,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.04046769167434311,
+    "low": 0.018384647698212464,
+    "high": 0.06220404642540317,
+    "share_positive": 1.0
+   },
+   "onmi_max": {
+    "difference": 0.08010380592675287,
+    "low": 0.06431618691576396,
+    "high": 0.09738789061361142,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08087391424936644,
+    "low": 0.07525451317047457,
+    "high": 0.0863811035866918,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.013515805366818113,
+    "low": -0.016031925044590428,
+    "high": -0.011033687683963747,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.018488101728666356,
+    "low": -0.021045880269662663,
+    "high": -0.0159730242087892,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 224.9,
+  "k_above_floor": 62.3,
+  "debris_pct": 54.07905743000276,
+  "overlap_pct": 4.033947623666344,
+  "max_size": 385.6,
+  "omega": 0.521052379089308,
+  "omega_low": 0.5045135775678204,
+  "omega_high": 0.5394032947788555,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5092814639207287,
+  "onmi_max_low": 0.4950322538937142,
+  "onmi_max_high": 0.5255312061248655,
+  "q_ov": 0.38140285748990216,
+  "q_dwo_w": 0.2609378107438578,
+  "q_dwo_unit": 0.26120112598107015,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.043754909974641876,
+    "low": 0.023173717390982562,
+    "high": 0.06551396393493114,
+    "share_positive": 1.0
+   },
+   "onmi_max": {
+    "difference": 0.08271185101689188,
+    "low": 0.06359455757660326,
+    "high": 0.10225156079495057,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08101535526221895,
+    "low": 0.07513465128394856,
+    "high": 0.08650735123761662,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.010370945078410349,
+    "low": -0.01241978082027172,
+    "high": -0.008500448496519028,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.015279590206417604,
+    "low": -0.017368191058570587,
+    "high": -0.0133648911518994,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 298.2,
+  "k_above_floor": 115.1,
+  "debris_pct": 50.1414595651589,
+  "overlap_pct": 10.129970902036858,
+  "max_size": 184.65,
+  "omega": 0.47326527943650143,
+  "omega_low": 0.4566416473766664,
+  "omega_high": 0.489235141697231,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.40519388478509544,
+  "onmi_max_low": 0.39559965075696774,
+  "onmi_max_high": 0.41618719159937784,
+  "q_ov": 0.2895898415662437,
+  "q_dwo_w": 0.261876504931018,
+  "q_dwo_unit": 0.26663664641973905
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 207.9,
+  "k_above_floor": 62.7,
+  "debris_pct": 56.553126854304296,
+  "overlap_pct": 4.730358874878759,
+  "max_size": 334.8,
+  "omega": 0.5010823589561245,
+  "omega_low": 0.48577566848063414,
+  "omega_high": 0.5163412817377337,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.47881648260228793,
+  "onmi_max_low": 0.46385303098171027,
+  "onmi_max_high": 0.4935351143170189,
+  "q_ov": 0.370572407806921,
+  "q_dwo_w": 0.24725524281049682,
+  "q_dwo_unit": 0.25001380399937273,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.0278170795196232,
+    "low": 0.008178617738721805,
+    "high": 0.047449881952473405,
+    "share_positive": 0.998
+   },
+   "onmi_max": {
+    "difference": 0.07362259781719249,
+    "low": 0.05636942606032208,
+    "high": 0.08950664791656915,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08098256624067737,
+    "low": 0.07517228280486471,
+    "high": 0.08636692275641099,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.014621262120521167,
+    "low": -0.017502804995800696,
+    "high": -0.011766074515317596,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.016622842420366355,
+    "low": -0.01948733192652589,
+    "high": -0.013822219134291224,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 208.7,
+  "k_above_floor": 61.6,
+  "debris_pct": 56.99116804704249,
+  "overlap_pct": 4.371483996120271,
+  "max_size": 343.75,
+  "omega": 0.5323829542223733,
+  "omega_low": 0.5218698688912495,
+  "omega_high": 0.5441285735023272,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5157020164317897,
+  "onmi_max_low": 0.5041041550922232,
+  "onmi_max_high": 0.5270343870309907,
+  "q_ov": 0.3758980722516395,
+  "q_dwo_w": 0.25274506056013024,
+  "q_dwo_unit": 0.25274506056013024,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.05911767478587182,
+    "low": 0.038295884903619626,
+    "high": 0.0786521488556774,
+    "share_positive": 1.0
+   },
+   "onmi_max": {
+    "difference": 0.11050813164669426,
+    "low": 0.09679193177012002,
+    "high": 0.12371966259640249,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08630823068539589,
+    "low": 0.08143852607645644,
+    "high": 0.09113603864787863,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.009131444370887786,
+    "low": -0.011319777275663172,
+    "high": -0.006888254313690431,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.013891585859608835,
+    "low": -0.016083061015852995,
+    "high": -0.011668687221905593,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 208.55,
+  "k_above_floor": 62.75,
+  "debris_pct": 56.98251597449324,
+  "overlap_pct": 4.541222114451989,
+  "max_size": 341.1,
+  "omega": 0.5171157206458065,
+  "omega_low": 0.5008326260979146,
+  "omega_high": 0.5321959202378593,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.48628524981920046,
+  "onmi_max_low": 0.4726571797138883,
+  "onmi_max_high": 0.4998764453432319,
+  "q_ov": 0.37008970464951746,
+  "q_dwo_w": 0.25096235373507564,
+  "q_dwo_unit": 0.25126575469855067,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.043850441209305036,
+    "low": 0.023536881425693768,
+    "high": 0.06533813330321636,
+    "share_positive": 1.0
+   },
+   "onmi_max": {
+    "difference": 0.08109136503410502,
+    "low": 0.06353384980560928,
+    "high": 0.09887033259620598,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08049986308327381,
+    "low": 0.07716896131289475,
+    "high": 0.08381497351940118,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.0109141511959424,
+    "low": -0.013395670623713935,
+    "high": -0.008074106167027025,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.015370891721188417,
+    "low": -0.017832226924247813,
+    "high": -0.012590835808953005,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 205.0,
+  "k_above_floor": 61.85,
+  "debris_pct": 56.35202190526157,
+  "overlap_pct": 4.444228903976722,
+  "max_size": 366.35,
+  "omega": 0.5016522603964032,
+  "omega_low": 0.48004669789503157,
+  "omega_high": 0.5244537993908216,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.48029075069190136,
+  "onmi_max_low": 0.46308732093742083,
+  "onmi_max_high": 0.4959698244273735,
+  "q_ov": 0.3738688321123036,
+  "q_dwo_w": 0.24652367318041057,
+  "q_dwo_unit": 0.24684581308877349,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.028386980959901775,
+    "low": 0.0006374964997997168,
+    "high": 0.056081909697257626,
+    "share_positive": 0.9772
+   },
+   "onmi_max": {
+    "difference": 0.07509686590680598,
+    "low": 0.05872682273658014,
+    "high": 0.0913979917388194,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08427899054605995,
+    "low": 0.07873562229313075,
+    "high": 0.08989860433800952,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.015352831750607438,
+    "low": -0.017656903658896363,
+    "high": -0.013125342921261569,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.01979083333096557,
+    "low": -0.022115673749462172,
+    "high": -0.017542571994757915,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 207.25,
+  "k_above_floor": 62.2,
+  "debris_pct": 56.95023363264513,
+  "overlap_pct": 4.560620756547042,
+  "max_size": 349.9,
+  "omega": 0.49705336362894265,
+  "omega_low": 0.479810124305087,
+  "omega_high": 0.5154435997613583,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.48663446243979447,
+  "onmi_max_low": 0.47161360547852654,
+  "onmi_max_high": 0.5018156981526133,
+  "q_ov": 0.3706358990921681,
+  "q_dwo_w": 0.24931365786852083,
+  "q_dwo_unit": 0.24979279334339072,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.023788084192441272,
+    "low": 0.004734521481278342,
+    "high": 0.04524698601420163,
+    "share_positive": 0.994
+   },
+   "onmi_max": {
+    "difference": 0.08144057765469903,
+    "low": 0.06473990041198491,
+    "high": 0.09778920752458126,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08104605752592443,
+    "low": 0.0743121308344508,
+    "high": 0.08774849788157135,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.012562847062497145,
+    "low": -0.015096547828849496,
+    "high": -0.009946599782898717,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.016843853076348347,
+    "low": -0.01929861643146479,
+    "high": -0.014279689402743429,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 209.3,
+  "k_above_floor": 62.75,
+  "debris_pct": 56.377130374410775,
+  "overlap_pct": 4.5489815712900095,
+  "max_size": 340.25,
+  "omega": 0.49618844943478574,
+  "omega_low": 0.4749846824546352,
+  "omega_high": 0.5176375065621753,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.4753565761163805,
+  "onmi_max_low": 0.45671271028056165,
+  "onmi_max_high": 0.4945951701467404,
+  "q_ov": 0.3726234636556781,
+  "q_dwo_w": 0.24949921339405137,
+  "q_dwo_unit": 0.2496224852089776,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.02292316999828431,
+    "low": -0.005769854617943659,
+    "high": 0.04891514610714759,
+    "share_positive": 0.9436
+   },
+   "onmi_max": {
+    "difference": 0.07016269133128511,
+    "low": 0.043297109960255875,
+    "high": 0.09457929618464955,
+    "share_positive": 0.9998
+   },
+   "q_ov": {
+    "difference": 0.08303362208943446,
+    "low": 0.07664439340784131,
+    "high": 0.08942253534368848,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.012377291536966623,
+    "low": -0.015391172978481821,
+    "high": -0.00930132783934226,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.01701416121076148,
+    "low": -0.020017945049379583,
+    "high": -0.01394375512885305,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 209.4,
+  "k_above_floor": 62.15,
+  "debris_pct": 56.49292446857383,
+  "overlap_pct": 4.37439379243453,
+  "max_size": 330.0,
+  "omega": 0.5037842149252503,
+  "omega_low": 0.4874871070712422,
+  "omega_high": 0.5185904851381459,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.47674076458390424,
+  "onmi_max_low": 0.4620192291581395,
+  "onmi_max_high": 0.49081446632671644,
+  "q_ov": 0.37407199240202793,
+  "q_dwo_w": 0.2510243158247612,
+  "q_dwo_unit": 0.2514117868353103,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.030518935488748844,
+    "low": 0.007082021455773302,
+    "high": 0.0527819454224453,
+    "share_positive": 0.9968
+   },
+   "onmi_max": {
+    "difference": 0.0715468797988088,
+    "low": 0.0521819090081066,
+    "high": 0.08999791643503563,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08448215083578428,
+    "low": 0.07864989715457446,
+    "high": 0.08984788443876836,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.010852189106256828,
+    "low": -0.014019607670619615,
+    "high": -0.007921236500164236,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.015224859584428773,
+    "low": -0.0184209297113637,
+    "high": -0.012266579037530697,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "slpa",
+  "depth": null,
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 965.4,
+  "k_above_floor": 6.7,
+  "debris_pct": 97.79258246242071,
+  "overlap_pct": 14.092143549951505,
+  "max_size": 4131.45,
+  "omega": 0.8881538990018291,
+  "omega_low": 0.8271769101997188,
+  "omega_high": 0.9316553909691732,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.7256730798736842,
+  "onmi_max_low": 0.6786136379226685,
+  "onmi_max_high": 0.7702970720963229,
+  "q_ov": 0.41460222097637434,
+  "q_dwo_w": 0.165958947216075,
+  "q_dwo_unit": 0.16706564329838214
+ },
+ {
+  "corpus": "Advogato",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 1014.9,
+  "k_above_floor": 8.5,
+  "debris_pct": 97.1641980788982,
+  "overlap_pct": 18.015518913676043,
+  "max_size": 3982.35,
+  "omega": 0.8650474160853012,
+  "omega_low": 0.7842915039395529,
+  "omega_high": 0.9190179396467196,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.6960077437528773,
+  "onmi_max_low": 0.649113434288705,
+  "onmi_max_high": 0.7371598794453785,
+  "q_ov": 0.45438890720978947,
+  "q_dwo_w": 0.17252664251009478,
+  "q_dwo_unit": 0.17250471089243405,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.02310648291652795,
+    "low": -0.12685600040805156,
+    "high": 0.07499115523528577,
+    "share_positive": 0.3508
+   },
+   "onmi_max": {
+    "difference": -0.029665336120806796,
+    "low": -0.09634219381258835,
+    "high": 0.03534604466521263,
+    "share_positive": 0.2012
+   },
+   "q_ov": {
+    "difference": 0.039786686233415094,
+    "low": 0.01658673436152059,
+    "high": 0.06307216215584875,
+    "share_positive": 0.9996
+   },
+   "q_dwo_w": {
+    "difference": 0.006567695294019798,
+    "low": 0.003931918803377147,
+    "high": 0.009310326999951652,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": 0.005439067594051904,
+    "low": 0.0028144767919091014,
+    "high": 0.008155788868713194,
+    "share_positive": 1.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 965.4,
+  "k_above_floor": 6.7,
+  "debris_pct": 97.79258246242071,
+  "overlap_pct": 14.092143549951505,
+  "max_size": 4131.45,
+  "omega": 0.8881538990018291,
+  "omega_low": 0.8271769101997188,
+  "omega_high": 0.9316553909691732,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.7256730798736842,
+  "onmi_max_low": 0.6786136379226685,
+  "onmi_max_high": 0.7702970720963229,
+  "q_ov": 0.41460222097637434,
+  "q_dwo_w": 0.16706564329838214,
+  "q_dwo_unit": 0.16706564329838214,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.0011066960823071597,
+    "low": 0.0010011903963063438,
+    "high": 0.0012094274157715107,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 1008.9,
+  "k_above_floor": 7.85,
+  "debris_pct": 97.46822407838233,
+  "overlap_pct": 14.637245392822502,
+  "max_size": 4093.55,
+  "omega": 0.9212791104405667,
+  "omega_low": 0.8985535880246459,
+  "omega_high": 0.9410819963527137,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.7252774683306807,
+  "onmi_max_low": 0.6958073702026345,
+  "onmi_max_high": 0.7568965240059818,
+  "q_ov": 0.4325673113228984,
+  "q_dwo_w": 0.1579393258654596,
+  "q_dwo_unit": 0.15548444784026808,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.03312521143873748,
+    "low": -0.019109413710949763,
+    "high": 0.1008358200191195,
+    "share_positive": 0.8498
+   },
+   "onmi_max": {
+    "difference": -0.0003956115430033824,
+    "low": -0.05559116264755459,
+    "high": 0.05739001972226143,
+    "share_positive": 0.4854
+   },
+   "q_ov": {
+    "difference": 0.017965090346523976,
+    "low": -0.010672161655604858,
+    "high": 0.04569584819938433,
+    "share_positive": 0.8916
+   },
+   "q_dwo_w": {
+    "difference": -0.008019621350615364,
+    "low": -0.011014631077619137,
+    "high": -0.005170733525875696,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.011581195458114073,
+    "low": -0.01461167411032883,
+    "high": -0.00870921083311653,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 988.95,
+  "k_above_floor": 6.6,
+  "debris_pct": 97.73236464096985,
+  "overlap_pct": 13.958292919495637,
+  "max_size": 4098.8,
+  "omega": 0.9015928714400573,
+  "omega_low": 0.8704463455015297,
+  "omega_high": 0.9258055217146748,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.7181624705009112,
+  "onmi_max_low": 0.6806270984402056,
+  "onmi_max_high": 0.753538775183271,
+  "q_ov": 0.4271837347281938,
+  "q_dwo_w": 0.15933268369326997,
+  "q_dwo_unit": 0.1571559203983852,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.013438972438228225,
+    "low": -0.04425959011502745,
+    "high": 0.08309468859473623,
+    "share_positive": 0.6336
+   },
+   "onmi_max": {
+    "difference": -0.007510609372773036,
+    "low": -0.0636222181501459,
+    "high": 0.050866733277319165,
+    "share_positive": 0.3974
+   },
+   "q_ov": {
+    "difference": 0.012581513751819488,
+    "low": -0.015638191361177535,
+    "high": 0.04137124509891134,
+    "share_positive": 0.7956
+   },
+   "q_dwo_w": {
+    "difference": -0.006626263522805005,
+    "low": -0.009671324002301609,
+    "high": -0.003382752883278185,
+    "share_positive": 0.0002
+   },
+   "q_dwo_unit": {
+    "difference": -0.009909722899996946,
+    "low": -0.012926069741303952,
+    "high": -0.006710243241281671,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 986.25,
+  "k_above_floor": 5.9,
+  "debris_pct": 97.91857298439474,
+  "overlap_pct": 12.291949563530553,
+  "max_size": 4120.55,
+  "omega": 0.929301969579314,
+  "omega_low": 0.9098876243497223,
+  "omega_high": 0.9466070214348596,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.7579582407115654,
+  "onmi_max_low": 0.726497558439122,
+  "onmi_max_high": 0.7896370190426696,
+  "q_ov": 0.41806021611260447,
+  "q_dwo_w": 0.15884466764982924,
+  "q_dwo_unit": 0.1564972727387409,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.04114807057748515,
+    "low": -0.0029888450804066435,
+    "high": 0.10412572957658006,
+    "share_positive": 0.9586
+   },
+   "onmi_max": {
+    "difference": 0.032285160837881244,
+    "low": -0.011737447657978906,
+    "high": 0.06849103346532381,
+    "share_positive": 0.9306
+   },
+   "q_ov": {
+    "difference": 0.0034579951362300604,
+    "low": -0.018917319567640558,
+    "high": 0.026112185836487035,
+    "share_positive": 0.6218
+   },
+   "q_dwo_w": {
+    "difference": -0.007114279566245736,
+    "low": -0.009903446180268421,
+    "high": -0.004256938274173068,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.01056837055964124,
+    "low": -0.013347755699019576,
+    "high": -0.007715272796059306,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 1004.85,
+  "k_above_floor": 7.25,
+  "debris_pct": 97.55111048537421,
+  "overlap_pct": 15.711930164888457,
+  "max_size": 4012.6,
+  "omega": 0.8602763407811844,
+  "omega_low": 0.7719203655104617,
+  "omega_high": 0.9344142345515037,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.7091670408220717,
+  "onmi_max_low": 0.6613287059066711,
+  "onmi_max_high": 0.7595873332370766,
+  "q_ov": 0.4389318391895304,
+  "q_dwo_w": 0.16105377094930412,
+  "q_dwo_unit": 0.15892681818618865,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.027877558220644638,
+    "low": -0.13587010478298234,
+    "high": 0.07752338144488569,
+    "share_positive": 0.3078
+   },
+   "onmi_max": {
+    "difference": -0.01650603905161252,
+    "low": -0.0909088384351937,
+    "high": 0.060454409516280116,
+    "share_positive": 0.334
+   },
+   "q_ov": {
+    "difference": 0.024329618213156077,
+    "low": -0.00808998694416912,
+    "high": 0.057801182040089064,
+    "share_positive": 0.9308
+   },
+   "q_dwo_w": {
+    "difference": -0.004905176266770837,
+    "low": -0.007676789498579392,
+    "high": -0.002063241754846723,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.008138825112193469,
+    "low": -0.010893356288803419,
+    "high": -0.005383640834240806,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Advogato",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 997.6,
+  "k_above_floor": 6.75,
+  "debris_pct": 97.56973880411647,
+  "overlap_pct": 14.411251212415129,
+  "max_size": 4072.25,
+  "omega": 0.8884132087100972,
+  "omega_low": 0.8150475614554766,
+  "omega_high": 0.9364064762538854,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.7186740428193092,
+  "onmi_max_low": 0.6559635213055441,
+  "onmi_max_high": 0.7664037991708332,
+  "q_ov": 0.42769867873161893,
+  "q_dwo_w": 0.16027258804925576,
+  "q_dwo_unit": 0.15770881417342847,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.0002593097082681517,
+    "low": -0.09682060785945501,
+    "high": 0.08998528749840462,
+    "share_positive": 0.5092
+   },
+   "onmi_max": {
+    "difference": -0.006999037054374768,
+    "low": -0.09074990280715045,
+    "high": 0.06581745418591067,
+    "share_positive": 0.4414
+   },
+   "q_ov": {
+    "difference": 0.01309645775524453,
+    "low": -0.015126579831919156,
+    "high": 0.04311910981628916,
+    "share_positive": 0.7988
+   },
+   "q_dwo_w": {
+    "difference": -0.00568635916681923,
+    "low": -0.008467651213153952,
+    "high": -0.0028940197377721024,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.009356829124953675,
+    "low": -0.012140667043056856,
+    "high": -0.006601754716660258,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 296.2,
+  "k_above_floor": 222.15,
+  "debris_pct": 16.92183125708683,
+  "overlap_pct": 6.590190609019061,
+  "max_size": 895.2,
+  "omega": 0.4997474748555922,
+  "omega_low": 0.4682491711821641,
+  "omega_high": 0.5314197878802522,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.3717409880740146,
+  "onmi_max_low": 0.3598885128610801,
+  "onmi_max_high": 0.3843756824928062,
+  "q_ov": 0.2389892386354064,
+  "q_dwo_w": 0.23818323320232887,
+  "q_dwo_unit": 0.24264701853717058
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 146.15,
+  "k_above_floor": 87.35,
+  "debris_pct": 36.0863178958454,
+  "overlap_pct": 2.574384007438401,
+  "max_size": 1342.35,
+  "omega": 0.5966594215449252,
+  "omega_low": 0.5739106271791465,
+  "omega_high": 0.6185567990688521,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.4728521996802681,
+  "onmi_max_low": 0.4560999864955805,
+  "onmi_max_high": 0.49077715695608043,
+  "q_ov": 0.4029999604185616,
+  "q_dwo_w": 0.2569286273302392,
+  "q_dwo_unit": 0.23944289063401566,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.09691194668933328,
+    "low": 0.06367054809438044,
+    "high": 0.13021620160644043,
+    "share_positive": 1.0
+   },
+   "onmi_max": {
+    "difference": 0.10111121160625347,
+    "low": 0.07928242929336787,
+    "high": 0.12323754037332857,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.16401072178315518,
+    "low": 0.15655599980676413,
+    "high": 0.17088405730915804,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.018745394127910313,
+    "low": 0.01464242402775337,
+    "high": 0.02267375425060244,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.0032041279031549004,
+    "low": -0.006463611844619882,
+    "high": 0.00014916316850887152,
+    "share_positive": 0.0294
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 160.75,
+  "k_above_floor": 102.55,
+  "debris_pct": 32.60678144189343,
+  "overlap_pct": 3.328916782891678,
+  "max_size": 1385.85,
+  "omega": 0.49974528321437356,
+  "omega_low": 0.46683432334898856,
+  "omega_high": 0.5326787950469059,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.39204660392366864,
+  "onmi_max_low": 0.36842822321041435,
+  "onmi_max_high": 0.41408620199393337,
+  "q_ov": 0.37946085009519026,
+  "q_dwo_w": 0.2343800312519298,
+  "q_dwo_unit": 0.2343800312519298,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -2.1916412185074563e-06,
+    "low": -0.05286818615516864,
+    "high": 0.049078804328238135,
+    "share_positive": 0.5036
+   },
+   "onmi_max": {
+    "difference": 0.020305615849654013,
+    "low": -0.007136218230490987,
+    "high": 0.04748375247965392,
+    "share_positive": 0.9202
+   },
+   "q_ov": {
+    "difference": 0.14047161145978387,
+    "low": 0.127501901258182,
+    "high": 0.1535526430413141,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.003803201950399057,
+    "low": -0.007235441232212552,
+    "high": -0.00017745110214579252,
+    "share_positive": 0.0182
+   },
+   "q_dwo_unit": {
+    "difference": -0.008266987285240762,
+    "low": -0.011232509564704538,
+    "high": -0.005163156977484515,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 172.9,
+  "k_above_floor": 103.55,
+  "debris_pct": 32.20065239589613,
+  "overlap_pct": 2.7494188749418873,
+  "max_size": 1589.85,
+  "omega": 0.4607846741027156,
+  "omega_low": 0.43535713094032574,
+  "omega_high": 0.4883723603385731,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.36014123157624844,
+  "onmi_max_low": 0.3387012255763161,
+  "onmi_max_high": 0.38376027836996635,
+  "q_ov": 0.37215292700186475,
+  "q_dwo_w": 0.29209544702665535,
+  "q_dwo_unit": 0.22452108328558545,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.03896280075287639,
+    "low": -0.08117642239234829,
+    "high": 0.0012223125546393376,
+    "share_positive": 0.0302
+   },
+   "onmi_max": {
+    "difference": -0.011599756497766178,
+    "low": -0.03855773254124134,
+    "high": 0.0167201370076559,
+    "share_positive": 0.2078
+   },
+   "q_ov": {
+    "difference": 0.13316368836645834,
+    "low": 0.1226701063012738,
+    "high": 0.14310975188268163,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.0539122138243265,
+    "low": 0.04799650015368105,
+    "high": 0.059676403993372484,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.018125935251585113,
+    "low": -0.022178478625043983,
+    "high": -0.014031506840492697,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 173.8,
+  "k_above_floor": 103.0,
+  "debris_pct": 31.712647174034924,
+  "overlap_pct": 2.8251975825197584,
+  "max_size": 1375.55,
+  "omega": 0.40909179546379204,
+  "omega_low": 0.3920531999178592,
+  "omega_high": 0.42714502001812277,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.30522261252173694,
+  "onmi_max_low": 0.2915488014298404,
+  "onmi_max_high": 0.31866003401323884,
+  "q_ov": 0.3453441946627584,
+  "q_dwo_w": 0.30209213621013536,
+  "q_dwo_unit": 0.2242868584108031,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.09065567939180014,
+    "low": -0.12194752324571623,
+    "high": -0.05398032785879697,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.06651837555227769,
+    "low": -0.08421794155431789,
+    "high": -0.04669792472937273,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.10635495602735198,
+    "low": 0.09478724673408673,
+    "high": 0.11745932332358844,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.06390890300780654,
+    "low": 0.05867444047153616,
+    "high": 0.06872048700793221,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.01836016012636747,
+    "low": -0.0218388742791266,
+    "high": -0.014977876693924624,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 173.05,
+  "k_above_floor": 102.45,
+  "debris_pct": 32.481089027456925,
+  "overlap_pct": 3.0474198047419803,
+  "max_size": 1532.05,
+  "omega": 0.43418680679512833,
+  "omega_low": 0.41276471239831175,
+  "omega_high": 0.4589176004704415,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.3209776895216423,
+  "onmi_max_low": 0.30195305634402164,
+  "onmi_max_high": 0.3420669131530409,
+  "q_ov": 0.35214295638291937,
+  "q_dwo_w": 0.2981888472110832,
+  "q_dwo_unit": 0.22159222472310153,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.06556066806046379,
+    "low": -0.10114390636352927,
+    "high": -0.030423366378184435,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.05076329855237238,
+    "low": -0.07190962328930095,
+    "high": -0.027985011108740576,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.11315371774751296,
+    "low": 0.10220484835117002,
+    "high": 0.12291680666591501,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.06000561400875435,
+    "low": 0.0559644850783805,
+    "high": 0.06410448237674346,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.02105479381406906,
+    "low": -0.025021951205429955,
+    "high": -0.01706578617677785,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 165.1,
+  "k_above_floor": 101.35,
+  "debris_pct": 33.7233413081989,
+  "overlap_pct": 3.022547652254765,
+  "max_size": 1410.15,
+  "omega": 0.4530310596204373,
+  "omega_low": 0.4328076097419135,
+  "omega_high": 0.475400008140164,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.33322623852536754,
+  "onmi_max_low": 0.3130048879228299,
+  "onmi_max_high": 0.35438500938876566,
+  "q_ov": 0.3579149143884546,
+  "q_dwo_w": 0.2915969588360824,
+  "q_dwo_unit": 0.21900410401616638,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.04671641523515474,
+    "low": -0.09206024788661082,
+    "high": -0.0009589196553866919,
+    "share_positive": 0.0226
+   },
+   "onmi_max": {
+    "difference": -0.03851474954864703,
+    "low": -0.06171345495643288,
+    "high": -0.014002832207616334,
+    "share_positive": 0.001
+   },
+   "q_ov": {
+    "difference": 0.11892567575304816,
+    "low": 0.10976119042787617,
+    "high": 0.12762134366410938,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.05341372563375356,
+    "low": 0.04951968677470054,
+    "high": 0.0570783421208653,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.02364291452100419,
+    "low": -0.027087070273178936,
+    "high": -0.02038861878677291,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 172.15,
+  "k_above_floor": 106.0,
+  "debris_pct": 32.581544715822034,
+  "overlap_pct": 3.1108786610878663,
+  "max_size": 1601.3,
+  "omega": 0.4249902698611353,
+  "omega_low": 0.40540795719440553,
+  "omega_high": 0.44613005941254047,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.31536754779407683,
+  "onmi_max_low": 0.30245591447469033,
+  "onmi_max_high": 0.32843555336349994,
+  "q_ov": 0.35891929551832363,
+  "q_dwo_w": 0.2894483847765358,
+  "q_dwo_unit": 0.2229629608722275,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.07475720499445687,
+    "low": -0.11171416549140356,
+    "high": -0.035143983842197246,
+    "share_positive": 0.0002
+   },
+   "onmi_max": {
+    "difference": -0.05637344027993779,
+    "low": -0.07305354446552859,
+    "high": -0.03869116776332504,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.1199300568829172,
+    "low": 0.11318547690014118,
+    "high": 0.1264847282991855,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.05126515157420693,
+    "low": 0.04750411987764213,
+    "high": 0.05498940272067909,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.019684057664943078,
+    "low": -0.022728469376290264,
+    "high": -0.016732414579618313,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 297.25,
+  "k_above_floor": 232.2,
+  "debris_pct": 16.071561329855424,
+  "overlap_pct": 7.590887959088796,
+  "max_size": 728.2,
+  "omega": 0.5256790653353954,
+  "omega_low": 0.5181842355195332,
+  "omega_high": 0.5332714474710366,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.3567622496176947,
+  "onmi_max_low": 0.34712060670131084,
+  "onmi_max_high": 0.36703029880929305,
+  "q_ov": 0.2185385786219709,
+  "q_dwo_w": 0.23187228441763247,
+  "q_dwo_unit": 0.23428116818159445
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 144.95,
+  "k_above_floor": 89.9,
+  "debris_pct": 35.29381673281113,
+  "overlap_pct": 3.3161320316132032,
+  "max_size": 1252.9,
+  "omega": 0.5842751261005915,
+  "omega_low": 0.5646384869037817,
+  "omega_high": 0.6036013357979446,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.4460973031226529,
+  "onmi_max_low": 0.4284451019391157,
+  "onmi_max_high": 0.4645559429682211,
+  "q_ov": 0.381358864754297,
+  "q_dwo_w": 0.2507405582810101,
+  "q_dwo_unit": 0.23067374297346205,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.05859606076519597,
+    "low": 0.03709780072056024,
+    "high": 0.0802239703976323,
+    "share_positive": 1.0
+   },
+   "onmi_max": {
+    "difference": 0.08933505350495813,
+    "low": 0.0702884938672439,
+    "high": 0.11048296418254261,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.16282028613232608,
+    "low": 0.15548029150274897,
+    "high": 0.1701371864005773,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.018868273863377666,
+    "low": 0.015513970546774548,
+    "high": 0.022108368709633015,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.0036074252081323933,
+    "low": -0.006120529184044073,
+    "high": -0.0012932637243447342,
+    "share_positive": 0.0006
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 161.15,
+  "k_above_floor": 106.4,
+  "debris_pct": 31.732708901643456,
+  "overlap_pct": 3.7380288238028827,
+  "max_size": 1232.4,
+  "omega": 0.497324159491185,
+  "omega_low": 0.4832579320266344,
+  "omega_high": 0.5130420685325946,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.37136871391470255,
+  "onmi_max_low": 0.3585082652009132,
+  "onmi_max_high": 0.3843568149268642,
+  "q_ov": 0.3439353639669164,
+  "q_dwo_w": 0.22851572080085317,
+  "q_dwo_unit": 0.22851572080085317,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.02835490584421041,
+    "low": -0.04402493827321241,
+    "high": -0.01090830940751264,
+    "share_positive": 0.0012
+   },
+   "onmi_max": {
+    "difference": 0.014606464297007848,
+    "low": 0.0018408000439887884,
+    "high": 0.027410382081697326,
+    "share_positive": 0.9874
+   },
+   "q_ov": {
+    "difference": 0.12539678534494544,
+    "low": 0.11714018033827085,
+    "high": 0.13311762036229863,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.0033565636167792886,
+    "low": -0.006213399241338584,
+    "high": -0.0003730380293752722,
+    "share_positive": 0.0146
+   },
+   "q_dwo_unit": {
+    "difference": -0.00576544738074126,
+    "low": -0.008631844979432837,
+    "high": -0.0029954199270042572,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 166.3,
+  "k_above_floor": 102.9,
+  "debris_pct": 32.33361571343296,
+  "overlap_pct": 2.811715481171548,
+  "max_size": 1574.5,
+  "omega": 0.40430739967291046,
+  "omega_low": 0.38067154404887504,
+  "omega_high": 0.4310392764313912,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.288205322375039,
+  "onmi_max_low": 0.27239350950178914,
+  "onmi_max_high": 0.3045632253224705,
+  "q_ov": 0.33036767068084716,
+  "q_dwo_w": 0.27647659227858234,
+  "q_dwo_unit": 0.2122415743957044,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.12137166566248492,
+    "low": -0.1456290437069503,
+    "high": -0.09463904895941061,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.06855692724265577,
+    "low": -0.08935573558909388,
+    "high": -0.0481009078672156,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.11182909205887623,
+    "low": 0.10447780944712877,
+    "high": 0.11881369158091537,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.044604307860949884,
+    "low": 0.041641872653257056,
+    "high": 0.04751015097399787,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.02203959378589001,
+    "low": -0.0243301258106633,
+    "high": -0.0199428352356015,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 161.95,
+  "k_above_floor": 98.65,
+  "debris_pct": 32.570455853989756,
+  "overlap_pct": 2.8700604370060434,
+  "max_size": 1229.75,
+  "omega": 0.3806245382056333,
+  "omega_low": 0.3618855583544005,
+  "omega_high": 0.39896865619535127,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.271696783177956,
+  "onmi_max_low": 0.2562148617680207,
+  "onmi_max_high": 0.28717931367810473,
+  "q_ov": 0.3196620217206439,
+  "q_dwo_w": 0.28593318896523556,
+  "q_dwo_unit": 0.212493486775411,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.14505452712976213,
+    "low": -0.16573833636968427,
+    "high": -0.12435351389491311,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.08506546643973872,
+    "low": -0.10416525867913984,
+    "high": -0.06677733872616726,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.10112344309867297,
+    "low": 0.09503722028024197,
+    "high": 0.10713781728687888,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.054060904547603074,
+    "low": 0.050365460892482596,
+    "high": 0.05740793520451344,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.021787681406183416,
+    "low": -0.02541553658945825,
+    "high": -0.01832712154109392,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 165.05,
+  "k_above_floor": 100.9,
+  "debris_pct": 33.471495540407986,
+  "overlap_pct": 3.098326359832636,
+  "max_size": 1542.8,
+  "omega": 0.38854842286090346,
+  "omega_low": 0.37143806535816726,
+  "omega_high": 0.4071083052048791,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.2723598171616158,
+  "onmi_max_low": 0.2591018745613433,
+  "onmi_max_high": 0.28529497229995954,
+  "q_ov": 0.31744355214201253,
+  "q_dwo_w": 0.2861359144812875,
+  "q_dwo_unit": 0.20878804307349125,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.13713064247449203,
+    "low": -0.15772216805781003,
+    "high": -0.1129055260103618,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.08440243245607892,
+    "low": -0.10261329660897595,
+    "high": -0.06577452406788337,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.0989049735200416,
+    "low": 0.091026130025541,
+    "high": 0.10682594914487158,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.05426363006365507,
+    "low": 0.05074606986874418,
+    "high": 0.057881892681727797,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.025493125108103164,
+    "low": -0.029638638399159235,
+    "high": -0.02130944507592166,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 155.9,
+  "k_above_floor": 97.35,
+  "debris_pct": 34.0019752972449,
+  "overlap_pct": 2.8500697350069735,
+  "max_size": 1147.9,
+  "omega": 0.4067402898110623,
+  "omega_low": 0.3888727034497146,
+  "omega_high": 0.42652644344761614,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.2848056003268318,
+  "onmi_max_low": 0.2680303093143371,
+  "onmi_max_high": 0.3015228764179923,
+  "q_ov": 0.3168404143125033,
+  "q_dwo_w": 0.2713802577396375,
+  "q_dwo_unit": 0.20423867402816326,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.11893877552433307,
+    "low": -0.13665405129864394,
+    "high": -0.10019848807960557,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.07195664929086293,
+    "low": -0.08798144570454186,
+    "high": -0.05530161312482934,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.09830183569053243,
+    "low": 0.091885747425222,
+    "high": 0.10486686459787901,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.039507973322005,
+    "low": 0.036591327101676084,
+    "high": 0.04252871773872271,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.030042494153431187,
+    "low": -0.0329104447393843,
+    "high": -0.027060312013358408,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 161.6,
+  "k_above_floor": 102.1,
+  "debris_pct": 32.82081970669593,
+  "overlap_pct": 3.1457461645746165,
+  "max_size": 1208.9,
+  "omega": 0.3957338013343385,
+  "omega_low": 0.3825904256036169,
+  "omega_high": 0.4110024310327646,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.2854266789630881,
+  "onmi_max_low": 0.2724927654731402,
+  "onmi_max_high": 0.29860867027996735,
+  "q_ov": 0.3187851214906584,
+  "q_dwo_w": 0.27227750387295996,
+  "q_dwo_unit": 0.21256285345078635,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.12994526400105694,
+    "low": -0.1453751501021428,
+    "high": -0.11288812894355948,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.0713355706546066,
+    "low": -0.08918663183493597,
+    "high": -0.05280044821396379,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.1002465428686875,
+    "low": 0.09188277866376113,
+    "high": 0.10870021098343823,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": 0.040405219455327476,
+    "low": 0.03616377963791958,
+    "high": 0.044560194450990534,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.02171831473080807,
+    "low": -0.025530737792457348,
+    "high": -0.018096830314230768,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 901.6,
+  "k_above_floor": 23.9,
+  "debris_pct": 93.29587662472395,
+  "overlap_pct": 17.488145048814506,
+  "max_size": 16757.7,
+  "omega": 0.6577809686500886,
+  "omega_low": 0.5660086107755544,
+  "omega_high": 0.7539444636745725,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.513039986047932,
+  "onmi_max_low": 0.4531658521850263,
+  "onmi_max_high": 0.5763333055622537,
+  "q_ov": 0.5097144684388438,
+  "q_dwo_w": 0.09715859257012195,
+  "q_dwo_unit": 0.10164466057610452
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 1071.1,
+  "k_above_floor": 103.45,
+  "debris_pct": 82.39490631350594,
+  "overlap_pct": 48.463970246397025,
+  "max_size": 10464.35,
+  "omega": 0.6175346429840501,
+  "omega_low": 0.5600670844054246,
+  "omega_high": 0.6746133274375423,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.44497036128458606,
+  "onmi_max_low": 0.42783550288996697,
+  "onmi_max_high": 0.4625530612721041,
+  "q_ov": 0.4717153824059127,
+  "q_dwo_w": 0.10135373461442798,
+  "q_dwo_unit": 0.0928942250066948,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.040246325666038585,
+    "low": -0.13954414006843252,
+    "high": 0.068044736531778,
+    "share_positive": 0.2256
+   },
+   "onmi_max": {
+    "difference": -0.06806962476334572,
+    "low": -0.1289875775786643,
+    "high": -0.008698452171913063,
+    "share_positive": 0.012
+   },
+   "q_ov": {
+    "difference": -0.03799908603293117,
+    "low": -0.072650576824113,
+    "high": 0.005980475485481715,
+    "share_positive": 0.0432
+   },
+   "q_dwo_w": {
+    "difference": 0.00419514204430603,
+    "low": 0.0028429739603671074,
+    "high": 0.005458217243459491,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.008750435569409727,
+    "low": -0.009895662952486926,
+    "high": -0.0077286057462846005,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 901.6,
+  "k_above_floor": 23.9,
+  "debris_pct": 93.29587662472395,
+  "overlap_pct": 17.488145048814506,
+  "max_size": 16757.7,
+  "omega": 0.6577809686500886,
+  "omega_low": 0.5660086107755544,
+  "omega_high": 0.7539444636745725,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.513039986047932,
+  "onmi_max_low": 0.4531658521850263,
+  "onmi_max_high": 0.5763333055622537,
+  "q_ov": 0.5097144684388434,
+  "q_dwo_w": 0.10164466057610452,
+  "q_dwo_unit": 0.10164466057610452,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -5.231926003546051e-16,
+    "low": -2.3023249973164185e-15,
+    "high": 8.104628079763643e-16,
+    "share_positive": 0.2568
+   },
+   "q_dwo_w": {
+    "difference": 0.004486068005982569,
+    "low": 0.004314481738510387,
+    "high": 0.004665235109290062,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 1873.35,
+  "k_above_floor": 395.65,
+  "debris_pct": 62.86981369168175,
+  "overlap_pct": 78.58856345885634,
+  "max_size": 1256.7,
+  "omega": 0.5157366172609368,
+  "omega_low": 0.5047542415768863,
+  "omega_high": 0.5271869692290476,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.41873160229494955,
+  "onmi_max_low": 0.4117259558203547,
+  "onmi_max_high": 0.4256905060891765,
+  "q_ov": 0.056496232189128304,
+  "q_dwo_w": 0.1369217109898103,
+  "q_dwo_unit": 0.06906421966692548,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.14204435138915184,
+    "low": -0.23656728496253931,
+    "high": -0.04574804341709726,
+    "share_positive": 0.0018
+   },
+   "onmi_max": {
+    "difference": -0.09430838375298234,
+    "low": -0.15761203922582512,
+    "high": -0.0330283027771206,
+    "share_positive": 0.0006
+   },
+   "q_ov": {
+    "difference": -0.4532182362497156,
+    "low": -0.4854458131416961,
+    "high": -0.41361211546109083,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.03976311841968834,
+    "low": 0.03817720832801013,
+    "high": 0.04121924617510798,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.03258044090917903,
+    "low": -0.033999849884617246,
+    "high": -0.031316393371472837,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 1844.4,
+  "k_above_floor": 379.35,
+  "debris_pct": 64.3136386278711,
+  "overlap_pct": 77.37377963737796,
+  "max_size": 1132.9,
+  "omega": 0.4495894042252092,
+  "omega_low": 0.44105726442510934,
+  "omega_high": 0.4570132953352227,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.3944077582378333,
+  "onmi_max_low": 0.388032481870615,
+  "onmi_max_high": 0.40072684159082905,
+  "q_ov": 0.05517975082015356,
+  "q_dwo_w": 0.1361323176790457,
+  "q_dwo_unit": 0.06973206088806524,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.20819156442487935,
+    "low": -0.3030210211871008,
+    "high": -0.11213610356270243,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.11863222781009858,
+    "low": -0.1833237885765412,
+    "high": -0.05495429442213784,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -0.4545347176186903,
+    "low": -0.48705178309314767,
+    "high": -0.41405212428680105,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.038973725108923774,
+    "low": 0.037456728384736515,
+    "high": 0.0402287756832764,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.031912599688039285,
+    "low": -0.03324354378878185,
+    "high": -0.030802384992702835,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 1885.2,
+  "k_above_floor": 414.75,
+  "debris_pct": 61.75041161292798,
+  "overlap_pct": 75.21199442119945,
+  "max_size": 1212.05,
+  "omega": 0.48253689532217503,
+  "omega_low": 0.4631991283425116,
+  "omega_high": 0.49808821937467984,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.41404782613308194,
+  "onmi_max_low": 0.4076196692050567,
+  "onmi_max_high": 0.4202172683716629,
+  "q_ov": 0.056252422735679694,
+  "q_dwo_w": 0.1462999356974669,
+  "q_dwo_unit": 0.0702064316180395,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.17524407332791359,
+    "low": -0.27186600051596443,
+    "high": -0.07710534028900817,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.09899215991485,
+    "low": -0.16147144427691845,
+    "high": -0.037608148798718544,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -0.45346204570316423,
+    "low": -0.48601684061211603,
+    "high": -0.41283727032895995,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.04914134312734495,
+    "low": 0.04773951285800372,
+    "high": 0.05048112700102333,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.03143822895806503,
+    "low": -0.032678870360202665,
+    "high": -0.030377829237786803,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 1876.3,
+  "k_above_floor": 396.2,
+  "debris_pct": 62.877100598964375,
+  "overlap_pct": 74.95792654579266,
+  "max_size": 1192.95,
+  "omega": 0.507651650609164,
+  "omega_low": 0.4946452015629056,
+  "omega_high": 0.5197092678734162,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.43083720794514546,
+  "onmi_max_low": 0.4267726951136016,
+  "onmi_max_high": 0.43506490399813114,
+  "q_ov": 0.06761993988060525,
+  "q_dwo_w": 0.1427736228290494,
+  "q_dwo_unit": 0.07165196167084373,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.15012931804092455,
+    "low": -0.24332660454798694,
+    "high": -0.054148669820984985,
+    "share_positive": 0.0004
+   },
+   "onmi_max": {
+    "difference": -0.08220277810278642,
+    "low": -0.14677479247592456,
+    "high": -0.02036655036590268,
+    "share_positive": 0.0032
+   },
+   "q_ov": {
+    "difference": -0.44209452855823866,
+    "low": -0.4744631045925124,
+    "high": -0.40224427398756585,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.04561503025892745,
+    "low": 0.04361577879448702,
+    "high": 0.04756601308909281,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.029992698905260802,
+    "low": -0.031306299894967346,
+    "high": -0.028763896694331846,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (internal)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 1851.05,
+  "k_above_floor": 374.35,
+  "debris_pct": 63.4573078279574,
+  "overlap_pct": 73.40260344026034,
+  "max_size": 2090.45,
+  "omega": 0.4894971618783031,
+  "omega_low": 0.46767521632723846,
+  "omega_high": 0.5118309668213643,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.4044074201389378,
+  "onmi_max_low": 0.3996950676094203,
+  "onmi_max_high": 0.40894496450422363,
+  "q_ov": 0.07228884103167527,
+  "q_dwo_w": 0.13851480176280492,
+  "q_dwo_unit": 0.07147998627975696,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.1682838067717855,
+    "low": -0.26932011952277735,
+    "high": -0.06624191144369818,
+    "share_positive": 0.0002
+   },
+   "onmi_max": {
+    "difference": -0.10863256590899406,
+    "low": -0.17211106240519825,
+    "high": -0.04643630918061059,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -0.4374256274071686,
+    "low": -0.4700591993842065,
+    "high": -0.396912473353454,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.04135620919268297,
+    "low": 0.03989453354091829,
+    "high": 0.042804789406541845,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.030164674296347553,
+    "low": -0.03156788952757359,
+    "high": -0.0289330872511925,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 2844.7,
+  "k_above_floor": 622.3,
+  "debris_pct": 74.14868201063234,
+  "overlap_pct": 3.8677528836845854,
+  "max_size": 1729.6,
+  "omega": 0.6258884360510832,
+  "omega_low": 0.6140919658104514,
+  "omega_high": 0.6365263153082773,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5352436658327985,
+  "onmi_max_low": 0.5290233476331164,
+  "onmi_max_high": 0.5411608321539778,
+  "q_ov": 0.35891817743315835,
+  "q_dwo_w": 0.13499308324396042,
+  "q_dwo_unit": 0.14583960554956973
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 2892.7,
+  "k_above_floor": 317.7,
+  "debris_pct": 87.1941745628063,
+  "overlap_pct": 0.8995113189722537,
+  "max_size": 2013.7,
+  "omega": 0.6077038636504369,
+  "omega_low": 0.5977450700958656,
+  "omega_high": 0.616335873176913,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5731780182154488,
+  "onmi_max_low": 0.5653212781612531,
+  "onmi_max_high": 0.5802665766125381,
+  "q_ov": 0.47725696715635096,
+  "q_dwo_w": 0.08046299817228768,
+  "q_dwo_unit": 0.08439159505078399,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.018184572400646304,
+    "low": -0.034166727288541754,
+    "high": -0.0007824579113132613,
+    "share_positive": 0.0206
+   },
+   "onmi_max": {
+    "difference": 0.037934352382650416,
+    "low": 0.028178225115715883,
+    "high": 0.04841581024268349,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.1183387897231926,
+    "low": 0.11448755881419148,
+    "high": 0.12256672733429394,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.05453008507167275,
+    "low": -0.055688715397895314,
+    "high": -0.0534315823942728,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.061448010498785746,
+    "low": -0.0626802498568326,
+    "high": -0.060268225735695416,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 2922.5,
+  "k_above_floor": 352.6,
+  "debris_pct": 86.23331989237798,
+  "overlap_pct": 1.1613463803781154,
+  "max_size": 1862.4,
+  "omega": 0.6249510496652763,
+  "omega_low": 0.6166221179300361,
+  "omega_high": 0.6329573709472711,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5758480166367314,
+  "onmi_max_low": 0.5664066837849154,
+  "onmi_max_high": 0.5852536910025617,
+  "q_ov": 0.45621061307915156,
+  "q_dwo_w": 0.08580201994726003,
+  "q_dwo_unit": 0.08580201994726003,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.000937386385806982,
+    "low": -0.013136250707478925,
+    "high": 0.011929303157254156,
+    "share_positive": 0.4402
+   },
+   "onmi_max": {
+    "difference": 0.040604350803932876,
+    "low": 0.03135472504057801,
+    "high": 0.05002081247978829,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.09729243564599321,
+    "low": 0.09328629089527202,
+    "high": 0.10099183319694512,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.04919106329670041,
+    "low": -0.05040974898018288,
+    "high": -0.04793625892441526,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.06003758560230971,
+    "low": -0.061354180608861976,
+    "high": -0.05862796934804989,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 2759.0,
+  "k_above_floor": 375.5,
+  "debris_pct": 84.0805423609178,
+  "overlap_pct": 1.1615213258534423,
+  "max_size": 1791.6,
+  "omega": 0.5423797738723223,
+  "omega_low": 0.5340989621112033,
+  "omega_high": 0.5499043113459012,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5298509649049293,
+  "onmi_max_low": 0.5215741971076486,
+  "onmi_max_high": 0.5380181067156746,
+  "q_ov": 0.4556486565698291,
+  "q_dwo_w": 0.11190519448619596,
+  "q_dwo_unit": 0.10353764866241495,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.08350866217876085,
+    "low": -0.09814519344106487,
+    "high": -0.06759297766148031,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.005392700927869032,
+    "low": -0.01569654665208442,
+    "high": 0.004404794926875066,
+    "share_positive": 0.1466
+   },
+   "q_ov": {
+    "difference": 0.09673047913667074,
+    "low": 0.09081591278276688,
+    "high": 0.1032977580737144,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.023087888757764474,
+    "low": -0.024551062131174185,
+    "high": -0.021671024228224995,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.04230195688715478,
+    "low": -0.043758548537680714,
+    "high": -0.04081962091335013,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 2764.2,
+  "k_above_floor": 383.9,
+  "debris_pct": 84.05692417607835,
+  "overlap_pct": 1.2277090306854364,
+  "max_size": 1747.55,
+  "omega": 0.5550681444746893,
+  "omega_low": 0.540821475137643,
+  "omega_high": 0.5686357245206392,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.534038715198384,
+  "onmi_max_low": 0.5250287374087851,
+  "onmi_max_high": 0.5434734273964249,
+  "q_ov": 0.44710000674563793,
+  "q_dwo_w": 0.11065668179340007,
+  "q_dwo_unit": 0.10267777927147778,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.0708202915763938,
+    "low": -0.0879331589039607,
+    "high": -0.05226575499067343,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.0012049506344145033,
+    "low": -0.011541163163896084,
+    "high": 0.00961720930684995,
+    "share_positive": 0.3932
+   },
+   "q_ov": {
+    "difference": 0.08818182931247953,
+    "low": 0.08274014260142049,
+    "high": 0.09311684986906135,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.024336401450560353,
+    "low": -0.025682216607372736,
+    "high": -0.022871750944469426,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.04316182627809194,
+    "low": -0.04451046247842222,
+    "high": -0.04167401022207341,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 2748.5,
+  "k_above_floor": 369.45,
+  "debris_pct": 84.33446435926922,
+  "overlap_pct": 1.1286898916504355,
+  "max_size": 1714.3,
+  "omega": 0.5483583397659435,
+  "omega_low": 0.537856753297211,
+  "omega_high": 0.5582217034607148,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5335371017124061,
+  "onmi_max_low": 0.5237400522001137,
+  "onmi_max_high": 0.5431810568696619,
+  "q_ov": 0.46120447583310387,
+  "q_dwo_w": 0.10965414337323243,
+  "q_dwo_unit": 0.10228843894387123,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.07753009628513974,
+    "low": -0.09286749167652464,
+    "high": -0.060365483294741784,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.0017065641203924953,
+    "low": -0.013056200896778392,
+    "high": 0.009591060153653741,
+    "share_positive": 0.3806
+   },
+   "q_ov": {
+    "difference": 0.10228629839994548,
+    "low": 0.0979748249014625,
+    "high": 0.10616250752909007,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.025338939870728,
+    "low": -0.026563997245079157,
+    "high": -0.02408589606899577,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.043551166605698494,
+    "low": -0.044850814879406974,
+    "high": -0.04218627882207098,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 2946.25,
+  "k_above_floor": 369.2,
+  "debris_pct": 85.5026518600498,
+  "overlap_pct": 1.1695105025600356,
+  "max_size": 1726.6,
+  "omega": 0.5404545517180642,
+  "omega_low": 0.5326751814966318,
+  "omega_high": 0.5491723961680328,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5207149035635633,
+  "onmi_max_low": 0.5123413009277277,
+  "onmi_max_high": 0.5283919856382232,
+  "q_ov": 0.454973458410302,
+  "q_dwo_w": 0.10017641652690276,
+  "q_dwo_unit": 0.09337857714686502,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.08543388433301902,
+    "low": -0.09887330546498374,
+    "high": -0.07072298544766831,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.014528762269235052,
+    "low": -0.024190152872931137,
+    "high": -0.006540383165472341,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 0.09605528097714364,
+    "low": 0.0907255052964332,
+    "high": 0.10114250200439075,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.03481666671705765,
+    "low": -0.03586694383348659,
+    "high": -0.03367644395850689,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.0524610284027047,
+    "low": -0.05356643169127399,
+    "high": -0.05124464990823384,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "3/3",
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 2752.85,
+  "k_above_floor": 375.65,
+  "debris_pct": 84.32293499630819,
+  "overlap_pct": 1.1739424546016493,
+  "max_size": 1826.3,
+  "omega": 0.5417587701624822,
+  "omega_low": 0.5324972593715874,
+  "omega_high": 0.551426617379688,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5280416021765602,
+  "onmi_max_low": 0.5220786742233702,
+  "onmi_max_high": 0.5338496945675232,
+  "q_ov": 0.4543073058487009,
+  "q_dwo_w": 0.10880858400616097,
+  "q_dwo_unit": 0.10091478356434336,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.08412966588860105,
+    "low": -0.0969700064885799,
+    "high": -0.07071114498294262,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.007202063656238322,
+    "low": -0.01648091143463093,
+    "high": 0.0022525110961451045,
+    "share_positive": 0.0634
+   },
+   "q_ov": {
+    "difference": 0.09538912841554252,
+    "low": 0.09069374243698528,
+    "high": 0.10061235678402733,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.026184499237799454,
+    "low": -0.02772867148063469,
+    "high": -0.02466512762805879,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.04492482198522636,
+    "low": -0.04640568971189295,
+    "high": -0.04338881241626148,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 2768.25,
+  "k_above_floor": 581.5,
+  "debris_pct": 76.00142178619303,
+  "overlap_pct": 4.818173335976954,
+  "max_size": 2002.15,
+  "omega": 0.5993554385723735,
+  "omega_low": 0.5837544317249272,
+  "omega_high": 0.6128592766130818,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5057287495921526,
+  "onmi_max_low": 0.49569770522838863,
+  "onmi_max_high": 0.516189195447777,
+  "q_ov": 0.3549057629221699,
+  "q_dwo_w": 0.12020111629706125,
+  "q_dwo_unit": 0.1303985707402018
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 2870.9,
+  "k_above_floor": 308.25,
+  "debris_pct": 87.76930634055704,
+  "overlap_pct": 1.0748066852497637,
+  "max_size": 1895.5,
+  "omega": 0.6009129033093416,
+  "omega_low": 0.5928363284151454,
+  "omega_high": 0.6094684192075539,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5529514607275868,
+  "onmi_max_low": 0.5450971221530664,
+  "onmi_max_high": 0.5611138579432831,
+  "q_ov": 0.4593602236724159,
+  "q_dwo_w": 0.07522721144386044,
+  "q_dwo_unit": 0.07884110759929197,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.0015574647369680505,
+    "low": -0.01317368113376638,
+    "high": 0.017104202035456484,
+    "share_positive": 0.5746
+   },
+   "onmi_max": {
+    "difference": 0.04722271113543419,
+    "low": 0.03478754519426286,
+    "high": 0.059542787444974266,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.10445446075024598,
+    "low": 0.10108224563775123,
+    "high": 0.10796208912518228,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.04497390485320081,
+    "low": -0.04590988048510028,
+    "high": -0.044062607123804616,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.051557463140909844,
+    "low": -0.05250372830740911,
+    "high": -0.050666662618191916,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 2890.6,
+  "k_above_floor": 334.8,
+  "debris_pct": 87.07243140042345,
+  "overlap_pct": 1.2650890472469414,
+  "max_size": 1962.15,
+  "omega": 0.6207736432833918,
+  "omega_low": 0.6121492140278056,
+  "omega_high": 0.6303389028580196,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.557859772947042,
+  "onmi_max_low": 0.5514856855721679,
+  "onmi_max_high": 0.5648512110174351,
+  "q_ov": 0.44359968509830444,
+  "q_dwo_w": 0.0794150487694997,
+  "q_dwo_unit": 0.0794150487694997,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.021418204711018296,
+    "low": 0.004701303323284445,
+    "high": 0.03904765201186522,
+    "share_positive": 0.9944
+   },
+   "onmi_max": {
+    "difference": 0.052131023354889394,
+    "low": 0.03921750404204394,
+    "high": 0.06407137151448261,
+    "share_positive": 1.0
+   },
+   "q_ov": {
+    "difference": 0.08869392217613449,
+    "low": 0.08592849757159514,
+    "high": 0.0916709078266373,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.040786067527561545,
+    "low": -0.041880946550029954,
+    "high": -0.039671091507456416,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.050983521970702106,
+    "low": -0.052128324903912594,
+    "high": -0.049813208486787115,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 2711.85,
+  "k_above_floor": 348.65,
+  "debris_pct": 85.45367840519981,
+  "overlap_pct": 1.1388367292193933,
+  "max_size": 1894.7,
+  "omega": 0.5469332807174078,
+  "omega_low": 0.5371021703383825,
+  "omega_high": 0.5580186692395741,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5261178925501004,
+  "onmi_max_low": 0.5192426903861559,
+  "onmi_max_high": 0.533347219881705,
+  "q_ov": 0.4385950760092158,
+  "q_dwo_w": 0.10142050994274174,
+  "q_dwo_unit": 0.09412387934851306,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.052422157854965734,
+    "low": -0.06886896409039822,
+    "high": -0.03345297135813341,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": 0.020389142957947914,
+    "low": 0.007780713678299911,
+    "high": 0.03409449262417785,
+    "share_positive": 0.9998
+   },
+   "q_ov": {
+    "difference": 0.08368931308704589,
+    "low": 0.0804964255223406,
+    "high": 0.08665848935954418,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.018780606354319513,
+    "low": -0.02004404149750798,
+    "high": -0.01749909691547904,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.03627469139168875,
+    "low": -0.03761760613013991,
+    "high": -0.03501211321177501,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 2702.25,
+  "k_above_floor": 346.4,
+  "debris_pct": 85.70159761638129,
+  "overlap_pct": 1.186771789458952,
+  "max_size": 1869.85,
+  "omega": 0.5227740725663577,
+  "omega_low": 0.5113541933541419,
+  "omega_high": 0.5334531612162914,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5003512703280439,
+  "onmi_max_low": 0.4894925443118246,
+  "onmi_max_high": 0.510398659747805,
+  "q_ov": 0.44004149107769763,
+  "q_dwo_w": 0.09916178780058313,
+  "q_dwo_unit": 0.09242088243271332,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.07658136600601584,
+    "low": -0.09497132439154532,
+    "high": -0.05681781717343881,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.005377479264108698,
+    "low": -0.02170362252688296,
+    "high": 0.01216565548945614,
+    "share_positive": 0.2622
+   },
+   "q_ov": {
+    "difference": 0.08513572815552767,
+    "low": 0.08210286349299709,
+    "high": 0.08822088544079938,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.02103932849647811,
+    "low": -0.022511094526561644,
+    "high": -0.019572468410638682,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.037977688307488496,
+    "low": -0.03947434671092856,
+    "high": -0.036509707338277415,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 2702.3,
+  "k_above_floor": 341.5,
+  "debris_pct": 85.69621466097138,
+  "overlap_pct": 1.1303227160868197,
+  "max_size": 1973.1,
+  "omega": 0.5285445756930333,
+  "omega_low": 0.5186507075225941,
+  "omega_high": 0.5385255862926429,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5033218581489707,
+  "onmi_max_low": 0.4961974944042271,
+  "onmi_max_high": 0.5104862741557095,
+  "q_ov": 0.44009091384319116,
+  "q_dwo_w": 0.0990494266254521,
+  "q_dwo_unit": 0.09230570590223845,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.07081086287934035,
+    "low": -0.0894905627298368,
+    "high": -0.05006014065123032,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.0024068914431818467,
+    "low": -0.015917835857635065,
+    "high": 0.011547985672791972,
+    "share_positive": 0.3656
+   },
+   "q_ov": {
+    "difference": 0.08518515092102129,
+    "low": 0.08131542032089864,
+    "high": 0.08922096840094282,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.021151689671609145,
+    "low": -0.022219802281371038,
+    "high": -0.02003539687976348,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.038092864837963356,
+    "low": -0.03910507561273667,
+    "high": -0.03706295130244815,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 2892.3,
+  "k_above_floor": 333.8,
+  "debris_pct": 87.0301750205763,
+  "overlap_pct": 1.173067727225015,
+  "max_size": 1834.45,
+  "omega": 0.5351586932388588,
+  "omega_low": 0.5263175553056958,
+  "omega_high": 0.5438204057680243,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5062348799030275,
+  "onmi_max_low": 0.49803668974386683,
+  "onmi_max_high": 0.5147109436483909,
+  "q_ov": 0.4424100928359892,
+  "q_dwo_w": 0.08942855584307688,
+  "q_dwo_unit": 0.083367183358334,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.0641967453335146,
+    "low": -0.08110853224835701,
+    "high": -0.04599324197978183,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": 0.0005061303108748749,
+    "low": -0.011684747503956205,
+    "high": 0.012807137781569444,
+    "share_positive": 0.541
+   },
+   "q_ov": {
+    "difference": 0.08750432991381936,
+    "low": 0.08391019355682092,
+    "high": 0.09153496055383417,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.030772560453984365,
+    "low": -0.03209262737453469,
+    "high": -0.02948142703267051,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.04703138738186781,
+    "low": -0.04833510091815184,
+    "high": -0.04576674363728252,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "oslom",
+  "depth": "10/50",
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 2701.4,
+  "k_above_floor": 345.15,
+  "debris_pct": 85.80685446168567,
+  "overlap_pct": 1.1011068217072346,
+  "max_size": 1966.25,
+  "omega": 0.5218000938991625,
+  "omega_low": 0.5099708972619854,
+  "omega_high": 0.534463224746274,
+  "omega_sampled": false,
+  "omega_method": "enumeration",
+  "onmi_max": 0.5031293255140442,
+  "onmi_max_low": 0.4927276568923592,
+  "onmi_max_high": 0.5135928603037568,
+  "q_ov": 0.4396738183077786,
+  "q_dwo_w": 0.09749684656970128,
+  "q_dwo_unit": 0.09079151610918036,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.07755534467321101,
+    "low": -0.09226728084215496,
+    "high": -0.06131017856827503,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": -0.0025994240781084255,
+    "low": -0.012913728227426757,
+    "high": 0.008292518577258878,
+    "share_positive": 0.3234
+   },
+   "q_ov": {
+    "difference": 0.08476805538560864,
+    "low": 0.08141743935556353,
+    "high": 0.08812670193911427,
+    "share_positive": 1.0
+   },
+   "q_dwo_w": {
+    "difference": -0.022704269727359973,
+    "low": -0.02396735519634515,
+    "high": -0.02150404002837771,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.03960705463102145,
+    "low": -0.040832678349217125,
+    "high": -0.03845925416246761,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "unweighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 10024.85,
+  "k_above_floor": 473.65,
+  "debris_pct": 91.08122714333153,
+  "overlap_pct": 29.022696259665736,
+  "max_size": 36935.2,
+  "omega": 0.64859988612874,
+  "omega_low": 0.5817337911505234,
+  "omega_high": 0.7235438218342747,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.6967484915347923,
+  "onmi_max_low": 0.6792688602252019,
+  "onmi_max_high": 0.7160839047258079,
+  "q_ov": 0.6972366227794382,
+  "q_dwo_w": 0.1921995176214679,
+  "q_dwo_unit": 0.1962875699440058
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "real",
+  "n_seeds": 20,
+  "k": 10142.65,
+  "k_above_floor": 528.55,
+  "debris_pct": 90.59125481584803,
+  "overlap_pct": 37.72075203228327,
+  "max_size": 21206.35,
+  "omega": 0.7058244464069003,
+  "omega_low": 0.6741071467472317,
+  "omega_high": 0.738314627607296,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.6905034553898238,
+  "onmi_max_low": 0.6808622667692967,
+  "onmi_max_high": 0.7011103143050279,
+  "q_ov": 0.5104393085310647,
+  "q_dwo_w": 0.18928940349114085,
+  "q_dwo_unit": 0.18668246684008258,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.057224560278160364,
+    "low": -0.019090541381549087,
+    "high": 0.1339697326722602,
+    "share_positive": 0.9214
+   },
+   "onmi_max": {
+    "difference": -0.006245036144968852,
+    "low": -0.028861863575926017,
+    "high": 0.014782775149691396,
+    "share_positive": 0.2894
+   },
+   "q_ov": {
+    "difference": -0.18679731424837348,
+    "low": -0.2065763770020419,
+    "high": -0.16588162713973553,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": -0.002910114130327042,
+    "low": -0.003204830161982415,
+    "high": -0.0025896478104960137,
+    "share_positive": 0.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.009605103103923238,
+    "low": -0.009902058296456384,
+    "high": -0.009262683046750247,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "constant",
+  "n_seeds": 20,
+  "k": 10024.85,
+  "k_above_floor": 473.65,
+  "debris_pct": 91.08122714333153,
+  "overlap_pct": 29.022696259665736,
+  "max_size": 36935.2,
+  "omega": 0.64859988612874,
+  "omega_low": 0.5817337911505234,
+  "omega_high": 0.7235438218342747,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.6967484915347923,
+  "onmi_max_low": 0.6792688602252019,
+  "onmi_max_high": 0.7160839047258079,
+  "q_ov": 0.6972366227794385,
+  "q_dwo_w": 0.1962875699440058,
+  "q_dwo_unit": 0.1962875699440058,
+  "versus_unweighted": {
+   "omega": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   },
+   "onmi_max": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": 3.8302694349567903e-16,
+    "low": -2.6423307986078726e-15,
+    "high": 3.0753177782116835e-15,
+    "share_positive": 0.6234
+   },
+   "q_dwo_w": {
+    "difference": 0.004088052322537926,
+    "low": 0.004023604951253268,
+    "high": 0.004148354376044402,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm1",
+  "n_seeds": 20,
+  "k": 11176.55,
+  "k_above_floor": 988.85,
+  "debris_pct": 84.83787534435059,
+  "overlap_pct": 52.06931339732451,
+  "max_size": 1961.85,
+  "omega": 0.5682598313392335,
+  "omega_low": 0.5603145596235986,
+  "omega_high": 0.5754624149396026,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.6145701531014859,
+  "onmi_max_low": 0.6106021009788049,
+  "onmi_max_high": 0.6184127404367029,
+  "q_ov": 0.16819241712410177,
+  "q_dwo_w": 0.20429804012045935,
+  "q_dwo_unit": 0.17774528256888983,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.08034005478950657,
+    "low": -0.1503577980741857,
+    "high": -0.014329658493027697,
+    "share_positive": 0.0076
+   },
+   "onmi_max": {
+    "difference": -0.08217833843330657,
+    "low": -0.10186336686658926,
+    "high": -0.06450362367128448,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -0.5290442056553364,
+    "low": -0.5454365583394692,
+    "high": -0.5113708044755272,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.01209852249899146,
+    "low": 0.01161814558774886,
+    "high": 0.012590381742352441,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.018542287375116,
+    "low": -0.0189898739108808,
+    "high": -0.018107423546691797,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm2",
+  "n_seeds": 20,
+  "k": 11181.5,
+  "k_above_floor": 997.65,
+  "debris_pct": 84.71320802722127,
+  "overlap_pct": 51.06378512030417,
+  "max_size": 2468.45,
+  "omega": 0.5653952100449697,
+  "omega_low": 0.5549959030947504,
+  "omega_high": 0.5751482119905634,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.6150150322128128,
+  "onmi_max_low": 0.6105618807124137,
+  "onmi_max_high": 0.6192473625810743,
+  "q_ov": 0.16896684552239044,
+  "q_dwo_w": 0.2020475244915844,
+  "q_dwo_unit": 0.1770887402627342,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.08320467608377025,
+    "low": -0.15293255686068352,
+    "high": -0.017959199231730283,
+    "share_positive": 0.006
+   },
+   "onmi_max": {
+    "difference": -0.08173345932197962,
+    "low": -0.10082263165428162,
+    "high": -0.06508615751539082,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -0.5282697772570477,
+    "low": -0.5451934875057942,
+    "high": -0.5101804450158296,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.00984800687011651,
+    "low": 0.009397302726904925,
+    "high": 0.010275041124814302,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.019198829681271613,
+    "low": -0.01961538269214873,
+    "high": -0.01880412745168546,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm3",
+  "n_seeds": 20,
+  "k": 11192.1,
+  "k_above_floor": 980.25,
+  "debris_pct": 84.80491038380637,
+  "overlap_pct": 50.37980662693461,
+  "max_size": 2456.9,
+  "omega": 0.5702045631494561,
+  "omega_low": 0.5628406785638115,
+  "omega_high": 0.5776779591628329,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.6322204868697934,
+  "onmi_max_low": 0.6287718810468489,
+  "onmi_max_high": 0.6354254622436746,
+  "q_ov": 0.1779853004801763,
+  "q_dwo_w": 0.20352841380775294,
+  "q_dwo_unit": 0.17825024187229566,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.07839532297928387,
+    "low": -0.14779460081010987,
+    "high": -0.014008894060237531,
+    "share_positive": 0.0078
+   },
+   "onmi_max": {
+    "difference": -0.06452800466499908,
+    "low": -0.08278836489218788,
+    "high": -0.0483917026864541,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -0.5192513222992619,
+    "low": -0.5359146235237432,
+    "high": -0.501380970328599,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.011328896186285022,
+    "low": 0.010921865475333973,
+    "high": 0.011735875101218636,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.018037328071710164,
+    "low": -0.018404300848913917,
+    "high": -0.017656424857610122,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm4",
+  "n_seeds": 20,
+  "k": 11205.85,
+  "k_above_floor": 991.4,
+  "debris_pct": 84.79005986584512,
+  "overlap_pct": 51.1353961348713,
+  "max_size": 2136.7,
+  "omega": 0.5827609427536657,
+  "omega_low": 0.5762600708844617,
+  "omega_high": 0.5899863715015097,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.6217788594788913,
+  "onmi_max_low": 0.6184532812345045,
+  "onmi_max_high": 0.6249612123575332,
+  "q_ov": 0.17800405222996743,
+  "q_dwo_w": 0.20261186213315882,
+  "q_dwo_unit": 0.17710541305045432,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.06583894337507434,
+    "low": -0.13888772120307957,
+    "high": 0.0023090900764414224,
+    "share_positive": 0.0284
+   },
+   "onmi_max": {
+    "difference": -0.07496963205590113,
+    "low": -0.0934166922420333,
+    "high": -0.05909555149792711,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -0.5192325705494707,
+    "low": -0.5358291215500799,
+    "high": -0.5011284479549054,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.010412344511690945,
+    "low": 0.00992688875710161,
+    "high": 0.010894052059530625,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.019182156893551496,
+    "low": -0.01958256040138983,
+    "high": -0.01876374476295119,
+    "share_positive": 0.0
+   }
+  }
+ },
+ {
+  "corpus": "Enron (full)",
+  "method": "slpa",
+  "depth": null,
+  "arm": "weighted",
+  "view": "perm5",
+  "n_seeds": 20,
+  "k": 11184.9,
+  "k_above_floor": 996.75,
+  "debris_pct": 84.69891145790814,
+  "overlap_pct": 52.023069476679765,
+  "max_size": 2512.7,
+  "omega": 0.5583193148415507,
+  "omega_low": 0.5475873561205421,
+  "omega_high": 0.5679241621435164,
+  "omega_sampled": false,
+  "omega_method": "moments",
+  "onmi_max": 0.6249693943099406,
+  "onmi_max_low": 0.6212369502326508,
+  "onmi_max_high": 0.6288448921308822,
+  "q_ov": 0.1734897238534344,
+  "q_dwo_w": 0.20459431040469642,
+  "q_dwo_unit": 0.1783613014156977,
+  "versus_unweighted": {
+   "omega": {
+    "difference": -0.09028057128718936,
+    "low": -0.16184249050209099,
+    "high": -0.025071462684508994,
+    "share_positive": 0.0018
+   },
+   "onmi_max": {
+    "difference": -0.07177909722485176,
+    "low": -0.09248201411223345,
+    "high": -0.05383066223130939,
+    "share_positive": 0.0
+   },
+   "q_ov": {
+    "difference": -0.5237468989260037,
+    "low": -0.5397925325145236,
+    "high": -0.5064239233272201,
+    "share_positive": 0.0
+   },
+   "q_dwo_w": {
+    "difference": 0.01239479278322854,
+    "low": 0.01195886698221078,
+    "high": 0.012856152988681447,
+    "share_positive": 1.0
+   },
+   "q_dwo_unit": {
+    "difference": -0.01792626852830812,
+    "low": -0.01826941153303799,
+    "high": -0.017575832555450116,
+    "share_positive": 0.0
+   }
+  }
+ }
+]

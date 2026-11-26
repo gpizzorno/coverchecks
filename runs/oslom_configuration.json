@@ -1,0 +1,261 @@
+{
+ "werw_arms": [
+  {
+   "arm": "reinforced/out/k20/degree",
+   "pairs": 540,
+   "mean_delta": -0.06858163866460187,
+   "median_delta": -0.028649600128042185,
+   "wins": 0,
+   "losses": 435,
+   "mean_delta_hard": -0.10015998365223844,
+   "communities": 19.903703703703705,
+   "communities_control": 154.07222222222222
+  },
+  {
+   "arm": "uniform/both/k20/degree",
+   "pairs": 540,
+   "mean_delta": -0.06839292763436815,
+   "median_delta": -0.023597980648934813,
+   "wins": 6,
+   "losses": 380,
+   "mean_delta_hard": -0.10183437478790516,
+   "communities": 297.14185185185187,
+   "communities_control": 154.07222222222222
+  },
+  {
+   "arm": "reinforced/both/k5/degree",
+   "pairs": 540,
+   "mean_delta": -0.06625126258204149,
+   "median_delta": -0.023998692965843615,
+   "wins": 0,
+   "losses": 395,
+   "mean_delta_hard": -0.09846662058209017,
+   "communities": 297.21,
+   "communities_control": 154.07222222222222
+  },
+  {
+   "arm": "reinforced/both/k20/degree",
+   "pairs": 540,
+   "mean_delta": -0.06539798628938263,
+   "median_delta": -0.022477689730373063,
+   "wins": 0,
+   "losses": 394,
+   "mean_delta_hard": -0.09739779698206533,
+   "communities": 284.287037037037,
+   "communities_control": 154.07222222222222
+  },
+  {
+   "arm": "reinforced/both/k20/uniform",
+   "pairs": 540,
+   "mean_delta": -0.06422773298706143,
+   "median_delta": -0.02322074751881742,
+   "wins": 0,
+   "losses": 395,
+   "mean_delta_hard": -0.09649544584686617,
+   "communities": 282.50296296296295,
+   "communities_control": 154.07222222222222
+  }
+ ],
+ "werw_reference": "reinforced/both/k20/degree",
+ "unit_weight_arm": {
+  "arm": "unit weights",
+  "pairs": 540,
+  "mean_delta": -0.06820231798583956,
+  "median_delta": -0.023650586321673328,
+  "wins": 7,
+  "losses": 379,
+  "mean_delta_hard": -0.1015220981785813,
+  "control_rows_equal_to_the_study": 540,
+  "by_mu": {
+   "all": {
+    "pairs": 540,
+    "mean_delta": -0.06820231798583956,
+    "median_delta": -0.023650586321673328,
+    "wins": 7,
+    "losses": 379,
+    "communities_unit": 298.98111111111115,
+    "overlap_pct_unit": 2.636740740740741,
+    "communities_control": 154.07222222222222,
+    "overlap_pct_control": 5.311444444444444
+   },
+   "mu >= 0.5": {
+    "pairs": 300,
+    "mean_delta": -0.1015220981785813,
+    "median_delta": -0.0190131805237771,
+    "wins": 6,
+    "losses": 200,
+    "communities_unit": 520.4486666666667,
+    "overlap_pct_unit": 0.3686,
+    "communities_control": 258.206,
+    "overlap_pct_control": 2.3027333333333333
+   },
+   "mu = 0.6": {
+    "pairs": 60,
+    "mean_delta": -0.23469531768376703,
+    "median_delta": -0.24979531382350179,
+    "wins": 0,
+    "losses": 60,
+    "communities_unit": 14.756666666666668,
+    "overlap_pct_unit": 0.18666666666666665,
+    "communities_control": 20.933333333333334,
+    "overlap_pct_control": 4.215
+   },
+   "mu <= 0.5": {
+    "pairs": 300,
+    "mean_delta": -0.0315515093852556,
+    "median_delta": -0.02784027054574062,
+    "wins": 7,
+    "losses": 224,
+    "communities_unit": 21.734666666666666,
+    "overlap_pct_unit": 4.7068,
+    "communities_control": 23.66,
+    "overlap_pct_control": 8.267800000000001
+   },
+   "mu >= 0.7": {
+    "pairs": 180,
+    "mean_delta": -0.07378933242083703,
+    "median_delta": -0.0022059519388641998,
+    "wins": 0,
+    "losses": 95,
+    "communities_unit": 855.8,
+    "overlap_pct_unit": 0.003333333333333333,
+    "communities_control": 415.80555555555554,
+    "overlap_pct_control": 0.7496666666666667
+   }
+  }
+ },
+ "inertness": {
+  "unweighted suite": [
+   {
+    "axis": "threshold",
+    "levels": 13,
+    "low": 0.3015839417064461,
+    "high": 0.5684863909206507,
+    "spread": 0.2669024492142046
+   },
+   {
+    "axis": "coverage",
+    "levels": 8,
+    "low": 0.433377357698128,
+    "high": 0.5720816438769979,
+    "spread": 0.13870428617886987
+   }
+  ],
+  "weighted suite, unweighted": [
+   {
+    "axis": "threshold",
+    "levels": 3,
+    "low": 0.780246771499526,
+    "high": 0.7851992281582396,
+    "spread": 0.004952456658713578
+   },
+   {
+    "axis": "coverage",
+    "levels": 3,
+    "low": 0.7812577652899051,
+    "high": 0.7830116738318827,
+    "spread": 0.0017539085419776557
+   }
+  ],
+  "weighted suite, weighted": [
+   {
+    "axis": "threshold",
+    "levels": 3,
+    "low": 0.7448000732914933,
+    "high": 0.7569129476811285,
+    "spread": 0.012112874389635153
+   },
+   {
+    "axis": "coverage",
+    "levels": 3,
+    "low": 0.7426869594862218,
+    "high": 0.7597148673730103,
+    "spread": 0.01702790788678854
+   }
+  ]
+ },
+ "inertness_replicated": {
+  "unweighted suite": [
+   {
+    "axis": "threshold",
+    "levels": 13,
+    "low": 0.2939745759430878,
+    "high": 0.5581728441817339,
+    "spread": 0.26419826823864606
+   },
+   {
+    "axis": "coverage",
+    "levels": 8,
+    "low": 0.4178256129503175,
+    "high": 0.55489107597004,
+    "spread": 0.13706546301972244
+   }
+  ],
+  "weighted suite, unweighted": [
+   {
+    "axis": "threshold",
+    "levels": 3,
+    "low": 0.7634847375,
+    "high": 0.768654095,
+    "spread": 0.005169357500000027
+   },
+   {
+    "axis": "coverage",
+    "levels": 5,
+    "low": 0.7643413875,
+    "high": 0.7670759208333333,
+    "spread": 0.002734533333333289
+   }
+  ],
+  "weighted suite, weighted": [
+   {
+    "axis": "threshold",
+    "levels": 3,
+    "low": 0.7339390375000001,
+    "high": 0.7437634375000001,
+    "spread": 0.009824399999999955
+   },
+   {
+    "axis": "coverage",
+    "levels": 5,
+    "low": 0.7308511354166666,
+    "high": 0.7446310708333334,
+    "spread": 0.013779935416666778
+   }
+  ]
+ },
+ "inertness_real": {
+  "email-Eu-core": [
+   {
+    "axis": "threshold",
+    "levels": 3,
+    "low": 0.449484364322447,
+    "high": 0.48728565358549575,
+    "spread": 0.037801289263048765
+   },
+   {
+    "axis": "coverage",
+    "levels": 5,
+    "low": 0.4439009134217706,
+    "high": 0.5463776683853719,
+    "spread": 0.10247675496360131
+   }
+  ],
+  "wiki-topcats": [
+   {
+    "axis": "threshold",
+    "levels": 3,
+    "low": 0.12186380615312904,
+    "high": 0.1368663589303034,
+    "spread": 0.015002552777174369
+   },
+   {
+    "axis": "coverage",
+    "levels": 5,
+    "low": 0.1004590607558463,
+    "high": 0.14803941594017825,
+    "spread": 0.04758035518433194
+   }
+  ]
+ }
+}

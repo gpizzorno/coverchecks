@@ -1,0 +1,174 @@
+{
+ "dataset": "enron",
+ "options": {
+  "internal_only": true,
+  "min_weight": 1
+ },
+ "connector": "jeff.skilling@enron.com",
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "oslom_runs": null,
+ "profile": [
+  {
+   "node": "outlook.team@enron.com",
+   "degree": 1569,
+   "communities_touched": 211,
+   "n_communities": 289,
+   "touch_ratio": 0.7301,
+   "placed_in": 2,
+   "is_connector": false
+  },
+  {
+   "node": "sally.beck@enron.com",
+   "degree": 1502,
+   "communities_touched": 207,
+   "n_communities": 289,
+   "touch_ratio": 0.7163,
+   "placed_in": 4,
+   "is_connector": false
+  },
+  {
+   "node": "david.forster@enron.com",
+   "degree": 1495,
+   "communities_touched": 195,
+   "n_communities": 289,
+   "touch_ratio": 0.6747,
+   "placed_in": 6,
+   "is_connector": false
+  },
+  {
+   "node": "kenneth.lay@enron.com",
+   "degree": 1425,
+   "communities_touched": 214,
+   "n_communities": 289,
+   "touch_ratio": 0.7405,
+   "placed_in": 3,
+   "is_connector": false
+  },
+  {
+   "node": "technology.enron@enron.com",
+   "degree": 1255,
+   "communities_touched": 176,
+   "n_communities": 289,
+   "touch_ratio": 0.609,
+   "placed_in": 5,
+   "is_connector": false
+  },
+  {
+   "node": "jeff.skilling@enron.com",
+   "degree": 1088,
+   "communities_touched": 156,
+   "n_communities": 289,
+   "touch_ratio": 0.5398,
+   "placed_in": 1,
+   "is_connector": true
+  },
+  {
+   "node": "julie.clyatt@enron.com",
+   "degree": 941,
+   "communities_touched": 161,
+   "n_communities": 289,
+   "touch_ratio": 0.5571,
+   "placed_in": 3,
+   "is_connector": false
+  },
+  {
+   "node": "louise.kitchen@enron.com",
+   "degree": 923,
+   "communities_touched": 179,
+   "n_communities": 289,
+   "touch_ratio": 0.6194,
+   "placed_in": 5,
+   "is_connector": false
+  },
+  {
+   "node": "tracey.kozadinos@enron.com",
+   "degree": 921,
+   "communities_touched": 198,
+   "n_communities": 289,
+   "touch_ratio": 0.6851,
+   "placed_in": 6,
+   "is_connector": false
+  },
+  {
+   "node": "bodyshop@enron.com",
+   "degree": 871,
+   "communities_touched": 201,
+   "n_communities": 289,
+   "touch_ratio": 0.6955,
+   "placed_in": 5,
+   "is_connector": false
+  }
+ ],
+ "hub_conditioning": [
+  {
+   "arm": "full graph (baseline)",
+   "k": 297.333,
+   "debris_pct": 16.357,
+   "overlap_pct": 7.02,
+   "hub_memberships": 1.0,
+   "stability_omega": 0.52,
+   "stability_onmi_max": 0.338,
+   "ov_modularity": 0.219,
+   "dq_modularity": 0.352
+  },
+  {
+   "arm": "hub removed",
+   "k": 293.333,
+   "debris_pct": 17.397,
+   "overlap_pct": 7.764,
+   "hub_memberships": 0.0,
+   "stability_omega": 0.467,
+   "stability_onmi_max": 0.344,
+   "ov_modularity": 0.219,
+   "dq_modularity": 0.371
+  },
+  {
+   "arm": "re-attached: adjacency >=25% (retired)",
+   "k": 293.333,
+   "debris_pct": 17.397,
+   "overlap_pct": 7.768,
+   "hub_memberships": 4.0,
+   "stability_omega": 0.467,
+   "stability_onmi_max": 0.344,
+   "ov_modularity": 0.218,
+   "dq_modularity": 0.37
+  },
+  {
+   "arm": "re-attached: residual, degree null",
+   "k": 293.333,
+   "debris_pct": 17.397,
+   "overlap_pct": 7.768,
+   "hub_memberships": 3.0,
+   "stability_omega": 0.467,
+   "stability_onmi_max": 0.343,
+   "ov_modularity": 0.218,
+   "dq_modularity": 0.369
+  },
+  {
+   "arm": "re-attached: residual, ER null",
+   "k": 293.333,
+   "debris_pct": 17.397,
+   "overlap_pct": 7.768,
+   "hub_memberships": 124.0,
+   "stability_omega": 0.47,
+   "stability_onmi_max": 0.343,
+   "ov_modularity": 0.218,
+   "dq_modularity": 0.367
+  },
+  {
+   "arm": "top-5 hubs removed",
+   "k": 302.667,
+   "debris_pct": 16.223,
+   "overlap_pct": 8.865,
+   "hub_memberships": 1.333,
+   "stability_omega": 0.498,
+   "stability_onmi_max": 0.354,
+   "ov_modularity": 0.224,
+   "dq_modularity": 0.36
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+[
+ {
+  "name": "LFR planted-overlap",
+  "graphs": 36,
+  "nodes": 1000,
+  "edges": 13996,
+  "directed": true,
+  "weighted": false,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:peak}, \\S\\ref{sec:comparison}",
+  "realisations": 10
+ },
+ {
+  "name": "LFR planted-overlap, 10,000 nodes",
+  "graphs": 36,
+  "nodes": 10000,
+  "edges": 139296,
+  "directed": true,
+  "weighted": false,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:peak}",
+  "realisations": 5
+ },
+ {
+  "name": "LFR planted-overlap, 50,000 nodes",
+  "graphs": 24,
+  "nodes": 50000,
+  "edges": 681162,
+  "directed": true,
+  "weighted": false,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:peak}",
+  "realisations": 3
+ },
+ {
+  "name": "LFR planted-overlap, three memberships",
+  "graphs": 36,
+  "nodes": 1000,
+  "edges": 13798,
+  "directed": true,
+  "weighted": false,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:stability}, \\S\\ref{sec:generalisation}",
+  "realisations": 10
+ },
+ {
+  "name": "LFR planted-overlap, four memberships",
+  "graphs": 36,
+  "nodes": 1000,
+  "edges": 13542,
+  "directed": true,
+  "weighted": false,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:generalisation}",
+  "realisations": 10
+ },
+ {
+  "name": "LFR planted-overlap, five memberships",
+  "graphs": 36,
+  "nodes": 1000,
+  "edges": 13312,
+  "directed": true,
+  "weighted": false,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:generalisation}",
+  "realisations": 10
+ },
+ {
+  "name": "LFR planted-overlap, sparse",
+  "graphs": 36,
+  "nodes": 1000,
+  "edges": 4730,
+  "directed": true,
+  "weighted": false,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:comparison}",
+  "realisations": 10
+ },
+ {
+  "name": "LFR weighted planted-overlap",
+  "graphs": 16,
+  "nodes": 1000,
+  "edges": 13790,
+  "directed": true,
+  "weighted": true,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:methods}, \\S\\ref{sec:weights}",
+  "realisations": 10
+ },
+ {
+  "name": "LFR weighted, varied contrast",
+  "graphs": 140,
+  "nodes": 1000,
+  "edges": 13996,
+  "directed": true,
+  "weighted": true,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:weights}",
+  "realisations": 10
+ },
+ {
+  "name": "LFR weighted, weights only",
+  "graphs": 128,
+  "nodes": 1000,
+  "edges": 13829,
+  "directed": true,
+  "weighted": true,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:weights}",
+  "realisations": 5
+ },
+ {
+  "name": "LFR weighted, real weight samples",
+  "graphs": 128,
+  "nodes": 1000,
+  "edges": 13790,
+  "directed": true,
+  "weighted": true,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:weights}",
+  "realisations": 10
+ },
+ {
+  "name": "SBM planted-overlap",
+  "graphs": 36,
+  "nodes": 1000,
+  "edges": 14303,
+  "directed": true,
+  "weighted": false,
+  "truth": "planted cover",
+  "role": "\\S\\ref{sec:generalisation}",
+  "realisations": 10
+ },
+ {
+  "name": "DBLP co-authorship",
+  "graphs": 10,
+  "nodes": 10996,
+  "edges": 83934,
+  "directed": false,
+  "weighted": false,
+  "truth": "publication venues",
+  "role": "\\S\\ref{sec:peak}",
+  "realisations": 1
+ },
+ {
+  "name": "wiki-topcats",
+  "graphs": 25,
+  "nodes": 5300,
+  "edges": 20173,
+  "directed": true,
+  "weighted": false,
+  "truth": "editorial categories",
+  "role": "\\S\\ref{sec:transfer}",
+  "realisations": 1
+ },
+ {
+  "name": "wiki-topcats, first five",
+  "graphs": 5,
+  "nodes": 5746,
+  "edges": 20173,
+  "directed": true,
+  "weighted": false,
+  "truth": "editorial categories",
+  "role": "\\S\\ref{sec:matched}",
+  "realisations": 1
+ },
+ {
+  "name": "email-Eu-core",
+  "graphs": 1,
+  "nodes": 986,
+  "edges": 24929,
+  "directed": true,
+  "weighted": false,
+  "truth": "departments (partition)",
+  "role": "\\S\\ref{sec:transfer}",
+  "realisations": 1
+ },
+ {
+  "name": "Advogato",
+  "graphs": 1,
+  "nodes": 5155,
+  "edges": 47135,
+  "directed": true,
+  "weighted": true,
+  "truth": "none",
+  "role": "\\S\\ref{sec:stability}, \\S\\ref{sec:transfer}, \\S\\ref{sec:weights}",
+  "realisations": 1
+ },
+ {
+  "name": "Enron (internal)",
+  "graphs": 1,
+  "nodes": 21510,
+  "edges": 233276,
+  "directed": true,
+  "weighted": true,
+  "truth": "none (titles are ranks)",
+  "role": "\\S\\ref{sec:stability}, \\S\\ref{sec:transfer}, \\S\\ref{sec:weights}",
+  "realisations": 1
+ },
+ {
+  "name": "Enron (unrestricted)",
+  "graphs": 1,
+  "nodes": 85741,
+  "edges": 360121,
+  "directed": true,
+  "weighted": true,
+  "truth": "none (titles are ranks)",
+  "role": "\\S\\ref{sec:stability}, \\S\\ref{sec:battery}",
+  "realisations": 1
+ }
+]

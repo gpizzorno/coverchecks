@@ -1,0 +1,1874 @@
+[
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 42,
+  "seconds": 20.145,
+  "k": 22,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 43,
+  "seconds": 19.979,
+  "k": 22,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 44,
+  "seconds": 19.173,
+  "k": 22,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 42,
+  "seconds": 0.335,
+  "k": 29,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 43,
+  "seconds": 0.353,
+  "k": 25,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 44,
+  "seconds": 0.259,
+  "k": 33,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 42,
+  "seconds": 0.111,
+  "k": 20,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 43,
+  "seconds": 0.108,
+  "k": 20,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 44,
+  "seconds": 0.108,
+  "k": 20,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 42,
+  "seconds": 0.851,
+  "k": 38,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 43,
+  "seconds": 0.843,
+  "k": 38,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 44,
+  "seconds": 0.853,
+  "k": 38,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 42,
+  "seconds": 1.721,
+  "k": 33,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 43,
+  "seconds": 1.73,
+  "k": 32,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on100_om2",
+  "n_nodes": 1000,
+  "n_edges": 13496,
+  "seed": 44,
+  "seconds": 1.744,
+  "k": 33,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 42,
+  "seconds": 45.821,
+  "k": 41,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 43,
+  "seconds": 48.109,
+  "k": 41,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 44,
+  "seconds": 46.625,
+  "k": 41,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 42,
+  "seconds": 0.59,
+  "k": 46,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 43,
+  "seconds": 0.598,
+  "k": 52,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 44,
+  "seconds": 0.611,
+  "k": 57,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 42,
+  "seconds": 0.233,
+  "k": 33,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 43,
+  "seconds": 0.239,
+  "k": 34,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 44,
+  "seconds": 0.239,
+  "k": 33,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 42,
+  "seconds": 2.025,
+  "k": 98,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 43,
+  "seconds": 2.058,
+  "k": 98,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 44,
+  "seconds": 2.036,
+  "k": 97,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 42,
+  "seconds": 4.715,
+  "k": 60,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 43,
+  "seconds": 4.595,
+  "k": 55,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on200_om2",
+  "n_nodes": 2000,
+  "n_edges": 26688,
+  "seed": 44,
+  "seconds": 4.588,
+  "k": 59,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 42,
+  "seconds": 143.677,
+  "k": 103,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 43,
+  "seconds": 145.3,
+  "k": 103,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 44,
+  "seconds": 146.078,
+  "k": 103,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 42,
+  "seconds": 1.813,
+  "k": 137,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 43,
+  "seconds": 1.789,
+  "k": 141,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 44,
+  "seconds": 1.791,
+  "k": 137,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 42,
+  "seconds": 0.715,
+  "k": 62,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 43,
+  "seconds": 0.721,
+  "k": 61,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 44,
+  "seconds": 0.714,
+  "k": 62,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 42,
+  "seconds": 6.713,
+  "k": 237,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 43,
+  "seconds": 6.763,
+  "k": 238,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 44,
+  "seconds": 6.551,
+  "k": 238,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 42,
+  "seconds": 14.206,
+  "k": 200,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 43,
+  "seconds": 14.081,
+  "k": 202,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on500_om2",
+  "n_nodes": 5000,
+  "n_edges": 67251,
+  "seed": 44,
+  "seconds": 14.104,
+  "k": 207,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 42,
+  "seconds": 332.521,
+  "k": 202,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 43,
+  "seconds": 345.46,
+  "k": 202,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 44,
+  "seconds": 374.98,
+  "k": 202,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 42,
+  "seconds": 3.929,
+  "k": 273,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 43,
+  "seconds": 4.133,
+  "k": 264,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 44,
+  "seconds": 4.119,
+  "k": 267,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 42,
+  "seconds": 1.603,
+  "k": 80,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 43,
+  "seconds": 1.617,
+  "k": 79,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 44,
+  "seconds": 1.572,
+  "k": 77,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 42,
+  "seconds": 15.278,
+  "k": 347,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 43,
+  "seconds": 15.474,
+  "k": 348,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 44,
+  "seconds": 15.386,
+  "k": 349,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 42,
+  "seconds": 30.983,
+  "k": 347,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 43,
+  "seconds": 31.022,
+  "k": 359,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on1000_om2",
+  "n_nodes": 10000,
+  "n_edges": 133976,
+  "seed": 44,
+  "seconds": 31.529,
+  "k": 355,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 42,
+  "seconds": 979.046,
+  "k": 398,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 43,
+  "seconds": 983.53,
+  "k": 398,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 44,
+  "seconds": 926.735,
+  "k": 397,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 42,
+  "seconds": 8.684,
+  "k": 550,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 43,
+  "seconds": 8.514,
+  "k": 550,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 44,
+  "seconds": 8.548,
+  "k": 557,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 42,
+  "seconds": 3.584,
+  "k": 110,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 43,
+  "seconds": 3.613,
+  "k": 103,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 44,
+  "seconds": 3.586,
+  "k": 106,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 42,
+  "seconds": 33.248,
+  "k": 501,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 43,
+  "seconds": 31.463,
+  "k": 502,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 44,
+  "seconds": 33.084,
+  "k": 502,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 42,
+  "seconds": 64.346,
+  "k": 679,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 43,
+  "seconds": 65.514,
+  "k": 682,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on2000_om2",
+  "n_nodes": 20000,
+  "n_edges": 268461,
+  "seed": 44,
+  "seconds": 65.114,
+  "k": 686,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 42,
+  "seconds": 20.896,
+  "k": 1350,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 43,
+  "seconds": 20.715,
+  "k": 1331,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "SLPA",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 44,
+  "seconds": 20.43,
+  "k": 1334,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "threshold": 0.1,
+   "max_iterations": 20,
+   "min_community_size": 10,
+   "max_community_size": 150,
+   "target_size_range": [
+    30,
+    100
+   ],
+   "use_dlpa_weights": false
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 42,
+  "seconds": 9.976,
+  "k": 139,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 43,
+  "seconds": 10.074,
+  "k": 148,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "Leiden",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 44,
+  "seconds": 10.092,
+  "k": 139,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "resolution": 1.0
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 42,
+  "seconds": 86.243,
+  "k": 971,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 43,
+  "seconds": 89.464,
+  "k": 968,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "ego-splitting",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 44,
+  "seconds": 92.576,
+  "k": 971,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "local": "components",
+   "resolution": 1.0,
+   "min_community_size": 3
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 42,
+  "seconds": 161.886,
+  "k": 1748,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 43,
+  "seconds": 160.583,
+  "k": 1756,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "CD-DAWN",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 44,
+  "seconds": 160.407,
+  "k": 1753,
+  "timed_out": false,
+  "timeout": 3600,
+  "settings": {
+   "rho0": 0.3,
+   "theta0": 0.4
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 42,
+  "seconds": 4156.793,
+  "k": 989,
+  "timed_out": false,
+  "timeout": 14400,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 43,
+  "seconds": 4575.493,
+  "k": 989,
+  "timed_out": false,
+  "timeout": 14400,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ },
+ {
+  "method": "OSLOM",
+  "stem": "scale_lfr_mu30_on5000_om2",
+  "n_nodes": 50000,
+  "n_edges": 673759,
+  "seed": 44,
+  "seconds": 4054.511,
+  "k": 989,
+  "timed_out": false,
+  "timeout": 14400,
+  "settings": {
+   "threshold": 0.1,
+   "coverage": 0.5,
+   "runs": 10,
+   "higher_runs": 50
+  },
+  "machine": "x86_64",
+  "system": "Linux",
+  "python": "3.12.14",
+  "threads": "1"
+ }
+]

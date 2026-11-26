@@ -1,0 +1,600 @@
+[
+ {
+  "graph": "advogato",
+  "method": "oslom",
+  "arm": "unweighted",
+  "threshold": 0.1,
+  "n_seeds": 5,
+  "oslom_runs": null,
+  "n_nodes": 5155,
+  "n_edges": 47135,
+  "k": 297.2,
+  "k_above_floor": 114.6,
+  "debris_pct": 50.08,
+  "coverage_pct": 100.0,
+  "max_size": 179.0,
+  "median_size": 5.4,
+  "overlap_pct": 9.5,
+  "memberships_per_node": 1.115,
+  "k_std": 7.884,
+  "omega_mean": 0.47026465713823945,
+  "omega_min": 0.4209672810697195,
+  "onmi_max_mean": 0.40341291439700067,
+  "onmi_max_min": 0.37503834519455004,
+  "ov_modularity": 0.2927,
+  "dq_modularity": 0.4139,
+  "lq_modularity": 0.3029,
+  "seconds_per_seed": 407.7,
+  "hubs": [
+   {
+    "node": "156",
+    "degree": 941,
+    "n_memberships": 3,
+    "community_sizes": [
+     89,
+     75,
+     56
+    ],
+    "community_ids": [
+     "168",
+     "191",
+     "199"
+    ]
+   },
+   {
+    "node": "45",
+    "degree": 813,
+    "n_memberships": 3,
+    "community_sizes": [
+     92,
+     87,
+     59
+    ],
+    "community_ids": [
+     "209",
+     "192",
+     "193"
+    ]
+   },
+   {
+    "node": "596",
+    "degree": 673,
+    "n_memberships": 3,
+    "community_sizes": [
+     86,
+     75,
+     31
+    ],
+    "community_ids": [
+     "91",
+     "191",
+     "107"
+    ]
+   },
+   {
+    "node": "29",
+    "degree": 525,
+    "n_memberships": 2,
+    "community_sizes": [
+     87,
+     82
+    ],
+    "community_ids": [
+     "192",
+     "195"
+    ]
+   },
+   {
+    "node": "327",
+    "degree": 446,
+    "n_memberships": 3,
+    "community_sizes": [
+     82,
+     46,
+     44
+    ],
+    "community_ids": [
+     "195",
+     "103",
+     "51"
+    ]
+   },
+   {
+    "node": "231",
+    "degree": 432,
+    "n_memberships": 1,
+    "community_sizes": [
+     79
+    ],
+    "community_ids": [
+     "201"
+    ]
+   },
+   {
+    "node": "125",
+    "degree": 335,
+    "n_memberships": 1,
+    "community_sizes": [
+     87
+    ],
+    "community_ids": [
+     "192"
+    ]
+   },
+   {
+    "node": "437",
+    "degree": 323,
+    "n_memberships": 1,
+    "community_sizes": [
+     42
+    ],
+    "community_ids": [
+     "183"
+    ]
+   },
+   {
+    "node": "171",
+    "degree": 291,
+    "n_memberships": 3,
+    "community_sizes": [
+     33,
+     29,
+     27
+    ],
+    "community_ids": [
+     "190",
+     "133",
+     "54"
+    ]
+   },
+   {
+    "node": "735",
+    "degree": 285,
+    "n_memberships": 2,
+    "community_sizes": [
+     183,
+     20
+    ],
+    "community_ids": [
+     "170",
+     "86"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {}
+ },
+ {
+  "graph": "advogato",
+  "method": "slpa",
+  "arm": "unweighted",
+  "threshold": 0.15,
+  "n_seeds": 5,
+  "oslom_runs": null,
+  "n_nodes": 5155,
+  "n_edges": 47135,
+  "k": 977.4,
+  "k_above_floor": 7.6,
+  "debris_pct": 97.22,
+  "coverage_pct": 100.0,
+  "max_size": 4135.6,
+  "median_size": 1.0,
+  "overlap_pct": 13.98,
+  "memberships_per_node": 1.16,
+  "k_std": 16.645,
+  "omega_mean": 0.9210220754036269,
+  "omega_min": 0.8650787602877639,
+  "onmi_max_mean": 0.7494879197073304,
+  "onmi_max_min": 0.6778767358739591,
+  "ov_modularity": 0.4375,
+  "dq_modularity": 0.0843,
+  "lq_modularity": 0.0422,
+  "seconds_per_seed": 42.0,
+  "hubs": [
+   {
+    "node": "156",
+    "degree": 941,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "45",
+    "degree": 813,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "596",
+    "degree": 673,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "29",
+    "degree": 525,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "327",
+    "degree": 446,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "231",
+    "degree": 432,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "125",
+    "degree": 335,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "437",
+    "degree": 323,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "171",
+    "degree": 291,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "735",
+    "degree": 285,
+    "n_memberships": 1,
+    "community_sizes": [
+     4135
+    ],
+    "community_ids": [
+     "0"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {}
+ },
+ {
+  "graph": "advogato",
+  "method": "oslom",
+  "arm": "weighted",
+  "threshold": 0.1,
+  "n_seeds": 5,
+  "oslom_runs": null,
+  "n_nodes": 5155,
+  "n_edges": 47135,
+  "k": 204.8,
+  "k_above_floor": 61.6,
+  "debris_pct": 57.06,
+  "coverage_pct": 100.0,
+  "max_size": 338.6,
+  "median_size": 2.0,
+  "overlap_pct": 4.64,
+  "memberships_per_node": 1.051,
+  "k_std": 4.118,
+  "omega_mean": 0.4923007405148393,
+  "omega_min": 0.4399382548227687,
+  "onmi_max_mean": 0.468301707896826,
+  "onmi_max_min": 0.4373266932073048,
+  "ov_modularity": 0.3784,
+  "dq_modularity": 0.4318,
+  "lq_modularity": 0.3318,
+  "seconds_per_seed": 129.6,
+  "hubs": [
+   {
+    "node": "156",
+    "degree": 941,
+    "n_memberships": 2,
+    "community_sizes": [
+     263,
+     167
+    ],
+    "community_ids": [
+     "102",
+     "98"
+    ]
+   },
+   {
+    "node": "45",
+    "degree": 813,
+    "n_memberships": 2,
+    "community_sizes": [
+     154,
+     96
+    ],
+    "community_ids": [
+     "99",
+     "89"
+    ]
+   },
+   {
+    "node": "596",
+    "degree": 673,
+    "n_memberships": 2,
+    "community_sizes": [
+     263,
+     154
+    ],
+    "community_ids": [
+     "102",
+     "103"
+    ]
+   },
+   {
+    "node": "29",
+    "degree": 525,
+    "n_memberships": 1,
+    "community_sizes": [
+     311
+    ],
+    "community_ids": [
+     "106"
+    ]
+   },
+   {
+    "node": "327",
+    "degree": 446,
+    "n_memberships": 1,
+    "community_sizes": [
+     311
+    ],
+    "community_ids": [
+     "106"
+    ]
+   },
+   {
+    "node": "231",
+    "degree": 432,
+    "n_memberships": 1,
+    "community_sizes": [
+     162
+    ],
+    "community_ids": [
+     "101"
+    ]
+   },
+   {
+    "node": "125",
+    "degree": 335,
+    "n_memberships": 1,
+    "community_sizes": [
+     130
+    ],
+    "community_ids": [
+     "66"
+    ]
+   },
+   {
+    "node": "437",
+    "degree": 323,
+    "n_memberships": 1,
+    "community_sizes": [
+     136
+    ],
+    "community_ids": [
+     "92"
+    ]
+   },
+   {
+    "node": "171",
+    "degree": 291,
+    "n_memberships": 2,
+    "community_sizes": [
+     79,
+     49
+    ],
+    "community_ids": [
+     "96",
+     "90"
+    ]
+   },
+   {
+    "node": "735",
+    "degree": 285,
+    "n_memberships": 2,
+    "community_sizes": [
+     236,
+     91
+    ],
+    "community_ids": [
+     "104",
+     "80"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {}
+ },
+ {
+  "graph": "advogato",
+  "method": "slpa",
+  "arm": "weighted",
+  "threshold": 0.15,
+  "n_seeds": 5,
+  "oslom_runs": null,
+  "n_nodes": 5155,
+  "n_edges": 47135,
+  "k": 1010.8,
+  "k_above_floor": 8.6,
+  "debris_pct": 97.22,
+  "coverage_pct": 100.0,
+  "max_size": 4019.0,
+  "median_size": 1.0,
+  "overlap_pct": 18.82,
+  "memberships_per_node": 1.215,
+  "k_std": 27.845,
+  "omega_mean": 0.8840338466844108,
+  "omega_min": 0.8288667167447893,
+  "onmi_max_mean": 0.6838588305470835,
+  "onmi_max_min": 0.6127830815614324,
+  "ov_modularity": 0.4087,
+  "dq_modularity": 0.0406,
+  "lq_modularity": -0.0157,
+  "seconds_per_seed": 43.5,
+  "hubs": [
+   {
+    "node": "156",
+    "degree": 941,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "45",
+    "degree": 813,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "596",
+    "degree": 673,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "29",
+    "degree": 525,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "327",
+    "degree": 446,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "231",
+    "degree": 432,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "125",
+    "degree": 335,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "437",
+    "degree": 323,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "171",
+    "degree": 291,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   },
+   {
+    "node": "735",
+    "degree": 285,
+    "n_memberships": 1,
+    "community_sizes": [
+     4111
+    ],
+    "community_ids": [
+     "0"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {}
+ }
+]

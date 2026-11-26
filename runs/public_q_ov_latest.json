@@ -1,0 +1,730 @@
+{
+ "checked": "2026-10-15",
+ "versions": {
+  "python": "3.14.8",
+  "cdlib": "0.4.1",
+  "networkx": "3.7",
+  "igraph": "1.0.0",
+  "graph-tool": "3.9"
+ },
+ "implementation": "cdlib.evaluation.link_modularity",
+ "structureless": [
+  {
+   "n": 200,
+   "p": 0.01,
+   "seed": 1,
+   "edges": 224,
+   "single": {
+    "cdlib": 0.14465874067232057,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.01,
+   "seed": 2,
+   "edges": 205,
+   "single": {
+    "cdlib": 0.1446588477307015,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.01,
+   "seed": 3,
+   "edges": 226,
+   "single": {
+    "cdlib": 0.14465880870203043,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.01,
+   "seed": 4,
+   "edges": 207,
+   "single": {
+    "cdlib": 0.1446588249168829,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.01,
+   "seed": 5,
+   "edges": 190,
+   "single": {
+    "cdlib": 0.14465881570191286,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.05,
+   "seed": 1,
+   "edges": 1025,
+   "single": {
+    "cdlib": 0.14465387409019553,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.05,
+   "seed": 2,
+   "edges": 996,
+   "single": {
+    "cdlib": 0.14465487863711016,
+    "mltc": 1.1414341136708436e-16
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.05,
+   "seed": 3,
+   "edges": 997,
+   "single": {
+    "cdlib": 0.14465504208313576,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.05,
+   "seed": 4,
+   "edges": 977,
+   "single": {
+    "cdlib": 0.14465515901841627,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 200,
+   "p": 0.05,
+   "seed": 5,
+   "edges": 1030,
+   "single": {
+    "cdlib": 0.1446542083967407,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.01,
+   "seed": 1,
+   "edges": 4962,
+   "single": {
+    "cdlib": 0.14465893992379286,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.01,
+   "seed": 2,
+   "edges": 5005,
+   "single": {
+    "cdlib": 0.1446589416748278,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.01,
+   "seed": 3,
+   "edges": 5033,
+   "single": {
+    "cdlib": 0.14465893954093573,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.01,
+   "seed": 4,
+   "edges": 4986,
+   "single": {
+    "cdlib": 0.14465894170628432,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.01,
+   "seed": 5,
+   "edges": 5076,
+   "single": {
+    "cdlib": 0.14465894092951545,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.05,
+   "seed": 1,
+   "edges": 24907,
+   "single": {
+    "cdlib": 0.14465609270816362,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.05,
+   "seed": 2,
+   "edges": 24911,
+   "single": {
+    "cdlib": 0.1446560980173302,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.05,
+   "seed": 3,
+   "edges": 24980,
+   "single": {
+    "cdlib": 0.14465604609259047,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.05,
+   "seed": 4,
+   "edges": 25125,
+   "single": {
+    "cdlib": 0.14465600663320108,
+    "mltc": 0.0
+   }
+  },
+  {
+   "n": 1000,
+   "p": 0.05,
+   "seed": 5,
+   "edges": 24975,
+   "single": {
+    "cdlib": 0.14465608559736,
+    "mltc": 0.0
+   }
+  }
+ ],
+ "karate": {
+  "louvain_seed": 1,
+  "louvain_k": 4,
+  "single": {
+   "cdlib": 0.1442567066562574,
+   "mltc": 0.0
+  },
+  "louvain": {
+   "cdlib": 0.10926044725652129,
+   "mltc": 0.7111350834567497
+  },
+  "newman_louvain": 0.4438541256723075
+ },
+ "lfr_partitions": [
+  {
+   "stem": "lfr_mu10_on0_om2",
+   "requested_mu": 0.1,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.06378886817603349,
+    "mltc": 0.8817345733592833
+   },
+   "single": {
+    "cdlib": 0.07232929620485973,
+    "mltc": 1.4473181123057418e-16
+   }
+  },
+  {
+   "stem": "lfr_mu20_on0_om2",
+   "requested_mu": 0.2,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.05611654797670154,
+    "mltc": 0.7756599359345592
+   },
+   "single": {
+    "cdlib": 0.07232923531964168,
+    "mltc": 0.0
+   }
+  },
+  {
+   "stem": "lfr_mu30_on0_om2",
+   "requested_mu": 0.3,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.04737497972403695,
+    "mltc": 0.6548043268526216
+   },
+   "single": {
+    "cdlib": 0.07232917809919294,
+    "mltc": 1.3586714995113956e-16
+   }
+  },
+  {
+   "stem": "lfr_mu40_on0_om2",
+   "requested_mu": 0.4,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.04008699044368077,
+    "mltc": 0.5540442488108086
+   },
+   "single": {
+    "cdlib": 0.07232910271983381,
+    "mltc": 0.0
+   }
+  },
+  {
+   "stem": "lfr_mu50_on0_om2",
+   "requested_mu": 0.5,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.034013727569546716,
+    "mltc": 0.4700786563013049
+   },
+   "single": {
+    "cdlib": 0.07232901733881154,
+    "mltc": 0.0
+   }
+  },
+  {
+   "stem": "lfr_mu60_on0_om2",
+   "requested_mu": 0.6,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.027475295447755985,
+    "mltc": 0.37968202801744355
+   },
+   "single": {
+    "cdlib": 0.07232890618813113,
+    "mltc": 0.0
+   }
+  },
+  {
+   "stem": "lfr_mu70_on0_om2",
+   "requested_mu": 0.7,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.019978312650368767,
+    "mltc": 0.27603241746760715
+   },
+   "single": {
+    "cdlib": 0.07232884696412284,
+    "mltc": 0.0
+   }
+  },
+  {
+   "stem": "lfr_mu75_on0_om2",
+   "requested_mu": 0.75,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.016402122016295442,
+    "mltc": 0.22658992166034514
+   },
+   "single": {
+    "cdlib": 0.07232880869256826,
+    "mltc": 1.2428186687249633e-16
+   }
+  },
+  {
+   "stem": "lfr_mu80_on0_om2",
+   "requested_mu": 0.8,
+   "n_nodes": 1000,
+   "true_k": 21,
+   "planted": {
+    "cdlib": 0.012880859291365288,
+    "mltc": 0.17790670081665497
+   },
+   "single": {
+    "cdlib": 0.07232880176184596,
+    "mltc": 1.2363984526548779e-16
+   }
+  }
+ ],
+ "other_implementations": {
+  "lazar": [
+   {
+    "case": "karate, Louvain",
+    "cdlib": 0.21800172134969692,
+    "definition": 0.2180017213496969
+   },
+   {
+    "case": "G(200, 0.05) seed 1, random cover",
+    "cdlib": -0.014547287544089547,
+    "definition": -0.014547287544089547
+   },
+   {
+    "case": "G(200, 0.05) seed 2, random cover",
+    "cdlib": -0.013911467682085024,
+    "definition": -0.013911467682085024
+   },
+   {
+    "case": "G(200, 0.05) seed 3, random cover",
+    "cdlib": -0.011532789366635748,
+    "definition": -0.011532789366635748
+   },
+   {
+    "case": "G(200, 0.05) seed 4, random cover",
+    "cdlib": -0.011729426723256865,
+    "definition": -0.011729426723256867
+   },
+   {
+    "case": "G(200, 0.05) seed 5, random cover",
+    "cdlib": -0.01300456728494615,
+    "definition": -0.013004567284946152
+   },
+   {
+    "case": "lfr_mu10_on100_om2, planted cover",
+    "cdlib": 0.27950454023936255,
+    "definition": 0.27950454023936255
+   },
+   {
+    "case": "lfr_mu10_on300_om2, planted cover",
+    "cdlib": 0.17038065037199765,
+    "definition": 0.17038065037199765
+   },
+   {
+    "case": "lfr_mu10_on500_om2, planted cover",
+    "cdlib": 0.09947493618012405,
+    "definition": 0.09947493618012405
+   },
+   {
+    "case": "lfr_mu20_on100_om2, planted cover",
+    "cdlib": 0.1798184114112167,
+    "definition": 0.17981841141121668
+   },
+   {
+    "case": "lfr_mu20_on300_om2, planted cover",
+    "cdlib": 0.09996256674461018,
+    "definition": 0.09996256674461022
+   },
+   {
+    "case": "lfr_mu20_on500_om2, planted cover",
+    "cdlib": 0.05216637509386006,
+    "definition": 0.05216637509386006
+   },
+   {
+    "case": "lfr_mu30_on100_om2, planted cover",
+    "cdlib": 0.07857940252347194,
+    "definition": 0.07857940252347197
+   },
+   {
+    "case": "lfr_mu30_on300_om2, planted cover",
+    "cdlib": 0.03150465496620709,
+    "definition": 0.03150465496620709
+   },
+   {
+    "case": "lfr_mu30_on500_om2, planted cover",
+    "cdlib": 0.004621466700149824,
+    "definition": 0.0046214667001498256
+   },
+   {
+    "case": "lfr_mu40_on100_om2, planted cover",
+    "cdlib": 0.01624493462082285,
+    "definition": 0.01624493462082285
+   },
+   {
+    "case": "lfr_mu40_on300_om2, planted cover",
+    "cdlib": -0.009108472842395928,
+    "definition": -0.009108472842395927
+   },
+   {
+    "case": "lfr_mu40_on500_om2, planted cover",
+    "cdlib": -0.021397555255352065,
+    "definition": -0.021397555255352065
+   },
+   {
+    "case": "lfr_mu50_on100_om2, planted cover",
+    "cdlib": -0.02350836923570124,
+    "definition": -0.023508369235701244
+   },
+   {
+    "case": "lfr_mu50_on300_om2, planted cover",
+    "cdlib": -0.032081799947470624,
+    "definition": -0.032081799947470624
+   },
+   {
+    "case": "lfr_mu50_on500_om2, planted cover",
+    "cdlib": -0.036758659781676514,
+    "definition": -0.03675865978167651
+   },
+   {
+    "case": "lfr_mu60_on100_om2, planted cover",
+    "cdlib": -0.05580041947940277,
+    "definition": -0.05580041947940276
+   },
+   {
+    "case": "lfr_mu60_on300_om2, planted cover",
+    "cdlib": -0.05060289346918518,
+    "definition": -0.050602893469185166
+   },
+   {
+    "case": "lfr_mu60_on500_om2, planted cover",
+    "cdlib": -0.047025535912966175,
+    "definition": -0.047025535912966175
+   },
+   {
+    "case": "lfr_mu70_on100_om2, planted cover",
+    "cdlib": -0.07532747643008465,
+    "definition": -0.07532747643008464
+   },
+   {
+    "case": "lfr_mu70_on300_om2, planted cover",
+    "cdlib": -0.06058362217850795,
+    "definition": -0.06058362217850795
+   },
+   {
+    "case": "lfr_mu70_on500_om2, planted cover",
+    "cdlib": -0.04902187061179672,
+    "definition": -0.04902187061179671
+   },
+   {
+    "case": "lfr_mu75_on100_om2, planted cover",
+    "cdlib": -0.07514593499928045,
+    "definition": -0.07514593499928045
+   },
+   {
+    "case": "lfr_mu75_on300_om2, planted cover",
+    "cdlib": -0.058881308629209664,
+    "definition": -0.05888130862920964
+   },
+   {
+    "case": "lfr_mu75_on500_om2, planted cover",
+    "cdlib": -0.04656863722177415,
+    "definition": -0.046568637221774144
+   },
+   {
+    "case": "lfr_mu80_on100_om2, planted cover",
+    "cdlib": -0.06969979102255258,
+    "definition": -0.06969979102255255
+   },
+   {
+    "case": "lfr_mu80_on300_om2, planted cover",
+    "cdlib": -0.052747037705562806,
+    "definition": -0.052747037705562806
+   },
+   {
+    "case": "lfr_mu80_on500_om2, planted cover",
+    "cdlib": -0.03916336498424314,
+    "definition": -0.039163364984243144
+   }
+  ],
+  "lazar_largest_difference": 4.163336342344337e-17,
+  "networkx_refuses_a_cover": "NotAPartition",
+  "igraph_modularity_signature": "(self, membership, weights=None, resolution=1, directed=True)",
+  "graph_tool": {
+   "modularity_signature": "(g, b, gamma=1.0, weight=None)",
+   "covers": [
+    {
+     "case": "karate, Louvain",
+     "overlapping": false,
+     "graph_tool": 0.4151051939513478,
+     "newman_shared_memberships": 0.41510519395134776
+    },
+    {
+     "case": "G(200, 0.05) seed 1, random cover",
+     "overlapping": true,
+     "graph_tool": -0.0009070791195716837,
+     "newman_shared_memberships": -0.0009070791195716832
+    },
+    {
+     "case": "G(200, 0.05) seed 2, random cover",
+     "overlapping": true,
+     "graph_tool": -0.009072938339704201,
+     "newman_shared_memberships": -0.009072938339704198
+    },
+    {
+     "case": "G(200, 0.05) seed 3, random cover",
+     "overlapping": true,
+     "graph_tool": -0.0025995740481223016,
+     "newman_shared_memberships": -0.002599574048122304
+    },
+    {
+     "case": "G(200, 0.05) seed 4, random cover",
+     "overlapping": true,
+     "graph_tool": 0.0012037350358134753,
+     "newman_shared_memberships": 0.001203735035813475
+    },
+    {
+     "case": "G(200, 0.05) seed 5, random cover",
+     "overlapping": true,
+     "graph_tool": -1.0368555000469937e-05,
+     "newman_shared_memberships": -1.0368555000473208e-05
+    },
+    {
+     "case": "lfr_mu10_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.6687761305555595,
+     "newman_shared_memberships": 0.6687761305555597
+    },
+    {
+     "case": "lfr_mu10_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.40539290469104833,
+     "newman_shared_memberships": 0.4053929046910486
+    },
+    {
+     "case": "lfr_mu10_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.256728472589792,
+     "newman_shared_memberships": 0.25672847258979203
+    },
+    {
+     "case": "lfr_mu20_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.5802398407304692,
+     "newman_shared_memberships": 0.5802398407304692
+    },
+    {
+     "case": "lfr_mu20_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.34688296739167435,
+     "newman_shared_memberships": 0.34688296739167424
+    },
+    {
+     "case": "lfr_mu20_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.22116046683125126,
+     "newman_shared_memberships": 0.2211604668312513
+    },
+    {
+     "case": "lfr_mu30_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.4864002856861129,
+     "newman_shared_memberships": 0.48640028568611277
+    },
+    {
+     "case": "lfr_mu30_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.2976824422342704,
+     "newman_shared_memberships": 0.29768244223427026
+    },
+    {
+     "case": "lfr_mu30_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.18398329602871985,
+     "newman_shared_memberships": 0.18398329602871996
+    },
+    {
+     "case": "lfr_mu40_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.40416881300452756,
+     "newman_shared_memberships": 0.4041688130045276
+    },
+    {
+     "case": "lfr_mu40_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.2465535704918955,
+     "newman_shared_memberships": 0.2465535704918955
+    },
+    {
+     "case": "lfr_mu40_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.1572059999604696,
+     "newman_shared_memberships": 0.15720599996046955
+    },
+    {
+     "case": "lfr_mu50_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.34411803709504996,
+     "newman_shared_memberships": 0.34411803709505
+    },
+    {
+     "case": "lfr_mu50_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.2128553786835863,
+     "newman_shared_memberships": 0.21285537868358628
+    },
+    {
+     "case": "lfr_mu50_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.1324825440211677,
+     "newman_shared_memberships": 0.13248254402116777
+    },
+    {
+     "case": "lfr_mu60_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.26820796854208845,
+     "newman_shared_memberships": 0.2682079685420884
+    },
+    {
+     "case": "lfr_mu60_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.1673732502560248,
+     "newman_shared_memberships": 0.1673732502560248
+    },
+    {
+     "case": "lfr_mu60_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.10318943867095892,
+     "newman_shared_memberships": 0.10318943867095892
+    },
+    {
+     "case": "lfr_mu70_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.18870630279252223,
+     "newman_shared_memberships": 0.1887063027925222
+    },
+    {
+     "case": "lfr_mu70_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.11970011504176961,
+     "newman_shared_memberships": 0.11970011504176958
+    },
+    {
+     "case": "lfr_mu70_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.07522806620748343,
+     "newman_shared_memberships": 0.07522806620748347
+    },
+    {
+     "case": "lfr_mu75_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.15004565813006604,
+     "newman_shared_memberships": 0.15004565813006607
+    },
+    {
+     "case": "lfr_mu75_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.09802148703395365,
+     "newman_shared_memberships": 0.09802148703395366
+    },
+    {
+     "case": "lfr_mu75_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.05756897575781398,
+     "newman_shared_memberships": 0.057568975757813945
+    },
+    {
+     "case": "lfr_mu80_on100_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.11046758247858181,
+     "newman_shared_memberships": 0.11046758247858182
+    },
+    {
+     "case": "lfr_mu80_on300_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.0735556145978008,
+     "newman_shared_memberships": 0.07355561459780081
+    },
+    {
+     "case": "lfr_mu80_on500_om2, planted cover",
+     "overlapping": true,
+     "graph_tool": 0.03947774124416222,
+     "newman_shared_memberships": 0.03947774124416223
+    }
+   ],
+   "largest_difference": 2.7755575615628914e-16
+  }
+ }
+}

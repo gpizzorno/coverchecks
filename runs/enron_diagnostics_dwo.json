@@ -1,0 +1,358 @@
+[
+ {
+  "graph": "enron",
+  "method": "oslom",
+  "arm": "unweighted",
+  "threshold": 0.1,
+  "n_seeds": 3,
+  "oslom_runs": 3,
+  "n_nodes": 21510,
+  "n_edges": 233276,
+  "k": 287.0,
+  "k_above_floor": 215.333,
+  "debris_pct": 17.033,
+  "coverage_pct": 100.0,
+  "max_size": 1141.0,
+  "median_size": 62.333,
+  "overlap_pct": 7.133,
+  "memberships_per_node": 1.086,
+  "k_std": 16.31,
+  "omega_mean": 0.42933142602278124,
+  "omega_min": 0.3820583971508994,
+  "onmi_max_mean": 0.3605026153681809,
+  "onmi_max_min": 0.34251308305048234,
+  "ov_modularity": 0.2475,
+  "dq_modularity": 0.3832,
+  "lq_modularity": 0.1277,
+  "dwo_modularity": 0.2419,
+  "dwo_modularity_w": 0.237,
+  "covers_dir": "runs/enron_diagnostics_dwo_covers",
+  "seconds_per_seed": 778.1,
+  "hubs": [
+   {
+    "node": "sally.beck@enron.com",
+    "degree": 1828,
+    "n_memberships": 4,
+    "community_sizes": [
+     162,
+     133,
+     90,
+     88
+    ],
+    "community_ids": [
+     "206",
+     "231",
+     "223",
+     "240"
+    ]
+   },
+   {
+    "node": "david.forster@enron.com",
+    "degree": 1639,
+    "n_memberships": 5,
+    "community_sizes": [
+     290,
+     203,
+     150,
+     127,
+     86
+    ],
+    "community_ids": [
+     "184",
+     "93",
+     "173",
+     "202",
+     "108"
+    ]
+   },
+   {
+    "node": "outlook.team@enron.com",
+    "degree": 1605,
+    "n_memberships": 3,
+    "community_sizes": [
+     269,
+     165,
+     162
+    ],
+    "community_ids": [
+     "89",
+     "81",
+     "206"
+    ]
+   },
+   {
+    "node": "kenneth.lay@enron.com",
+    "degree": 1517,
+    "n_memberships": 4,
+    "community_sizes": [
+     702,
+     637,
+     191,
+     176
+    ],
+    "community_ids": [
+     "124",
+     "219",
+     "224",
+     "181"
+    ]
+   },
+   {
+    "node": "technology.enron@enron.com",
+    "degree": 1255,
+    "n_memberships": 4,
+    "community_sizes": [
+     260,
+     234,
+     162,
+     131
+    ],
+    "community_ids": [
+     "234",
+     "245",
+     "206",
+     "185"
+    ]
+   },
+   {
+    "node": "louise.kitchen@enron.com",
+    "degree": 1231,
+    "n_memberships": 1,
+    "community_sizes": [
+     127
+    ],
+    "community_ids": [
+     "202"
+    ]
+   },
+   {
+    "node": "tana.jones@enron.com",
+    "degree": 1166,
+    "n_memberships": 5,
+    "community_sizes": [
+     248,
+     201,
+     127,
+     90,
+     86
+    ],
+    "community_ids": [
+     "143",
+     "135",
+     "202",
+     "91",
+     "108"
+    ]
+   },
+   {
+    "node": "jeff.skilling@enron.com",
+    "degree": 1161,
+    "n_memberships": 1,
+    "community_sizes": [
+     702
+    ],
+    "community_ids": [
+     "124"
+    ]
+   },
+   {
+    "node": "jeff.dasovich@enron.com",
+    "degree": 1126,
+    "n_memberships": 4,
+    "community_sizes": [
+     898,
+     195,
+     150,
+     48
+    ],
+    "community_ids": [
+     "213",
+     "136",
+     "14",
+     "105"
+    ]
+   },
+   {
+    "node": "john.lavorato@enron.com",
+    "degree": 1014,
+    "n_memberships": 1,
+    "community_sizes": [
+     132
+    ],
+    "community_ids": [
+     "177"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {
+   "internal_only": true,
+   "min_weight": 1
+  },
+  "permuted_weights_seed": null
+ },
+ {
+  "graph": "enron",
+  "method": "oslom",
+  "arm": "weighted",
+  "threshold": 0.1,
+  "n_seeds": 3,
+  "oslom_runs": 3,
+  "n_nodes": 21510,
+  "n_edges": 233276,
+  "k": 142.0,
+  "k_above_floor": 84.333,
+  "debris_pct": 37.1,
+  "coverage_pct": 100.0,
+  "max_size": 1253.333,
+  "median_size": 71.0,
+  "overlap_pct": 2.267,
+  "memberships_per_node": 1.025,
+  "k_std": 4.32,
+  "omega_mean": 0.6018644342486302,
+  "omega_min": 0.5504985478345366,
+  "onmi_max_mean": 0.48415181601100077,
+  "onmi_max_min": 0.4358917530291018,
+  "ov_modularity": 0.3978,
+  "dq_modularity": 0.4294,
+  "lq_modularity": 0.1836,
+  "dwo_modularity": 0.2326,
+  "dwo_modularity_w": 0.2497,
+  "covers_dir": "runs/enron_diagnostics_dwo_covers",
+  "seconds_per_seed": 216.8,
+  "hubs": [
+   {
+    "node": "sally.beck@enron.com",
+    "degree": 1828,
+    "n_memberships": 3,
+    "community_sizes": [
+     1303,
+     333,
+     225
+    ],
+    "community_ids": [
+     "87",
+     "73",
+     "86"
+    ]
+   },
+   {
+    "node": "david.forster@enron.com",
+    "degree": 1639,
+    "n_memberships": 2,
+    "community_sizes": [
+     1303,
+     444
+    ],
+    "community_ids": [
+     "87",
+     "44"
+    ]
+   },
+   {
+    "node": "outlook.team@enron.com",
+    "degree": 1605,
+    "n_memberships": 2,
+    "community_sizes": [
+     291,
+     260
+    ],
+    "community_ids": [
+     "62",
+     "64"
+    ]
+   },
+   {
+    "node": "kenneth.lay@enron.com",
+    "degree": 1517,
+    "n_memberships": 1,
+    "community_sizes": [
+     1184
+    ],
+    "community_ids": [
+     "82"
+    ]
+   },
+   {
+    "node": "technology.enron@enron.com",
+    "degree": 1255,
+    "n_memberships": 2,
+    "community_sizes": [
+     215,
+     128
+    ],
+    "community_ids": [
+     "36",
+     "66"
+    ]
+   },
+   {
+    "node": "louise.kitchen@enron.com",
+    "degree": 1231,
+    "n_memberships": 1,
+    "community_sizes": [
+     1303
+    ],
+    "community_ids": [
+     "87"
+    ]
+   },
+   {
+    "node": "tana.jones@enron.com",
+    "degree": 1166,
+    "n_memberships": 4,
+    "community_sizes": [
+     277,
+     252,
+     168,
+     109
+    ],
+    "community_ids": [
+     "85",
+     "81",
+     "20",
+     "65"
+    ]
+   },
+   {
+    "node": "jeff.skilling@enron.com",
+    "degree": 1161,
+    "n_memberships": 1,
+    "community_sizes": [
+     1303
+    ],
+    "community_ids": [
+     "87"
+    ]
+   },
+   {
+    "node": "jeff.dasovich@enron.com",
+    "degree": 1126,
+    "n_memberships": 1,
+    "community_sizes": [
+     476
+    ],
+    "community_ids": [
+     "56"
+    ]
+   },
+   {
+    "node": "john.lavorato@enron.com",
+    "degree": 1014,
+    "n_memberships": 1,
+    "community_sizes": [
+     1303
+    ],
+    "community_ids": [
+     "87"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {
+   "internal_only": true,
+   "min_weight": 1
+  },
+  "permuted_weights_seed": null
+ }
+]

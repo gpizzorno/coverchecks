@@ -1,0 +1,187 @@
+[
+ {
+  "graph": "enron",
+  "method": "oslom",
+  "arm": "unweighted",
+  "threshold": 0.1,
+  "n_seeds": 3,
+  "oslom_runs": 3,
+  "n_nodes": 21510,
+  "n_edges": 233276,
+  "k": 285.333,
+  "k_above_floor": 214.333,
+  "debris_pct": 17.233,
+  "coverage_pct": 100.0,
+  "max_size": 1153.0,
+  "median_size": 63.333,
+  "overlap_pct": 7.133,
+  "memberships_per_node": 1.087,
+  "k_std": 15.965,
+  "omega_mean": 0.4244045847486306,
+  "omega_min": 0.3816113520457219,
+  "onmi_max_mean": 0.35762010592166477,
+  "onmi_max_min": 0.34251308305048234,
+  "ov_modularity": 0.2485,
+  "dq_modularity": 0.3824,
+  "lq_modularity": 0.1239,
+  "seconds_per_seed": 330.8,
+  "hubs": [
+   {
+    "node": "sally.beck@enron.com",
+    "degree": 1828,
+    "n_memberships": 4,
+    "community_sizes": [
+     163,
+     131,
+     98,
+     91
+    ],
+    "community_ids": [
+     "194",
+     "224",
+     "239",
+     "223"
+    ]
+   },
+   {
+    "node": "david.forster@enron.com",
+    "degree": 1639,
+    "n_memberships": 8,
+    "community_sizes": [
+     294,
+     202,
+     145,
+     85,
+     78
+    ],
+    "community_ids": [
+     "160",
+     "89",
+     "75",
+     "83",
+     "211"
+    ]
+   },
+   {
+    "node": "outlook.team@enron.com",
+    "degree": 1605,
+    "n_memberships": 3,
+    "community_sizes": [
+     345,
+     173,
+     163
+    ],
+    "community_ids": [
+     "71",
+     "78",
+     "194"
+    ]
+   },
+   {
+    "node": "kenneth.lay@enron.com",
+    "degree": 1517,
+    "n_memberships": 2,
+    "community_sizes": [
+     750,
+     613
+    ],
+    "community_ids": [
+     "117",
+     "177"
+    ]
+   },
+   {
+    "node": "technology.enron@enron.com",
+    "degree": 1255,
+    "n_memberships": 4,
+    "community_sizes": [
+     267,
+     235,
+     163,
+     131
+    ],
+    "community_ids": [
+     "213",
+     "240",
+     "194",
+     "195"
+    ]
+   },
+   {
+    "node": "louise.kitchen@enron.com",
+    "degree": 1231,
+    "n_memberships": 2,
+    "community_sizes": [
+     78,
+     57
+    ],
+    "community_ids": [
+     "211",
+     "222"
+    ]
+   },
+   {
+    "node": "tana.jones@enron.com",
+    "degree": 1166,
+    "n_memberships": 4,
+    "community_sizes": [
+     252,
+     201,
+     78,
+     49
+    ],
+    "community_ids": [
+     "135",
+     "127",
+     "98",
+     "231"
+    ]
+   },
+   {
+    "node": "jeff.skilling@enron.com",
+    "degree": 1161,
+    "n_memberships": 1,
+    "community_sizes": [
+     750
+    ],
+    "community_ids": [
+     "117"
+    ]
+   },
+   {
+    "node": "jeff.dasovich@enron.com",
+    "degree": 1126,
+    "n_memberships": 4,
+    "community_sizes": [
+     934,
+     227,
+     177,
+     67
+    ],
+    "community_ids": [
+     "115",
+     "12",
+     "36",
+     "174"
+    ]
+   },
+   {
+    "node": "john.lavorato@enron.com",
+    "degree": 1014,
+    "n_memberships": 1,
+    "community_sizes": [
+     139
+    ],
+    "community_ids": [
+     "149"
+    ]
+   }
+  ],
+  "unplaced_hubs": 0,
+  "options": {
+   "internal_only": true,
+   "min_weight": 1
+  },
+  "permuted_weights_seed": null
+ }
+]

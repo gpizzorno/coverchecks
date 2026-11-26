@@ -1,0 +1,1401 @@
+{
+ "campaign": "C6",
+ "dataset": "enron",
+ "options": {
+  "internal_only": true,
+  "min_weight": 1
+ },
+ "connector": "jeff.skilling@enron.com",
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61
+ ],
+ "complete": true,
+ "oslom_runs": 10,
+ "oslom_higher_runs": 10,
+ "depth": "10/10",
+ "profile": [
+  {
+   "node": "outlook.team@enron.com",
+   "degree": 1569,
+   "communities_touched": 211,
+   "n_communities": 289,
+   "touch_ratio": 0.7301038062283737,
+   "placed_in": 2,
+   "is_connector": false
+  },
+  {
+   "node": "sally.beck@enron.com",
+   "degree": 1502,
+   "communities_touched": 207,
+   "n_communities": 289,
+   "touch_ratio": 0.7162629757785467,
+   "placed_in": 4,
+   "is_connector": false
+  },
+  {
+   "node": "david.forster@enron.com",
+   "degree": 1495,
+   "communities_touched": 195,
+   "n_communities": 289,
+   "touch_ratio": 0.6747404844290658,
+   "placed_in": 6,
+   "is_connector": false
+  },
+  {
+   "node": "kenneth.lay@enron.com",
+   "degree": 1425,
+   "communities_touched": 214,
+   "n_communities": 289,
+   "touch_ratio": 0.740484429065744,
+   "placed_in": 3,
+   "is_connector": false
+  },
+  {
+   "node": "technology.enron@enron.com",
+   "degree": 1255,
+   "communities_touched": 176,
+   "n_communities": 289,
+   "touch_ratio": 0.6089965397923875,
+   "placed_in": 5,
+   "is_connector": false
+  },
+  {
+   "node": "jeff.skilling@enron.com",
+   "degree": 1088,
+   "communities_touched": 156,
+   "n_communities": 289,
+   "touch_ratio": 0.5397923875432526,
+   "placed_in": 1,
+   "is_connector": true
+  },
+  {
+   "node": "julie.clyatt@enron.com",
+   "degree": 941,
+   "communities_touched": 161,
+   "n_communities": 289,
+   "touch_ratio": 0.5570934256055363,
+   "placed_in": 3,
+   "is_connector": false
+  },
+  {
+   "node": "louise.kitchen@enron.com",
+   "degree": 923,
+   "communities_touched": 179,
+   "n_communities": 289,
+   "touch_ratio": 0.6193771626297578,
+   "placed_in": 5,
+   "is_connector": false
+  },
+  {
+   "node": "tracey.kozadinos@enron.com",
+   "degree": 921,
+   "communities_touched": 198,
+   "n_communities": 289,
+   "touch_ratio": 0.6851211072664359,
+   "placed_in": 6,
+   "is_connector": false
+  },
+  {
+   "node": "bodyshop@enron.com",
+   "degree": 871,
+   "communities_touched": 201,
+   "n_communities": 289,
+   "touch_ratio": 0.6955017301038062,
+   "placed_in": 5,
+   "is_connector": false
+  }
+ ],
+ "hub_conditioning": [
+  {
+   "arm": "full graph (baseline)",
+   "rule": 1,
+   "n_seeds": 20,
+   "k": 297.25,
+   "debris_pct": 16.071561329855424,
+   "overlap_pct": 7.590887959088796,
+   "hub_memberships": 1.15,
+   "ov_modularity": 0.2185385786219709,
+   "stability_omega": 0.5256790653353954,
+   "stability_omega_boot_low": 0.5181842355195332,
+   "stability_omega_boot_high": 0.5332714474710366,
+   "stability_onmi_max": 0.3567622496176947,
+   "stability_onmi_max_boot_low": 0.34712060670131084,
+   "stability_onmi_max_boot_high": 0.36703029880929305,
+   "stability_omega_estimated": false,
+   "per_seed": [
+    {
+     "seed": 42,
+     "k": 289,
+     "debris_pct": 15.916955017301039,
+     "overlap_pct": 7.587168758716876,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21899953854856952
+    },
+    {
+     "seed": 43,
+     "k": 297,
+     "debris_pct": 16.161616161616163,
+     "overlap_pct": 7.0385867038586705,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2155539477841829
+    },
+    {
+     "seed": 44,
+     "k": 306,
+     "debris_pct": 16.99346405228758,
+     "overlap_pct": 6.434216643421664,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2163256551292952
+    },
+    {
+     "seed": 45,
+     "k": 303,
+     "debris_pct": 15.181518151815181,
+     "overlap_pct": 8.558809855880986,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21900447456078465
+    },
+    {
+     "seed": 46,
+     "k": 286,
+     "debris_pct": 17.132867132867133,
+     "overlap_pct": 6.6573686657368665,
+     "hub_memberships": 2,
+     "ov_modularity": 0.22355266424802814
+    },
+    {
+     "seed": 47,
+     "k": 292,
+     "debris_pct": 16.43835616438356,
+     "overlap_pct": 8.04741980474198,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22590912596097953
+    },
+    {
+     "seed": 48,
+     "k": 289,
+     "debris_pct": 16.26297577854671,
+     "overlap_pct": 7.252440725244072,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22014554718232468
+    },
+    {
+     "seed": 49,
+     "k": 306,
+     "debris_pct": 15.686274509803921,
+     "overlap_pct": 7.229195722919572,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21968190018524938
+    },
+    {
+     "seed": 50,
+     "k": 293,
+     "debris_pct": 16.040955631399317,
+     "overlap_pct": 6.708507670850768,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22404357416561255
+    },
+    {
+     "seed": 51,
+     "k": 298,
+     "debris_pct": 14.429530201342283,
+     "overlap_pct": 8.665736866573686,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21589914721363265
+    },
+    {
+     "seed": 52,
+     "k": 306,
+     "debris_pct": 14.705882352941178,
+     "overlap_pct": 8.186889818688982,
+     "hub_memberships": 1,
+     "ov_modularity": 0.213496305230779
+    },
+    {
+     "seed": 53,
+     "k": 306,
+     "debris_pct": 16.33986928104575,
+     "overlap_pct": 7.210599721059972,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21827291597954665
+    },
+    {
+     "seed": 54,
+     "k": 289,
+     "debris_pct": 16.608996539792386,
+     "overlap_pct": 9.18642491864249,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21774684899192231
+    },
+    {
+     "seed": 55,
+     "k": 302,
+     "debris_pct": 15.894039735099339,
+     "overlap_pct": 7.261738726173872,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21940688411663112
+    },
+    {
+     "seed": 56,
+     "k": 296,
+     "debris_pct": 16.89189189189189,
+     "overlap_pct": 7.029288702928871,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22196535057870243
+    },
+    {
+     "seed": 57,
+     "k": 305,
+     "debris_pct": 15.40983606557377,
+     "overlap_pct": 9.177126917712691,
+     "hub_memberships": 2,
+     "ov_modularity": 0.20936762046786536
+    },
+    {
+     "seed": 58,
+     "k": 297,
+     "debris_pct": 16.4983164983165,
+     "overlap_pct": 8.233379823337984,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2112745176793782
+    },
+    {
+     "seed": 59,
+     "k": 281,
+     "debris_pct": 16.370106761565836,
+     "overlap_pct": 7.494188749418875,
+     "hub_memberships": 2,
+     "ov_modularity": 0.22276323729264674
+    },
+    {
+     "seed": 60,
+     "k": 295,
+     "debris_pct": 16.610169491525422,
+     "overlap_pct": 7.229195722919572,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21882965735021048
+    },
+    {
+     "seed": 61,
+     "k": 309,
+     "debris_pct": 15.857605177993527,
+     "overlap_pct": 6.629474662947467,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21853265977307665
+    }
+   ]
+  },
+  {
+   "arm": "hub removed",
+   "rule": 2,
+   "n_seeds": 20,
+   "k": 295.3,
+   "debris_pct": 17.141841041867856,
+   "overlap_pct": 7.741220755705913,
+   "hub_memberships": 0.0,
+   "ov_modularity": 0.22022838460589061,
+   "stability_omega": 0.454382121679898,
+   "stability_omega_boot_low": 0.44220641571212943,
+   "stability_omega_boot_high": 0.46620734374462713,
+   "stability_onmi_max": 0.3421176277067479,
+   "stability_onmi_max_boot_low": 0.33013321911250737,
+   "stability_onmi_max_boot_high": 0.3531494716563773,
+   "stability_omega_estimated": false,
+   "versus_baseline": {
+    "omega": {
+     "difference": -0.07129694365549744,
+     "low": -0.08637466486208617,
+     "high": -0.055947899204782325,
+     "share_positive": 0.0
+    },
+    "onmi_max": {
+     "difference": -0.014644621910946787,
+     "low": -0.03159512387334018,
+     "high": 0.001752543053168354,
+     "share_positive": 0.0408
+    },
+    "k": {
+     "difference": -1.95,
+     "low": -7.05,
+     "high": 3.1,
+     "share_positive": 0.2182
+    },
+    "debris_pct": {
+     "difference": 1.070279712012434,
+     "low": 0.6427802872033046,
+     "high": 1.5274053805874948,
+     "share_positive": 1.0
+    },
+    "overlap_pct": {
+     "difference": 0.15033279661711735,
+     "low": -0.2596557360551527,
+     "high": 0.5513021199703513,
+     "share_positive": 0.7638
+    },
+    "ov_modularity": {
+     "difference": 0.0016898059839196955,
+     "low": -0.0005607304137737343,
+     "high": 0.0038301810552226283,
+     "share_positive": 0.9362
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 42,
+     "k": 292,
+     "debris_pct": 17.465753424657535,
+     "overlap_pct": 8.748272740267785,
+     "hub_memberships": 0,
+     "ov_modularity": 0.21907785972480348
+    },
+    {
+     "seed": 43,
+     "k": 285,
+     "debris_pct": 17.894736842105264,
+     "overlap_pct": 7.552294277409826,
+     "hub_memberships": 0,
+     "ov_modularity": 0.22138868107825824
+    },
+    {
+     "seed": 44,
+     "k": 303,
+     "debris_pct": 16.831683168316832,
+     "overlap_pct": 6.990041454233572,
+     "hub_memberships": 0,
+     "ov_modularity": 0.2196113366382706
+    },
+    {
+     "seed": 45,
+     "k": 303,
+     "debris_pct": 16.5016501650165,
+     "overlap_pct": 8.31943584123505,
+     "hub_memberships": 0,
+     "ov_modularity": 0.2197661969516364
+    },
+    {
+     "seed": 46,
+     "k": 282,
+     "debris_pct": 17.02127659574468,
+     "overlap_pct": 6.808976985753085,
+     "hub_memberships": 0,
+     "ov_modularity": 0.22176322040341456
+    },
+    {
+     "seed": 47,
+     "k": 306,
+     "debris_pct": 16.666666666666664,
+     "overlap_pct": 6.73750416924763,
+     "hub_memberships": 0,
+     "ov_modularity": 0.21372801268517652
+    },
+    {
+     "seed": 48,
+     "k": 296,
+     "debris_pct": 17.22972972972973,
+     "overlap_pct": 7.685710201553343,
+     "hub_memberships": 0,
+     "ov_modularity": 0.21707552789073392
+    },
+    {
+     "seed": 49,
+     "k": 277,
+     "debris_pct": 17.328519855595665,
+     "overlap_pct": 7.356935245628246,
+     "hub_memberships": 0,
+     "ov_modularity": 0.21797589492287123
+    },
+    {
+     "seed": 50,
+     "k": 286,
+     "debris_pct": 17.132867132867133,
+     "overlap_pct": 6.079954257397437,
+     "hub_memberships": 0,
+     "ov_modularity": 0.2250896358197876
+    },
+    {
+     "seed": 51,
+     "k": 290,
+     "debris_pct": 17.586206896551722,
+     "overlap_pct": 6.966217182065088,
+     "hub_memberships": 0,
+     "ov_modularity": 0.22025017805904454
+    },
+    {
+     "seed": 52,
+     "k": 296,
+     "debris_pct": 18.243243243243242,
+     "overlap_pct": 9.720303044741984,
+     "hub_memberships": 0,
+     "ov_modularity": 0.21645706129480818
+    },
+    {
+     "seed": 53,
+     "k": 308,
+     "debris_pct": 16.883116883116884,
+     "overlap_pct": 8.024014866345833,
+     "hub_memberships": 0,
+     "ov_modularity": 0.22159737937801474
+    },
+    {
+     "seed": 54,
+     "k": 294,
+     "debris_pct": 17.006802721088434,
+     "overlap_pct": 8.64344594272645,
+     "hub_memberships": 0,
+     "ov_modularity": 0.21612979922778552
+    },
+    {
+     "seed": 55,
+     "k": 305,
+     "debris_pct": 16.065573770491802,
+     "overlap_pct": 6.456377757659504,
+     "hub_memberships": 0,
+     "ov_modularity": 0.2266590154294749
+    },
+    {
+     "seed": 56,
+     "k": 307,
+     "debris_pct": 16.612377850162865,
+     "overlap_pct": 8.591032543955782,
+     "hub_memberships": 0,
+     "ov_modularity": 0.22363881555598045
+    },
+    {
+     "seed": 57,
+     "k": 290,
+     "debris_pct": 17.24137931034483,
+     "overlap_pct": 7.943012340972984,
+     "hub_memberships": 0,
+     "ov_modularity": 0.22229758831332433
+    },
+    {
+     "seed": 58,
+     "k": 291,
+     "debris_pct": 17.18213058419244,
+     "overlap_pct": 9.582122266164768,
+     "hub_memberships": 0,
+     "ov_modularity": 0.21341567691533658
+    },
+    {
+     "seed": 59,
+     "k": 305,
+     "debris_pct": 17.37704918032787,
+     "overlap_pct": 7.738123600324009,
+     "hub_memberships": 0,
+     "ov_modularity": 0.2208123789123625
+    },
+    {
+     "seed": 60,
+     "k": 292,
+     "debris_pct": 16.78082191780822,
+     "overlap_pct": 7.152046504979273,
+     "hub_memberships": 0,
+     "ov_modularity": 0.2237137284919951
+    },
+    {
+     "seed": 61,
+     "k": 298,
+     "debris_pct": 17.78523489932886,
+     "overlap_pct": 7.728593891456616,
+     "hub_memberships": 0,
+     "ov_modularity": 0.22411970442473264
+    }
+   ]
+  },
+  {
+   "arm": "re-attached: adjacency >=25% (retired)",
+   "rule": 3,
+   "n_seeds": 20,
+   "k": 295.3,
+   "debris_pct": 17.141841041867856,
+   "overlap_pct": 7.745616542786354,
+   "hub_memberships": 3.35,
+   "ov_modularity": 0.21924685180936346,
+   "stability_omega": 0.4543907238025034,
+   "stability_omega_boot_low": 0.4422212342145093,
+   "stability_omega_boot_high": 0.46621559352421765,
+   "stability_onmi_max": 0.3422165562624374,
+   "stability_onmi_max_boot_low": 0.3302178970749265,
+   "stability_onmi_max_boot_high": 0.35325556651904205,
+   "stability_omega_estimated": false,
+   "versus_baseline": {
+    "omega": {
+     "difference": -0.07128834153289204,
+     "low": -0.08636166164254067,
+     "high": -0.05593426400410606,
+     "share_positive": 0.0
+    },
+    "onmi_max": {
+     "difference": -0.014545693355257294,
+     "low": -0.03145885849066443,
+     "high": 0.001824944181028132,
+     "share_positive": 0.0426
+    },
+    "k": {
+     "difference": -1.95,
+     "low": -7.05,
+     "high": 3.1,
+     "share_positive": 0.2182
+    },
+    "debris_pct": {
+     "difference": 1.070279712012434,
+     "low": 0.6427802872033046,
+     "high": 1.5274053805874948,
+     "share_positive": 1.0
+    },
+    "overlap_pct": {
+     "difference": 0.15472858369755832,
+     "low": -0.2552486657049694,
+     "high": 0.5556865329700257,
+     "share_positive": 0.7686
+    },
+    "ov_modularity": {
+     "difference": 0.000708273187392558,
+     "low": -0.0015356136084459528,
+     "high": 0.002843799835465251,
+     "share_positive": 0.744
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 42,
+     "k": 292,
+     "debris_pct": 17.465753424657535,
+     "overlap_pct": 8.752620545073375,
+     "hub_memberships": 5,
+     "ov_modularity": 0.2180678150604772
+    },
+    {
+     "seed": 43,
+     "k": 285,
+     "debris_pct": 17.894736842105264,
+     "overlap_pct": 7.556699066133028,
+     "hub_memberships": 4,
+     "ov_modularity": 0.2203820280430454
+    },
+    {
+     "seed": 44,
+     "k": 303,
+     "debris_pct": 16.831683168316832,
+     "overlap_pct": 6.994473032208881,
+     "hub_memberships": 3,
+     "ov_modularity": 0.2186569490934131
+    },
+    {
+     "seed": 45,
+     "k": 303,
+     "debris_pct": 16.5016501650165,
+     "overlap_pct": 8.323804078521059,
+     "hub_memberships": 4,
+     "ov_modularity": 0.21875969090998673
+    },
+    {
+     "seed": 46,
+     "k": 282,
+     "debris_pct": 17.02127659574468,
+     "overlap_pct": 6.813417190775681,
+     "hub_memberships": 3,
+     "ov_modularity": 0.22079086029965064
+    },
+    {
+     "seed": 47,
+     "k": 306,
+     "debris_pct": 16.666666666666664,
+     "overlap_pct": 6.7419477796836285,
+     "hub_memberships": 5,
+     "ov_modularity": 0.2127682558241724
+    },
+    {
+     "seed": 48,
+     "k": 296,
+     "debris_pct": 17.22972972972973,
+     "overlap_pct": 7.69010863350486,
+     "hub_memberships": 3,
+     "ov_modularity": 0.2160787489433529
+    },
+    {
+     "seed": 49,
+     "k": 277,
+     "debris_pct": 17.328519855595665,
+     "overlap_pct": 7.361349342481419,
+     "hub_memberships": 2,
+     "ov_modularity": 0.2170225028289659
+    },
+    {
+     "seed": 50,
+     "k": 286,
+     "debris_pct": 17.132867132867133,
+     "overlap_pct": 6.084429197636744,
+     "hub_memberships": 2,
+     "ov_modularity": 0.22407311844179792
+    },
+    {
+     "seed": 51,
+     "k": 290,
+     "debris_pct": 17.586206896551722,
+     "overlap_pct": 6.970649895178196,
+     "hub_memberships": 4,
+     "ov_modularity": 0.21927335653157062
+    },
+    {
+     "seed": 52,
+     "k": 296,
+     "debris_pct": 18.243243243243242,
+     "overlap_pct": 9.724604535925291,
+     "hub_memberships": 5,
+     "ov_modularity": 0.21548908026475422
+    },
+    {
+     "seed": 53,
+     "k": 308,
+     "debris_pct": 16.883116883116884,
+     "overlap_pct": 8.028397179340576,
+     "hub_memberships": 3,
+     "ov_modularity": 0.22057271340920065
+    },
+    {
+     "seed": 54,
+     "k": 294,
+     "debris_pct": 17.006802721088434,
+     "overlap_pct": 8.647798742138365,
+     "hub_memberships": 3,
+     "ov_modularity": 0.2151945492543102
+    },
+    {
+     "seed": 55,
+     "k": 305,
+     "debris_pct": 16.065573770491802,
+     "overlap_pct": 6.460834762721555,
+     "hub_memberships": 3,
+     "ov_modularity": 0.2256811705960236
+    },
+    {
+     "seed": 56,
+     "k": 307,
+     "debris_pct": 16.612377850162865,
+     "overlap_pct": 8.59538784067086,
+     "hub_memberships": 3,
+     "ov_modularity": 0.2226268831030056
+    },
+    {
+     "seed": 57,
+     "k": 290,
+     "debris_pct": 17.24137931034483,
+     "overlap_pct": 7.947398513436249,
+     "hub_memberships": 3,
+     "ov_modularity": 0.22135017285641798
+    },
+    {
+     "seed": 58,
+     "k": 291,
+     "debris_pct": 17.18213058419244,
+     "overlap_pct": 9.586430341147324,
+     "hub_memberships": 3,
+     "ov_modularity": 0.21247140716748442
+    },
+    {
+     "seed": 59,
+     "k": 305,
+     "debris_pct": 17.37704918032787,
+     "overlap_pct": 7.742519534972366,
+     "hub_memberships": 3,
+     "ov_modularity": 0.21986761238714525
+    },
+    {
+     "seed": 60,
+     "k": 292,
+     "debris_pct": 16.78082191780822,
+     "overlap_pct": 7.156470364017534,
+     "hub_memberships": 3,
+     "ov_modularity": 0.2227165372919287
+    },
+    {
+     "seed": 61,
+     "k": 298,
+     "debris_pct": 17.78523489932886,
+     "overlap_pct": 7.732990280160092,
+     "hub_memberships": 3,
+     "ov_modularity": 0.22309358388056585
+    }
+   ]
+  },
+  {
+   "arm": "re-attached: residual, degree null",
+   "rule": 4,
+   "n_seeds": 20,
+   "k": 295.3,
+   "debris_pct": 17.141841041867856,
+   "overlap_pct": 7.745140080045741,
+   "hub_memberships": 3.35,
+   "ov_modularity": 0.21927126251260667,
+   "stability_omega": 0.4543954690557509,
+   "stability_omega_boot_low": 0.4422186781180524,
+   "stability_omega_boot_high": 0.46620968333968904,
+   "stability_onmi_max": 0.34217738971478545,
+   "stability_onmi_max_boot_low": 0.3301028396624066,
+   "stability_onmi_max_boot_high": 0.35322721514933697,
+   "stability_omega_estimated": false,
+   "versus_baseline": {
+    "omega": {
+     "difference": -0.07128359627964453,
+     "low": -0.08636134602039269,
+     "high": -0.05594890105652739,
+     "share_positive": 0.0
+    },
+    "onmi_max": {
+     "difference": -0.014584859902909253,
+     "low": -0.031474520993140964,
+     "high": 0.0017679936813619346,
+     "share_positive": 0.0422
+    },
+    "k": {
+     "difference": -1.95,
+     "low": -7.05,
+     "high": 3.1,
+     "share_positive": 0.2182
+    },
+    "debris_pct": {
+     "difference": 1.070279712012434,
+     "low": 0.6427802872033046,
+     "high": 1.5274053805874948,
+     "share_positive": 1.0
+    },
+    "overlap_pct": {
+     "difference": 0.15425212095694457,
+     "low": -0.25572512844558315,
+     "high": 0.5551175686764225,
+     "share_positive": 0.7684
+    },
+    "ov_modularity": {
+     "difference": 0.0007326838906357824,
+     "low": -0.0015120288208940638,
+     "high": 0.0028765473926553277,
+     "share_positive": 0.7498
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 42,
+     "k": 292,
+     "debris_pct": 17.465753424657535,
+     "overlap_pct": 8.752620545073375,
+     "hub_memberships": 2,
+     "ov_modularity": 0.2180923355182768
+    },
+    {
+     "seed": 43,
+     "k": 285,
+     "debris_pct": 17.894736842105264,
+     "overlap_pct": 7.556699066133028,
+     "hub_memberships": 4,
+     "ov_modularity": 0.22038738648814923
+    },
+    {
+     "seed": 44,
+     "k": 303,
+     "debris_pct": 16.831683168316832,
+     "overlap_pct": 6.994473032208881,
+     "hub_memberships": 3,
+     "ov_modularity": 0.21864289833553932
+    },
+    {
+     "seed": 45,
+     "k": 303,
+     "debris_pct": 16.5016501650165,
+     "overlap_pct": 8.323804078521059,
+     "hub_memberships": 3,
+     "ov_modularity": 0.21877841534795645
+    },
+    {
+     "seed": 46,
+     "k": 282,
+     "debris_pct": 17.02127659574468,
+     "overlap_pct": 6.813417190775681,
+     "hub_memberships": 2,
+     "ov_modularity": 0.22079294366537247
+    },
+    {
+     "seed": 47,
+     "k": 306,
+     "debris_pct": 16.666666666666664,
+     "overlap_pct": 6.7419477796836285,
+     "hub_memberships": 4,
+     "ov_modularity": 0.21280138871323867
+    },
+    {
+     "seed": 48,
+     "k": 296,
+     "debris_pct": 17.22972972972973,
+     "overlap_pct": 7.69010863350486,
+     "hub_memberships": 6,
+     "ov_modularity": 0.2160949425704634
+    },
+    {
+     "seed": 49,
+     "k": 277,
+     "debris_pct": 17.328519855595665,
+     "overlap_pct": 7.3565847150752814,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21714967465689294
+    },
+    {
+     "seed": 50,
+     "k": 286,
+     "debris_pct": 17.132867132867133,
+     "overlap_pct": 6.084429197636744,
+     "hub_memberships": 4,
+     "ov_modularity": 0.22409197918720933
+    },
+    {
+     "seed": 51,
+     "k": 290,
+     "debris_pct": 17.586206896551722,
+     "overlap_pct": 6.970649895178196,
+     "hub_memberships": 3,
+     "ov_modularity": 0.21927527338257946
+    },
+    {
+     "seed": 52,
+     "k": 296,
+     "debris_pct": 18.243243243243242,
+     "overlap_pct": 9.724604535925291,
+     "hub_memberships": 5,
+     "ov_modularity": 0.21550336942044365
+    },
+    {
+     "seed": 53,
+     "k": 308,
+     "debris_pct": 16.883116883116884,
+     "overlap_pct": 8.023632551934439,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22071240803445036
+    },
+    {
+     "seed": 54,
+     "k": 294,
+     "debris_pct": 17.006802721088434,
+     "overlap_pct": 8.647798742138365,
+     "hub_memberships": 3,
+     "ov_modularity": 0.21518888097146066
+    },
+    {
+     "seed": 55,
+     "k": 305,
+     "debris_pct": 16.065573770491802,
+     "overlap_pct": 6.460834762721555,
+     "hub_memberships": 2,
+     "ov_modularity": 0.22578893159642766
+    },
+    {
+     "seed": 56,
+     "k": 307,
+     "debris_pct": 16.612377850162865,
+     "overlap_pct": 8.59538784067086,
+     "hub_memberships": 3,
+     "ov_modularity": 0.22262783559137186
+    },
+    {
+     "seed": 57,
+     "k": 290,
+     "debris_pct": 17.24137931034483,
+     "overlap_pct": 7.947398513436249,
+     "hub_memberships": 4,
+     "ov_modularity": 0.22133026374598208
+    },
+    {
+     "seed": 58,
+     "k": 291,
+     "debris_pct": 17.18213058419244,
+     "overlap_pct": 9.586430341147324,
+     "hub_memberships": 4,
+     "ov_modularity": 0.21248632107881027
+    },
+    {
+     "seed": 59,
+     "k": 305,
+     "debris_pct": 17.37704918032787,
+     "overlap_pct": 7.742519534972366,
+     "hub_memberships": 4,
+     "ov_modularity": 0.21984835233028135
+    },
+    {
+     "seed": 60,
+     "k": 292,
+     "debris_pct": 16.78082191780822,
+     "overlap_pct": 7.156470364017534,
+     "hub_memberships": 5,
+     "ov_modularity": 0.22272520639041665
+    },
+    {
+     "seed": 61,
+     "k": 298,
+     "debris_pct": 17.78523489932886,
+     "overlap_pct": 7.732990280160092,
+     "hub_memberships": 4,
+     "ov_modularity": 0.22310644322681114
+    }
+   ]
+  },
+  {
+   "arm": "re-attached: residual, ER null",
+   "rule": 5,
+   "n_seeds": 20,
+   "k": 295.3,
+   "debris_pct": 17.141841041867856,
+   "overlap_pct": 7.745616542786354,
+   "hub_memberships": 125.2,
+   "ov_modularity": 0.21915313614515589,
+   "stability_omega": 0.4568664867485948,
+   "stability_omega_boot_low": 0.44469469407507334,
+   "stability_omega_boot_high": 0.4686618091338183,
+   "stability_onmi_max": 0.3429367884925819,
+   "stability_onmi_max_boot_low": 0.3309955283141519,
+   "stability_onmi_max_boot_high": 0.3538578278903522,
+   "stability_omega_estimated": false,
+   "versus_baseline": {
+    "omega": {
+     "difference": -0.06881257858680062,
+     "low": -0.08387503398018381,
+     "high": -0.05350108529539832,
+     "share_positive": 0.0
+    },
+    "onmi_max": {
+     "difference": -0.013825461125112792,
+     "low": -0.03066842508941925,
+     "high": 0.0024029438722646956,
+     "share_positive": 0.0496
+    },
+    "k": {
+     "difference": -1.95,
+     "low": -7.05,
+     "high": 3.1,
+     "share_positive": 0.2182
+    },
+    "debris_pct": {
+     "difference": 1.070279712012434,
+     "low": 0.6427802872033046,
+     "high": 1.5274053805874948,
+     "share_positive": 1.0
+    },
+    "overlap_pct": {
+     "difference": 0.15472858369755832,
+     "low": -0.2552486657049694,
+     "high": 0.5556865329700257,
+     "share_positive": 0.7686
+    },
+    "ov_modularity": {
+     "difference": 0.0006145575231849817,
+     "low": -0.0016314691659466778,
+     "high": 0.002753002714160854,
+     "share_positive": 0.7162
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 42,
+     "k": 292,
+     "debris_pct": 17.465753424657535,
+     "overlap_pct": 8.752620545073375,
+     "hub_memberships": 129,
+     "ov_modularity": 0.218007947672455
+    },
+    {
+     "seed": 43,
+     "k": 285,
+     "debris_pct": 17.894736842105264,
+     "overlap_pct": 7.556699066133028,
+     "hub_memberships": 117,
+     "ov_modularity": 0.2203091051279229
+    },
+    {
+     "seed": 44,
+     "k": 303,
+     "debris_pct": 16.831683168316832,
+     "overlap_pct": 6.994473032208881,
+     "hub_memberships": 126,
+     "ov_modularity": 0.21853900588289596
+    },
+    {
+     "seed": 45,
+     "k": 303,
+     "debris_pct": 16.5016501650165,
+     "overlap_pct": 8.323804078521059,
+     "hub_memberships": 130,
+     "ov_modularity": 0.21869247217426793
+    },
+    {
+     "seed": 46,
+     "k": 282,
+     "debris_pct": 17.02127659574468,
+     "overlap_pct": 6.813417190775681,
+     "hub_memberships": 124,
+     "ov_modularity": 0.22068056907978237
+    },
+    {
+     "seed": 47,
+     "k": 306,
+     "debris_pct": 16.666666666666664,
+     "overlap_pct": 6.7419477796836285,
+     "hub_memberships": 129,
+     "ov_modularity": 0.2126844662182957
+    },
+    {
+     "seed": 48,
+     "k": 296,
+     "debris_pct": 17.22972972972973,
+     "overlap_pct": 7.69010863350486,
+     "hub_memberships": 118,
+     "ov_modularity": 0.21601713961724256
+    },
+    {
+     "seed": 49,
+     "k": 277,
+     "debris_pct": 17.328519855595665,
+     "overlap_pct": 7.361349342481419,
+     "hub_memberships": 123,
+     "ov_modularity": 0.2169123105222912
+    },
+    {
+     "seed": 50,
+     "k": 286,
+     "debris_pct": 17.132867132867133,
+     "overlap_pct": 6.084429197636744,
+     "hub_memberships": 120,
+     "ov_modularity": 0.22399076878508994
+    },
+    {
+     "seed": 51,
+     "k": 290,
+     "debris_pct": 17.586206896551722,
+     "overlap_pct": 6.970649895178196,
+     "hub_memberships": 111,
+     "ov_modularity": 0.21917738414943833
+    },
+    {
+     "seed": 52,
+     "k": 296,
+     "debris_pct": 18.243243243243242,
+     "overlap_pct": 9.724604535925291,
+     "hub_memberships": 136,
+     "ov_modularity": 0.21539887287508216
+    },
+    {
+     "seed": 53,
+     "k": 308,
+     "debris_pct": 16.883116883116884,
+     "overlap_pct": 8.028397179340576,
+     "hub_memberships": 125,
+     "ov_modularity": 0.2205151484605279
+    },
+    {
+     "seed": 54,
+     "k": 294,
+     "debris_pct": 17.006802721088434,
+     "overlap_pct": 8.647798742138365,
+     "hub_memberships": 129,
+     "ov_modularity": 0.2150743568771539
+    },
+    {
+     "seed": 55,
+     "k": 305,
+     "debris_pct": 16.065573770491802,
+     "overlap_pct": 6.460834762721555,
+     "hub_memberships": 121,
+     "ov_modularity": 0.22555208421598788
+    },
+    {
+     "seed": 56,
+     "k": 307,
+     "debris_pct": 16.612377850162865,
+     "overlap_pct": 8.59538784067086,
+     "hub_memberships": 128,
+     "ov_modularity": 0.22254607238846924
+    },
+    {
+     "seed": 57,
+     "k": 290,
+     "debris_pct": 17.24137931034483,
+     "overlap_pct": 7.947398513436249,
+     "hub_memberships": 131,
+     "ov_modularity": 0.22121126506774005
+    },
+    {
+     "seed": 58,
+     "k": 291,
+     "debris_pct": 17.18213058419244,
+     "overlap_pct": 9.586430341147324,
+     "hub_memberships": 122,
+     "ov_modularity": 0.21237480444571558
+    },
+    {
+     "seed": 59,
+     "k": 305,
+     "debris_pct": 17.37704918032787,
+     "overlap_pct": 7.742519534972366,
+     "hub_memberships": 135,
+     "ov_modularity": 0.21973275201785256
+    },
+    {
+     "seed": 60,
+     "k": 292,
+     "debris_pct": 16.78082191780822,
+     "overlap_pct": 7.156470364017534,
+     "hub_memberships": 118,
+     "ov_modularity": 0.22262215729682217
+    },
+    {
+     "seed": 61,
+     "k": 298,
+     "debris_pct": 17.78523489932886,
+     "overlap_pct": 7.732990280160092,
+     "hub_memberships": 132,
+     "ov_modularity": 0.22302404002808446
+    }
+   ]
+  },
+  {
+   "arm": "top-5 hubs removed",
+   "rule": 6,
+   "n_seeds": 20,
+   "k": 296.55,
+   "debris_pct": 16.180476878026578,
+   "overlap_pct": 7.921491704873091,
+   "hub_memberships": 1.1,
+   "ov_modularity": 0.2266698392256392,
+   "stability_omega": 0.5110965995010961,
+   "stability_omega_boot_low": 0.5029138160338128,
+   "stability_omega_boot_high": 0.5190159295350438,
+   "stability_onmi_max": 0.37319139594227474,
+   "stability_onmi_max_boot_low": 0.36502391510539195,
+   "stability_onmi_max_boot_high": 0.3817325176076692,
+   "stability_omega_estimated": false,
+   "versus_baseline": {
+    "omega": {
+     "difference": -0.01458246583429934,
+     "low": -0.025625279634718612,
+     "high": -0.0030858847379843235,
+     "share_positive": 0.0088
+    },
+    "onmi_max": {
+     "difference": 0.016429146324580035,
+     "low": 0.005076066524525524,
+     "high": 0.027503092307523125,
+     "share_positive": 0.998
+    },
+    "k": {
+     "difference": -0.7,
+     "low": -5.9,
+     "high": 4.55,
+     "share_positive": 0.3948
+    },
+    "debris_pct": {
+     "difference": 0.10891554817115515,
+     "low": -0.3409595009751013,
+     "high": 0.5403823877094929,
+     "share_positive": 0.6854
+    },
+    "overlap_pct": {
+     "difference": 0.3306037457842958,
+     "low": -0.2026184791407058,
+     "high": 0.9466217640505586,
+     "share_positive": 0.8782
+    },
+    "ov_modularity": {
+     "difference": 0.008131260603668321,
+     "low": 0.005376705395541875,
+     "high": 0.010868973643333635,
+     "share_positive": 1.0
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 42,
+     "k": 310,
+     "debris_pct": 16.129032258064516,
+     "overlap_pct": 7.831923240535048,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2238818993166824
+    },
+    {
+     "seed": 43,
+     "k": 284,
+     "debris_pct": 17.253521126760564,
+     "overlap_pct": 8.077704778560287,
+     "hub_memberships": 2,
+     "ov_modularity": 0.2259089724265449
+    },
+    {
+     "seed": 44,
+     "k": 314,
+     "debris_pct": 15.286624203821656,
+     "overlap_pct": 10.686770336058988,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21165665057822677
+    },
+    {
+     "seed": 45,
+     "k": 288,
+     "debris_pct": 16.319444444444446,
+     "overlap_pct": 8.74887744009075,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22911026200959805
+    },
+    {
+     "seed": 46,
+     "k": 302,
+     "debris_pct": 15.562913907284766,
+     "overlap_pct": 7.6475870870161184,
+     "hub_memberships": 1,
+     "ov_modularity": 0.24096992552293953
+    },
+    {
+     "seed": 47,
+     "k": 291,
+     "debris_pct": 15.463917525773196,
+     "overlap_pct": 7.661766791132958,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2281830686081602
+    },
+    {
+     "seed": 48,
+     "k": 309,
+     "debris_pct": 16.181229773462782,
+     "overlap_pct": 8.408564541286571,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22604070156381875
+    },
+    {
+     "seed": 49,
+     "k": 307,
+     "debris_pct": 15.960912052117262,
+     "overlap_pct": 7.104031762537222,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2288538567078528
+    },
+    {
+     "seed": 50,
+     "k": 286,
+     "debris_pct": 17.132867132867133,
+     "overlap_pct": 6.673914070993052,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2326722821808296
+    },
+    {
+     "seed": 51,
+     "k": 305,
+     "debris_pct": 15.737704918032788,
+     "overlap_pct": 7.983173417781349,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22885722269395836
+    },
+    {
+     "seed": 52,
+     "k": 291,
+     "debris_pct": 16.49484536082474,
+     "overlap_pct": 7.836649808573995,
+     "hub_memberships": 2,
+     "ov_modularity": 0.22216338598424434
+    },
+    {
+     "seed": 53,
+     "k": 305,
+     "debris_pct": 15.737704918032788,
+     "overlap_pct": 9.235713948102282,
+     "hub_memberships": 1,
+     "ov_modularity": 0.21707830092048136
+    },
+    {
+     "seed": 54,
+     "k": 292,
+     "debris_pct": 16.095890410958905,
+     "overlap_pct": 7.274188211939311,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22663362306206872
+    },
+    {
+     "seed": 55,
+     "k": 294,
+     "debris_pct": 16.666666666666664,
+     "overlap_pct": 7.113484898615116,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2246570378639656
+    },
+    {
+     "seed": 56,
+     "k": 293,
+     "debris_pct": 16.38225255972696,
+     "overlap_pct": 7.638133950938224,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2316512377373848
+    },
+    {
+     "seed": 57,
+     "k": 288,
+     "debris_pct": 16.666666666666664,
+     "overlap_pct": 7.84137637661294,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2300444230400746
+    },
+    {
+     "seed": 58,
+     "k": 294,
+     "debris_pct": 16.666666666666664,
+     "overlap_pct": 7.359266436640355,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22766689323391798
+    },
+    {
+     "seed": 59,
+     "k": 288,
+     "debris_pct": 16.319444444444446,
+     "overlap_pct": 8.124970458949758,
+     "hub_memberships": 1,
+     "ov_modularity": 0.22223169081761812
+    },
+    {
+     "seed": 60,
+     "k": 302,
+     "debris_pct": 15.2317880794702,
+     "overlap_pct": 7.288367916056152,
+     "hub_memberships": 1,
+     "ov_modularity": 0.2242329333715548
+    },
+    {
+     "seed": 61,
+     "k": 288,
+     "debris_pct": 16.319444444444446,
+     "overlap_pct": 7.893368625041357,
+     "hub_memberships": 1,
+     "ov_modularity": 0.23090241687286284
+    }
+   ]
+  }
+ ],
+ "merged_from": [
+  "runs/c6/enron_hub_conditioning_r10h10_rule1.json",
+  "runs/c6/enron_hub_conditioning_r10h10_rule2.json",
+  "runs/c6/enron_hub_conditioning_r10h10_rule3.json",
+  "runs/c6/enron_hub_conditioning_r10h10_rule4.json",
+  "runs/c6/enron_hub_conditioning_r10h10_rule5.json",
+  "runs/c6/enron_hub_conditioning_r10h10_rule6.json"
+ ]
+}

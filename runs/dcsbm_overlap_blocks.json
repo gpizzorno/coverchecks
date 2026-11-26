@@ -1,0 +1,3690 @@
+{
+ "campaign": "C32",
+ "mu_max": 0.4,
+ "readings": {
+  "default": "the form with the shorter description",
+  "matched": "the form with the higher mean Omega"
+ },
+ "records": [
+  {
+   "stem": "lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 21,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 22,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 31.2,
+     "share_in_own_groups": 0.92,
+     "gt_omega": 0.7715149470129055
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 27.6,
+     "share_in_own_groups": 0.83,
+     "gt_omega": 0.7870878040450077
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 26,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 49.2,
+     "share_in_own_groups": 0.9213333333333332,
+     "gt_omega": 0.45547122371492205
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 37.0,
+     "share_in_own_groups": 0.638,
+     "gt_omega": 0.5283007759947491
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 59.6,
+     "share_in_own_groups": 0.7363999999999999,
+     "gt_omega": 0.3176274778839646
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 30.6,
+     "share_in_own_groups": 0.2572,
+     "gt_omega": 0.5059747279610242
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 21,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9953515950655607
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9971374422159343
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 22,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 28.4,
+     "share_in_own_groups": 0.89,
+     "gt_omega": 0.7803977574823662
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 26.6,
+     "share_in_own_groups": 0.758,
+     "gt_omega": 0.796803831351941
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 26,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 45.6,
+     "share_in_own_groups": 0.81,
+     "gt_omega": 0.47444196261806865
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 40.0,
+     "share_in_own_groups": 0.6646666666666667,
+     "gt_omega": 0.5159003166845071
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 46.2,
+     "share_in_own_groups": 0.3664,
+     "gt_omega": 0.4033380537998685
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 31.0,
+     "share_in_own_groups": 0.216,
+     "gt_omega": 0.5044910728262494
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 21,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9942351458762477
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9994574395328829
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 22,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.6,
+     "share_in_own_groups": 0.43200000000000005,
+     "gt_omega": 0.8242824671983418
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 24.6,
+     "share_in_own_groups": 0.424,
+     "gt_omega": 0.8296140232228268
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 26,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 36.2,
+     "share_in_own_groups": 0.3253333333333333,
+     "gt_omega": 0.5529160842793026
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.0,
+     "share_in_own_groups": 0.25866666666666666,
+     "gt_omega": 0.5773816688713781
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 33.0,
+     "share_in_own_groups": 0.214,
+     "gt_omega": 0.5105754368815839
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 27.6,
+     "share_in_own_groups": 0.13319999999999999,
+     "gt_omega": 0.5337390288371895
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 21,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9948250245341311
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9948250245341311
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 22,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 23.2,
+     "share_in_own_groups": 0.092,
+     "gt_omega": 0.8560665213152895
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 22.8,
+     "share_in_own_groups": 0.086,
+     "gt_omega": 0.8639460493657616
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 26,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 26.2,
+     "share_in_own_groups": 0.04133333333333333,
+     "gt_omega": 0.6662504969816265
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 25.4,
+     "share_in_own_groups": 0.013333333333333334,
+     "gt_omega": 0.6705710348030782
+    }
+   }
+  },
+  {
+   "stem": "lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 23.2,
+     "share_in_own_groups": 0.0308,
+     "gt_omega": 0.592370563717058
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.8,
+     "share_in_own_groups": 0.0144,
+     "gt_omega": 0.6010366888351111
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 19,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.2,
+     "share_in_own_groups": 0.868,
+     "gt_omega": 0.7910405262187866
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 25.8,
+     "share_in_own_groups": 0.87,
+     "gt_omega": 0.7919131132981172
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 22,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 40.6,
+     "share_in_own_groups": 0.9206666666666666,
+     "gt_omega": 0.4642327135832529
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 37.4,
+     "share_in_own_groups": 0.8679999999999999,
+     "gt_omega": 0.4797701122605604
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 25,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 52.6,
+     "share_in_own_groups": 0.8468,
+     "gt_omega": 0.27707738463589715
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 38.2,
+     "share_in_own_groups": 0.506,
+     "gt_omega": 0.3850188808478694
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 19,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 26.2,
+     "share_in_own_groups": 0.604,
+     "gt_omega": 0.7968207184705223
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 24.2,
+     "share_in_own_groups": 0.5760000000000001,
+     "gt_omega": 0.8105920100837845
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 22,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 37.4,
+     "share_in_own_groups": 0.644,
+     "gt_omega": 0.48364194627456963
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 37.2,
+     "share_in_own_groups": 0.5953333333333333,
+     "gt_omega": 0.48770100361589064
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 25,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 48.2,
+     "share_in_own_groups": 0.5256000000000001,
+     "gt_omega": 0.3086653049123448
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 37.0,
+     "share_in_own_groups": 0.3348,
+     "gt_omega": 0.39352108357024757
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 19,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.4,
+     "share_in_own_groups": 0.746,
+     "gt_omega": 0.8021161910839962
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 22.4,
+     "share_in_own_groups": 0.516,
+     "gt_omega": 0.8306862703817328
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 22,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 34.8,
+     "share_in_own_groups": 0.6866666666666666,
+     "gt_omega": 0.5020889978546415
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.0,
+     "share_in_own_groups": 0.59,
+     "gt_omega": 0.527695428606816
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 25,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 41.4,
+     "share_in_own_groups": 0.282,
+     "gt_omega": 0.3795852019453912
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 32.2,
+     "share_in_own_groups": 0.1832,
+     "gt_omega": 0.4471649494546872
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 19,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.8,
+     "share_in_own_groups": 0.07400000000000001,
+     "gt_omega": 0.871023845397976
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.8,
+     "share_in_own_groups": 0.07400000000000001,
+     "gt_omega": 0.871023845397976
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 22,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 26.4,
+     "share_in_own_groups": 0.094,
+     "gt_omega": 0.6326477859904918
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 24.0,
+     "share_in_own_groups": 0.064,
+     "gt_omega": 0.6674236027580103
+    }
+   }
+  },
+  {
+   "stem": "r01_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 25,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.6,
+     "share_in_own_groups": 0.0,
+     "gt_omega": 0.5901373098315819
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.4,
+     "share_in_own_groups": 0.0,
+     "gt_omega": 0.5943052557314588
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 20,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9962883532289364
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9962883532289364
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.2,
+     "share_in_own_groups": 0.852,
+     "gt_omega": 0.7912300067867439
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 27.0,
+     "share_in_own_groups": 0.8079999999999999,
+     "gt_omega": 0.795289481956609
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 24,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 42.6,
+     "share_in_own_groups": 0.8586666666666667,
+     "gt_omega": 0.4823788512849413
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 38.6,
+     "share_in_own_groups": 0.8,
+     "gt_omega": 0.5065496447336109
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 61.4,
+     "share_in_own_groups": 0.8332,
+     "gt_omega": 0.25487062408518096
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 38.2,
+     "share_in_own_groups": 0.3944,
+     "gt_omega": 0.4105762530014346
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 20,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.6,
+     "share_in_own_groups": 0.604,
+     "gt_omega": 0.7949433974565532
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 27.2,
+     "share_in_own_groups": 0.628,
+     "gt_omega": 0.7964807803492946
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 24,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 42.4,
+     "share_in_own_groups": 0.6486666666666666,
+     "gt_omega": 0.4926780372846607
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 38.4,
+     "share_in_own_groups": 0.598,
+     "gt_omega": 0.5103992888004083
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 52.2,
+     "share_in_own_groups": 0.4844,
+     "gt_omega": 0.31949801187029553
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 40.4,
+     "share_in_own_groups": 0.2524,
+     "gt_omega": 0.3932294592136223
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 20,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.6,
+     "share_in_own_groups": 0.606,
+     "gt_omega": 0.8131764711228154
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 25.6,
+     "share_in_own_groups": 0.498,
+     "gt_omega": 0.8154806544203558
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 24,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 34.4,
+     "share_in_own_groups": 0.3566666666666667,
+     "gt_omega": 0.5523016817563917
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.6,
+     "share_in_own_groups": 0.38333333333333336,
+     "gt_omega": 0.5558196703746584
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 46.4,
+     "share_in_own_groups": 0.35,
+     "gt_omega": 0.35524855344752226
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.2,
+     "share_in_own_groups": 0.1628,
+     "gt_omega": 0.4527471603664406
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 20,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9992682937060454
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9992682937060454
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 23.4,
+     "share_in_own_groups": 0.244,
+     "gt_omega": 0.8380073922963334
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 21.8,
+     "share_in_own_groups": 0.152,
+     "gt_omega": 0.8599467036839801
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 24,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.6,
+     "share_in_own_groups": 0.05466666666666666,
+     "gt_omega": 0.6458560908884572
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 25.8,
+     "share_in_own_groups": 0.06866666666666667,
+     "gt_omega": 0.6703688049135261
+    }
+   }
+  },
+  {
+   "stem": "r02_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.0,
+     "share_in_own_groups": 0.0132,
+     "gt_omega": 0.5335973851116181
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 23.0,
+     "share_in_own_groups": 0.016399999999999998,
+     "gt_omega": 0.5560998224648663
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 21,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 23,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 29.6,
+     "share_in_own_groups": 0.81,
+     "gt_omega": 0.7834386534275113
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 28.8,
+     "share_in_own_groups": 0.7759999999999999,
+     "gt_omega": 0.7875929478068076
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 27,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 49.8,
+     "share_in_own_groups": 0.8673333333333333,
+     "gt_omega": 0.46972031088161065
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 39.6,
+     "share_in_own_groups": 0.662,
+     "gt_omega": 0.5269797867539907
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 59.0,
+     "share_in_own_groups": 0.81,
+     "gt_omega": 0.3017794782099305
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 31.6,
+     "share_in_own_groups": 0.3504,
+     "gt_omega": 0.48509351162846437
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 21,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 23,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 29.4,
+     "share_in_own_groups": 0.792,
+     "gt_omega": 0.7837127524620482
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 27.6,
+     "share_in_own_groups": 0.726,
+     "gt_omega": 0.7942464822893122
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 27,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 42.2,
+     "share_in_own_groups": 0.6266666666666667,
+     "gt_omega": 0.5190481233539705
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 38.6,
+     "share_in_own_groups": 0.5760000000000001,
+     "gt_omega": 0.5382289847203607
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 52.2,
+     "share_in_own_groups": 0.5568,
+     "gt_omega": 0.35551481472816265
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.0,
+     "share_in_own_groups": 0.2292,
+     "gt_omega": 0.48323728442929365
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 21,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 23,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 26.8,
+     "share_in_own_groups": 0.654,
+     "gt_omega": 0.8023887345439084
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 26.4,
+     "share_in_own_groups": 0.426,
+     "gt_omega": 0.812563059354767
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 27,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 36.4,
+     "share_in_own_groups": 0.33866666666666667,
+     "gt_omega": 0.5659965942075689
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.8,
+     "share_in_own_groups": 0.3526666666666667,
+     "gt_omega": 0.5829616857692678
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 30.0,
+     "share_in_own_groups": 0.1544,
+     "gt_omega": 0.5221781674349055
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 30.0,
+     "share_in_own_groups": 0.1544,
+     "gt_omega": 0.5221781674349055
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 21,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 23,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.2,
+     "share_in_own_groups": 0.16,
+     "gt_omega": 0.8322485115009244
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 25.2,
+     "share_in_own_groups": 0.266,
+     "gt_omega": 0.8328964451220863
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 27,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 29.0,
+     "share_in_own_groups": 0.052,
+     "gt_omega": 0.6568519540686226
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 29.0,
+     "share_in_own_groups": 0.052,
+     "gt_omega": 0.6568519540686226
+    }
+   }
+  },
+  {
+   "stem": "r03_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": 0.032,
+     "gt_omega": 0.6112546399818684
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": 0.0088,
+     "gt_omega": 0.6179634189409682
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 16,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 16.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 16.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.2,
+     "share_in_own_groups": 0.958,
+     "gt_omega": 0.7757922501679436
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 25.8,
+     "share_in_own_groups": 0.95,
+     "gt_omega": 0.7775201057121122
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 43.0,
+     "share_in_own_groups": 0.9093333333333333,
+     "gt_omega": 0.4617284376407976
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 38.4,
+     "share_in_own_groups": 0.8273333333333333,
+     "gt_omega": 0.4900235760427594
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 56.8,
+     "share_in_own_groups": 0.7732,
+     "gt_omega": 0.28195818824062613
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 34.8,
+     "share_in_own_groups": 0.3504,
+     "gt_omega": 0.4273574208616841
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 16,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 16.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 16.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.8,
+     "share_in_own_groups": 0.7979999999999999,
+     "gt_omega": 0.7932611082239227
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.8,
+     "share_in_own_groups": 0.7979999999999999,
+     "gt_omega": 0.7932611082239227
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 39.4,
+     "share_in_own_groups": 0.7833333333333333,
+     "gt_omega": 0.4827229216805128
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 39.4,
+     "share_in_own_groups": 0.7833333333333333,
+     "gt_omega": 0.4827229216805128
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 52.4,
+     "share_in_own_groups": 0.5864,
+     "gt_omega": 0.3128851696704119
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.8,
+     "share_in_own_groups": 0.1784,
+     "gt_omega": 0.44917567376362466
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 16,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 16.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9960334471833011
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 16.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9960334471833011
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.4,
+     "share_in_own_groups": 0.384,
+     "gt_omega": 0.8338463821688619
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.4,
+     "share_in_own_groups": 0.384,
+     "gt_omega": 0.8338463821688619
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 35.0,
+     "share_in_own_groups": 0.338,
+     "gt_omega": 0.5153057755584272
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 34.0,
+     "share_in_own_groups": 0.24933333333333332,
+     "gt_omega": 0.5246207671549918
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 37.6,
+     "share_in_own_groups": 0.2464,
+     "gt_omega": 0.4177264790557583
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 31.8,
+     "share_in_own_groups": 0.2016,
+     "gt_omega": 0.4657479124230025
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 16,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 16.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 16.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.6,
+     "share_in_own_groups": 0.248,
+     "gt_omega": 0.8490412436853548
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.2,
+     "share_in_own_groups": 0.138,
+     "gt_omega": 0.8538507239832056
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 26.8,
+     "share_in_own_groups": 0.17,
+     "gt_omega": 0.6256819549118692
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 26.4,
+     "share_in_own_groups": 0.17400000000000002,
+     "gt_omega": 0.632403364468086
+    }
+   }
+  },
+  {
+   "stem": "r04_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.0,
+     "share_in_own_groups": 0.0076,
+     "gt_omega": 0.5487343882802277
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 21.4,
+     "share_in_own_groups": 0.0,
+     "gt_omega": 0.5726102381223372
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.8,
+     "share_in_own_groups": 0.9520000000000001,
+     "gt_omega": 0.7734261798340073
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.8,
+     "share_in_own_groups": 0.9520000000000001,
+     "gt_omega": 0.7734261798340073
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 45.2,
+     "share_in_own_groups": 0.9406666666666667,
+     "gt_omega": 0.44955060127117064
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 39.4,
+     "share_in_own_groups": 0.8753333333333334,
+     "gt_omega": 0.4749108676239501
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 57.0,
+     "share_in_own_groups": 0.8656,
+     "gt_omega": 0.27959582147173173
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 36.6,
+     "share_in_own_groups": 0.422,
+     "gt_omega": 0.4121829923337458
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.6,
+     "share_in_own_groups": 0.902,
+     "gt_omega": 0.7790700905028194
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 24.0,
+     "share_in_own_groups": 0.8320000000000001,
+     "gt_omega": 0.787440429219147
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 41.4,
+     "share_in_own_groups": 0.7293333333333334,
+     "gt_omega": 0.4679670122782957
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 37.0,
+     "share_in_own_groups": 0.6766666666666666,
+     "gt_omega": 0.4956865131714737
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 52.8,
+     "share_in_own_groups": 0.6476000000000001,
+     "gt_omega": 0.3045802541896454
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 38.0,
+     "share_in_own_groups": 0.30119999999999997,
+     "gt_omega": 0.41019303435932286
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.996656851177973
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.996656851177973
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 22.6,
+     "share_in_own_groups": 0.716,
+     "gt_omega": 0.7998844478747286
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 21.6,
+     "share_in_own_groups": 0.62,
+     "gt_omega": 0.8120883352298207
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 35.8,
+     "share_in_own_groups": 0.628,
+     "gt_omega": 0.5025761461705863
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.6,
+     "share_in_own_groups": 0.4533333333333333,
+     "gt_omega": 0.531494589880839
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 45.8,
+     "share_in_own_groups": 0.4568,
+     "gt_omega": 0.3604161156073588
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.8,
+     "share_in_own_groups": 0.1492,
+     "gt_omega": 0.44807145454685626
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9989956863999228
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9989956863999228
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.2,
+     "share_in_own_groups": 0.39399999999999996,
+     "gt_omega": 0.832939340622536
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.2,
+     "share_in_own_groups": 0.39399999999999996,
+     "gt_omega": 0.832939340622536
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 30.0,
+     "share_in_own_groups": 0.13333333333333333,
+     "gt_omega": 0.5902194022292505
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 25.4,
+     "share_in_own_groups": 0.06,
+     "gt_omega": 0.6395113832474241
+    }
+   }
+  },
+  {
+   "stem": "r05_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 27,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.0,
+     "share_in_own_groups": 0.0108,
+     "gt_omega": 0.5353703849824158
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 20.8,
+     "share_in_own_groups": 0.0,
+     "gt_omega": 0.5520184039865632
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.0,
+     "share_in_own_groups": 0.894,
+     "gt_omega": 0.7642783994502416
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.0,
+     "share_in_own_groups": 0.894,
+     "gt_omega": 0.7642783994502416
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 41.0,
+     "share_in_own_groups": 0.8613333333333333,
+     "gt_omega": 0.45344001513236554
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 35.8,
+     "share_in_own_groups": 0.8493333333333334,
+     "gt_omega": 0.4715488675775106
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 26,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 53.2,
+     "share_in_own_groups": 0.8872000000000001,
+     "gt_omega": 0.2673494484813094
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.8,
+     "share_in_own_groups": 0.5028,
+     "gt_omega": 0.390111543497636
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.2,
+     "share_in_own_groups": 0.6759999999999999,
+     "gt_omega": 0.7604073960252301
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 26.2,
+     "share_in_own_groups": 0.75,
+     "gt_omega": 0.7671621469442454
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 37.4,
+     "share_in_own_groups": 0.724,
+     "gt_omega": 0.46698379064921614
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 36.6,
+     "share_in_own_groups": 0.6880000000000001,
+     "gt_omega": 0.47679207111913424
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 26,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 47.2,
+     "share_in_own_groups": 0.5052,
+     "gt_omega": 0.3145580591542082
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 31.8,
+     "share_in_own_groups": 0.1524,
+     "gt_omega": 0.4198883954038747
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9956623676128243
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.8,
+     "share_in_own_groups": 0.758,
+     "gt_omega": 0.7720731019648677
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.8,
+     "share_in_own_groups": 0.758,
+     "gt_omega": 0.7720731019648677
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 31.6,
+     "share_in_own_groups": 0.33133333333333337,
+     "gt_omega": 0.5267411389524751
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 31.6,
+     "share_in_own_groups": 0.33133333333333337,
+     "gt_omega": 0.5267411389524751
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 26,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 38.4,
+     "share_in_own_groups": 0.384,
+     "gt_omega": 0.3779486410074392
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 27.6,
+     "share_in_own_groups": 0.1728,
+     "gt_omega": 0.4758498083714019
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.0,
+     "share_in_own_groups": 0.358,
+     "gt_omega": 0.8048452009084393
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 23.8,
+     "share_in_own_groups": 0.406,
+     "gt_omega": 0.8156308954913044
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 23,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.2,
+     "share_in_own_groups": 0.05866666666666667,
+     "gt_omega": 0.6488259415645449
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 23.8,
+     "share_in_own_groups": 0.10133333333333333,
+     "gt_omega": 0.6511508474661009
+    }
+   }
+  },
+  {
+   "stem": "r06_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 26,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": 0.0064,
+     "gt_omega": 0.5478149381653801
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.8,
+     "share_in_own_groups": 0.0108,
+     "gt_omega": 0.5517058427477215
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.0,
+     "share_in_own_groups": 0.9259999999999999,
+     "gt_omega": 0.7745304943583068
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 24.8,
+     "share_in_own_groups": 0.9159999999999999,
+     "gt_omega": 0.7783887872246471
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 21,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 37.0,
+     "share_in_own_groups": 0.8913333333333333,
+     "gt_omega": 0.462590697481876
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 37.0,
+     "share_in_own_groups": 0.8913333333333333,
+     "gt_omega": 0.462590697481876
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 23,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 48.2,
+     "share_in_own_groups": 0.6864,
+     "gt_omega": 0.29612644512760256
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 32.6,
+     "share_in_own_groups": 0.4588,
+     "gt_omega": 0.42313804757424817
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.0,
+     "share_in_own_groups": 0.866,
+     "gt_omega": 0.7842277181852445
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 23.8,
+     "share_in_own_groups": 0.7859999999999999,
+     "gt_omega": 0.7900266571473338
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 21,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 37.2,
+     "share_in_own_groups": 0.7333333333333333,
+     "gt_omega": 0.46006276255935263
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 34.6,
+     "share_in_own_groups": 0.6853333333333333,
+     "gt_omega": 0.48143774370251763
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 23,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 39.8,
+     "share_in_own_groups": 0.5572,
+     "gt_omega": 0.3544975351411832
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 35.4,
+     "share_in_own_groups": 0.5076,
+     "gt_omega": 0.3962439211437036
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.995342357334572
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.995342357334572
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 23.0,
+     "share_in_own_groups": 0.71,
+     "gt_omega": 0.7936393991269627
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 22.0,
+     "share_in_own_groups": 0.616,
+     "gt_omega": 0.7988581374661967
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 21,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 32.2,
+     "share_in_own_groups": 0.5226666666666667,
+     "gt_omega": 0.5094828919458454
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 32.2,
+     "share_in_own_groups": 0.5226666666666667,
+     "gt_omega": 0.5094828919458454
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 23,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 35.8,
+     "share_in_own_groups": 0.304,
+     "gt_omega": 0.40280288497488054
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 30.6,
+     "share_in_own_groups": 0.1708,
+     "gt_omega": 0.43895800741571217
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 17,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 17.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.9940850598134702
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 17.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 18,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.0,
+     "share_in_own_groups": 0.316,
+     "gt_omega": 0.8354681810026768
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 20.0,
+     "share_in_own_groups": 0.316,
+     "gt_omega": 0.8354681810026768
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 21,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.6,
+     "share_in_own_groups": 0.06066666666666667,
+     "gt_omega": 0.6168282660545866
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 23.6,
+     "share_in_own_groups": 0.056,
+     "gt_omega": 0.6388713985538494
+    }
+   }
+  },
+  {
+   "stem": "r07_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 23,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.6,
+     "share_in_own_groups": 0.08159999999999999,
+     "gt_omega": 0.5832713803088238
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.6,
+     "share_in_own_groups": 0.08159999999999999,
+     "gt_omega": 0.5832713803088238
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 29.6,
+     "share_in_own_groups": 0.9840000000000001,
+     "gt_omega": 0.7494214566227209
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 28.2,
+     "share_in_own_groups": 0.958,
+     "gt_omega": 0.7536608831295942
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 26,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 45.0,
+     "share_in_own_groups": 0.856,
+     "gt_omega": 0.46151279389391214
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 39.0,
+     "share_in_own_groups": 0.7080000000000001,
+     "gt_omega": 0.4917041386001787
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 58.6,
+     "share_in_own_groups": 0.8448,
+     "gt_omega": 0.28330497120751147
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 33.4,
+     "share_in_own_groups": 0.30119999999999997,
+     "gt_omega": 0.45772066246883386
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.4,
+     "share_in_own_groups": 0.7440000000000001,
+     "gt_omega": 0.7661521186243573
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.4,
+     "share_in_own_groups": 0.7440000000000001,
+     "gt_omega": 0.7661521186243573
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 26,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 38.2,
+     "share_in_own_groups": 0.5106666666666666,
+     "gt_omega": 0.50084017780214
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 37.4,
+     "share_in_own_groups": 0.5006666666666666,
+     "gt_omega": 0.5157350539156108
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 49.2,
+     "share_in_own_groups": 0.462,
+     "gt_omega": 0.3510946460064285
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 29.2,
+     "share_in_own_groups": 0.1352,
+     "gt_omega": 0.4961106738014676
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.4,
+     "share_in_own_groups": 0.682,
+     "gt_omega": 0.7878061407950312
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.4,
+     "share_in_own_groups": 0.682,
+     "gt_omega": 0.7878061407950312
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 26,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 33.2,
+     "share_in_own_groups": 0.3233333333333333,
+     "gt_omega": 0.5574015287265837
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 32.6,
+     "share_in_own_groups": 0.19933333333333333,
+     "gt_omega": 0.5614068428916328
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 37.0,
+     "share_in_own_groups": 0.18919999999999998,
+     "gt_omega": 0.44122225167494483
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 27.6,
+     "share_in_own_groups": 0.0844,
+     "gt_omega": 0.5143723392997716
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.8,
+     "share_in_own_groups": 0.14800000000000002,
+     "gt_omega": 0.8420890210881933
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 21.8,
+     "share_in_own_groups": 0.14800000000000002,
+     "gt_omega": 0.8420890210881933
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 26,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.0,
+     "share_in_own_groups": 0.06733333333333333,
+     "gt_omega": 0.6392199593468367
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 26.6,
+     "share_in_own_groups": 0.07333333333333333,
+     "gt_omega": 0.6564963346458769
+    }
+   }
+  },
+  {
+   "stem": "r08_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 30,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 23.4,
+     "share_in_own_groups": 0.0436,
+     "gt_omega": 0.5632847825214947
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 20.2,
+     "share_in_own_groups": 0.012,
+     "gt_omega": 0.5834482307643892
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu10_on0_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu10_on100_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.6,
+     "share_in_own_groups": 0.87,
+     "gt_omega": 0.7826200714836913
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 25.6,
+     "share_in_own_groups": 0.752,
+     "gt_omega": 0.8001121417332804
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu10_on300_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 24,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 44.2,
+     "share_in_own_groups": 0.9186666666666667,
+     "gt_omega": 0.457049172849596
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 39.2,
+     "share_in_own_groups": 0.8453333333333333,
+     "gt_omega": 0.4785342831188192
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu10_on500_om2",
+   "mu": 0.1,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 28,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 54.2,
+     "share_in_own_groups": 0.8008,
+     "gt_omega": 0.30653662546418586
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 29.6,
+     "share_in_own_groups": 0.24280000000000002,
+     "gt_omega": 0.5259309341421268
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu20_on0_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.998168099712268
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.2,
+     "share_in_own_groups": null,
+     "gt_omega": 0.998168099712268
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu20_on100_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 25.2,
+     "share_in_own_groups": 0.696,
+     "gt_omega": 0.8041077442945104
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 24.8,
+     "share_in_own_groups": 0.648,
+     "gt_omega": 0.8113771523141748
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu20_on300_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 24,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 39.0,
+     "share_in_own_groups": 0.5846666666666667,
+     "gt_omega": 0.4912075521118565
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 37.4,
+     "share_in_own_groups": 0.59,
+     "gt_omega": 0.49543457860736095
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu20_on500_om2",
+   "mu": 0.2,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 28,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 46.6,
+     "share_in_own_groups": 0.4692,
+     "gt_omega": 0.3731349046279832
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 28.6,
+     "share_in_own_groups": 0.142,
+     "gt_omega": 0.5357418768842791
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu30_on0_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu30_on100_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.2,
+     "share_in_own_groups": 0.308,
+     "gt_omega": 0.814140924975346
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 23.8,
+     "share_in_own_groups": 0.33799999999999997,
+     "gt_omega": 0.8183905042964753
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu30_on300_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 24,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 36.0,
+     "share_in_own_groups": 0.574,
+     "gt_omega": 0.5190592843190064
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 32.8,
+     "share_in_own_groups": 0.39199999999999996,
+     "gt_omega": 0.5471640088648579
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu30_on500_om2",
+   "mu": 0.3,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 28,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 39.2,
+     "share_in_own_groups": 0.2652,
+     "gt_omega": 0.47107620551443513
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 27.4,
+     "share_in_own_groups": 0.0876,
+     "gt_omega": 0.5437443499685239
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu40_on0_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 0.0,
+   "planted_k": 19,
+   "overlapping_nodes": 0,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 19.0,
+     "share_in_own_groups": null,
+     "gt_omega": 1.0
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu40_on100_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 10.0,
+   "planted_k": 21,
+   "overlapping_nodes": 100,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 22.4,
+     "share_in_own_groups": 0.0,
+     "gt_omega": 0.8408043205718231
+    },
+    "matched": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 22.4,
+     "share_in_own_groups": 0.0,
+     "gt_omega": 0.8408043205718231
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu40_on300_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 30.0,
+   "planted_k": 24,
+   "overlapping_nodes": 300,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 27.4,
+     "share_in_own_groups": 0.028666666666666667,
+     "gt_omega": 0.6335304293206437
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 26.6,
+     "share_in_own_groups": 0.03266666666666667,
+     "gt_omega": 0.6386978736422829
+    }
+   }
+  },
+  {
+   "stem": "r09_lfr_mu40_on500_om2",
+   "mu": 0.4,
+   "planted_overlap_pct": 50.0,
+   "planted_k": 28,
+   "overlapping_nodes": 500,
+   "readings": {
+    "default": {
+     "model": "nested",
+     "seeds": 5,
+     "k_mean": 24.8,
+     "share_in_own_groups": 0.062,
+     "gt_omega": 0.5867037649739205
+    },
+    "matched": {
+     "model": "flat",
+     "seeds": 5,
+     "k_mean": 21.2,
+     "share_in_own_groups": 0.006,
+     "gt_omega": 0.6047764904833113
+    }
+   }
+  }
+ ]
+}
