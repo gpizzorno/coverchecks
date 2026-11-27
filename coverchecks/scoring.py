@@ -49,7 +49,7 @@ def _score_against_reference(
 ) -> dict[str, float]:
     """Score one detected cover against a ground-truth cover.
 
-    NMI is NMI_max (McDaid et al. 2011). Above :data:`coverchecks.diagnostics.OMEGA_BUDGET_GIB`,
+    NMI is NMI_max (McDaid et al. 2013). Above :data:`coverchecks.diagnostics.OMEGA_BUDGET_GIB`,
     Omega is computed exactly by :func:`~coverchecks.metrics.omega_index.omega_index_by_moments` where
     :func:`~coverchecks.diagnostics.moments_cost` allows, and beyond
     :data:`~coverchecks.diagnostics.MOMENTS_COST_LIMIT` it is estimated from
