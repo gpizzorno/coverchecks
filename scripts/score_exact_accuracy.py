@@ -24,7 +24,7 @@ from typing import Any
 from coverchecks.cover_store import cover_file, find_cover, has_covers, prefetch
 from coverchecks.datasets import load_dataset, load_ground_truth
 from coverchecks.diagnostics import MOMENTS_COST_LIMIT, load_sweep_covers, moments_cost, omega_cost_gib
-from coverchecks.metrics import omega_index, omega_index_by_moments
+from coverchecks.metrics.omega_index import omega_index, omega_index_by_moments
 
 sys.path.insert(0, str(Path(__file__).parent))
 import compare_methods as cm
@@ -118,9 +118,7 @@ def main() -> int:
         raise SystemExit(msg)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         scored = list(pool.map(score, [(str(d), c) for d, c in cells]))
-    args.out.write_text(
-        json.dumps({'method': 'coverchecks.metrics.omega_index_by_moments', 'cells': scored}, indent=1) + '\n',
-    )
+    args.out.write_text(json.dumps({'cells': scored}, indent=1) + '\n')
     moved = max(abs(c['gt_omega_mean'] - c['recorded_mean']) for c in scored) if scored else 0.0
     print(f'{len(scored)} cells scored exactly; the largest move of a cell mean is {moved:.5f}; wrote {args.out}')
     return 0

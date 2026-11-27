@@ -7,7 +7,7 @@
 The `runs/c3/` arms score stability by enumerating node pairs, which costs memory quadratic in community size.
 On eleven arms, all SLPA on the two Enron graphs, the largest communities hold up to 44,599 nodes and
 enumeration would need 27 to 352 GiB, so those runs record an estimate from two million sampled pairs instead
-(`omega_sampled_*`). `coverchecks.metrics.omega_terms_by_moments` computes the same two terms
+(`omega_sampled_*`). `coverchecks.metrics.omega_index.omega_terms_by_moments` computes the same two terms
 from each node's memberships, at a cost independent of community size, in integer arithmetic. This script
 scores every seed pair of those eleven arms that way and summarises each arm exactly as the runs summarise the
 arms they enumerate (`seed_agreement_interval`), so the merge can treat them alike.
@@ -26,7 +26,9 @@ from pathlib import Path
 from typing import Any
 
 from coverchecks.diagnostics import load_cover
-from coverchecks.metrics import _node_universe, omega_index_by_moments, seed_agreement_interval
+from coverchecks.metrics.covers import node_universe
+from coverchecks.metrics.omega_index import omega_index_by_moments
+from coverchecks.metrics.stability import seed_agreement_interval
 
 SOURCE = Path('runs/c3')
 OUT = Path('runs/c3_omega_exact.json')
@@ -68,7 +70,7 @@ def score(task: tuple[str, dict[str, Any]]) -> dict[str, Any]:
         msg = f'{name}: the covers on disk ({len(seeds)} seeds) are not the ones the row was scored on'
         raise ValueError(msg)
     # `pairwise_agreements`, the runs' exact path: the union of every cover's nodes
-    nodes = _node_universe(*covers)
+    nodes = node_universe(*covers)
     index = {seed: i for i, seed in enumerate(seeds)}
     pairs = []
     for pair in recorded:
@@ -144,7 +146,6 @@ def main() -> int:
             },
         )
     payload = {
-        'method': 'coverchecks.metrics.omega_index_by_moments',
         'arms': exact,
         'checked': {
             'arms': sum(not arm['sampled'] for arm in scored),
