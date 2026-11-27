@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build .venv-latest: the latest release of each graph library, and graph-tool, beside the pinned .venv.
+# Build `.venv-latest`, the latest release of each graph library and graph-tool, beside the pinned `.venv`.
 #
 #     sh scripts/make_latest_env.sh
 #     .venv-latest/bin/python scripts/check_public_q_ov.py --out runs/public_q_ov_latest.json

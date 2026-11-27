@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the private R library WECAN runs from, into rlib/ in the tools folder.
+# Build the private R library WECAN runs from, into `rlib/` in the tools folder.
 #
 #   bash scripts/build_wecan_rlib.sh
 #
@@ -14,7 +14,7 @@
 #   2. vendor/wecan/*.tar.gz  <- the vendored, commit-pinned copies, preferred
 #   3. GitHub at the pinned commits, as a fallback
 # See vendor/wecan/README.md for the commits and the SHA256s. CRAN dependencies install as current arm64 binaries
-# (coverchecks/methods/wecan_setup.md explains why binaries), so the library is rebuildable, not
+# (docs/wecan_setup.md explains why binaries), so the library is rebuildable, not
 # bit-reproducible; MANIFEST.json records what each build actually installed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -26,7 +26,7 @@ ALSEC_COMMIT=d13d954d2c03aa88130ded81409aac0094688000
 WECAN_SHA=7eabb9453820697892d2692a1ded878c403765dd02cfcf26a5d4b38fe2568c0a
 ALSEC_SHA=f0f2293bff8986bf43b18c391f4f84d0767670bc764ecc26c3156e2badfb4d6b
 
-command -v Rscript >/dev/null || { echo "Rscript not found; install R first (wecan_setup.md)"; exit 1; }
+command -v Rscript >/dev/null || { echo "Rscript not found; install R first (docs/wecan_setup.md)"; exit 1; }
 
 resolve() { # name, env override, pinned commit, repo, expected sha -> echoes a tarball path
   local name=$1 override=$2 commit=$3 repo=$4 sha=$5 path
@@ -56,7 +56,7 @@ tar -xzf "$WECAN_TGZ" -C "$WORK" && tar -xzf "$ALSEC_TGZ" -C "$WORK"
 WECAN_DIR=$(find "$WORK" -maxdepth 1 -type d -name "WECAN-*" | head -1)
 ALSEC_DIR=$(find "$WORK" -maxdepth 1 -type d -name "aLSEC-*" | head -1)
 
-# local modifications, applied at build time. First (wecan_setup.md §3): WECAN pins
+# local modifications, applied at build time. First (docs/wecan_setup.md, Section 3): WECAN pins
 # MASS >= 7.3-61, which CRAN cannot satisfy on R 4.2.1; relax it by one patch level.
 sed -i '' 's/MASS (>= 7\.3-61)/MASS (>= 7.3-60)/' "$WECAN_DIR/DESCRIPTION"
 # second: WECAN requests C++11, and RcppArmadillo 15's headers need C++14 or later (its
@@ -66,7 +66,7 @@ if [ -f "$WECAN_DIR/src/Makevars" ]; then sed -i '' 's/CXX11/CXX17/g' "$WECAN_DI
 
 mkdir -p "$LIB"
 
-# R's Makeconf hardwires FLIBS to CRAN's gfortran under /opt/R/arm64/gfortran (wecan_setup.md §1),
+# R's Makeconf hardwires FLIBS to CRAN's gfortran under /opt/R/arm64/gfortran (docs/wecan_setup.md, Section 1),
 # and aLSEC compiles from source, so its link needs a Fortran runtime. Where that tree is absent
 # and a Homebrew gfortran exists, FLIBS is pointed at its runtime instead, through R_MAKEVARS_USER,
 # touching nothing outside this build.
@@ -92,10 +92,10 @@ env WECAN_LIB="$LIB" WECAN_SRC="$WECAN_DIR" ALSEC_SRC="$ALSEC_DIR" \
 lib <- Sys.getenv('WECAN_LIB'); .libPaths(c(lib, .libPaths()))
 options(repos = c(CRAN = 'https://cloud.r-project.org'))
 # Binaries, not source: CRAN's arm64 R expects gfortran under /opt/R/arm64, and aricode needs
-# C++17 -- wecan_setup.md §1 records both walls.
+# C++17 -- docs/wecan_setup.md, Section 1 records both walls.
 binary <- c('Rcpp', 'RcppArmadillo', 'igraph', 'mclust', 'aricode', 'dplyr',
             'LaplacesDemon', 'MASS', 'mvtnorm', 'movMF', 'rARPACK', 'remotes',
-            # Undeclared at install time, needed at call time (wecan_setup.md §2).
+            # Undeclared at install time, needed at call time (docs/wecan_setup.md, Section 2).
             'label.switching', 'MCMCpack', 'truncnorm')
 # `requireNamespace` alone is the wrong guard: MASS ships with R itself at 7.3-57, below the
 # 7.3-60 WECAN's (relaxed) pin needs. And CRAN's binary shelf for a retired R is frozen at
@@ -158,7 +158,7 @@ open(path, 'w').write(json.dumps(manifest, indent=1) + '\n')
 print('wrote', path)
 PY
 
-# the install check from wecan_setup.md, through the wrapper's own default-path resolution.
+# the install check from docs/wecan_setup.md, through the wrapper's own default-path resolution.
 echo "smoke test: three 12-cliques through coverchecks.methods.wecan ..."
 .venv/bin/python - <<'PY'
 import networkx as nx, random

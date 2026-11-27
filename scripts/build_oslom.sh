@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch and build OSLOM 2.5 into oslom2/ in the tools folder, where coverchecks/methods/oslom.py looks for it.
+# Fetch and build OSLOM 2.5 into `oslom2/` in the tools folder, where `coverchecks/methods/oslom.py` looks for it.
 #
 #   bash scripts/build_oslom.sh
 #

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install the R package linkcomm (Kalinka & Tomancak 2011) into rlib/ in the tools folder, as the reference that
-# coverchecks/methods/link_communities.py is checked against (tests/test_link_communities.py).
+# Install the R package `linkcomm` (Kalinka and Tomancak 2011) into `rlib/` in the tools folder, as the reference that
+# `coverchecks/methods/link_communities.py` is checked against (`tests/test_link_communities.py`).
 #
 #   bash scripts/build_linkcomm_rlib.sh
 #
