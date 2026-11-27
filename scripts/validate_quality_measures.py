@@ -16,15 +16,11 @@ from typing import Any
 import networkx as nx
 
 from coverchecks.benchmarks.lfr import load_lfr
-from coverchecks.metrics import (
-    _belonging_factor,
-    cpm_components,
-    cpm_truth_window,
-    directed_modularity,
-    linkrank_modularity,
-    modularity_dwo,
-    modularity_ov,
-)
+from coverchecks.metrics.constant_potts_model import cpm_components, cpm_truth_window
+from coverchecks.metrics.directed_modularity import directed_modularity
+from coverchecks.metrics.linkrank_modularity import linkrank_modularity
+from coverchecks.metrics.overlapping_modularity import _belonging_factor, modularity_ov
+from coverchecks.metrics.weighted_overlapping_modularity import modularity_dwo
 
 # the ladders and their invariants live in the package
 from coverchecks.validation import (

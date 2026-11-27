@@ -23,7 +23,7 @@ from sklearn.metrics import adjusted_rand_score
 
 from coverchecks.cover_store import cover_file, prefetch
 from coverchecks.datasets import load_dataset
-from coverchecks.methods.slpa import nodes_to_comms_dict
+from coverchecks.metrics.covers import nodes_to_comms_dict
 
 RANDOM_DRAWS = 20
 RULES = ('first', 'largest', 'arc_majority', 'random')

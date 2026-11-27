@@ -44,7 +44,7 @@ from scipy import stats
 
 from coverchecks.benchmarks.lfr_undirected import generate_lfr_undirected
 from coverchecks.methods.oslom import binary_for, oslom
-from coverchecks.metrics import danon_nmi
+from coverchecks.metrics.normalized_mutual_information import danon_nmi
 from coverchecks.scoring import _score_against_reference
 from coverchecks.werw import weighted_by_werw
 

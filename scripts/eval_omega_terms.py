@@ -22,7 +22,7 @@ from typing import Any
 from coverchecks.cover_store import cover_file, prefetch
 from coverchecks.datasets import load_dataset, load_ground_truth
 from coverchecks.diagnostics import load_sweep_covers
-from coverchecks.metrics import omega_terms
+from coverchecks.metrics.omega_index import omega_terms
 
 # the suites scored
 SUITES = {

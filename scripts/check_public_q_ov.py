@@ -25,7 +25,7 @@ import networkx as nx
 from cdlib import NodeClustering, evaluation
 
 from coverchecks.benchmarks.lfr import load_lfr
-from coverchecks.metrics import modularity_ov
+from coverchecks.metrics.overlapping_modularity import modularity_ov
 
 SIZES = (200, 1000)
 DENSITIES = (0.01, 0.05)

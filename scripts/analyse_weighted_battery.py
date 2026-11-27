@@ -19,7 +19,7 @@ from typing import Any
 from coverchecks.cover_store import find_cover, prefetch
 from coverchecks.datasets import load_ground_truth
 from coverchecks.diagnostics import resolution
-from coverchecks.methods.slpa import nodes_to_comms_dict
+from coverchecks.metrics.covers import nodes_to_comms_dict
 
 RUNS = Path('runs')
 # the arms compared, as the sweeps record `weights`

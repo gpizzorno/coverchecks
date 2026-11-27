@@ -15,7 +15,8 @@ from statistics import fmean
 from typing import Any
 
 from coverchecks.benchmarks.lfr import load_lfr
-from coverchecks.metrics import omega_index, overlapping_nmi
+from coverchecks.metrics.omega_index import omega_index
+from coverchecks.metrics.overlapping_normalized_mutual_information import overlapping_nmi
 
 SUITE = Path('data/lfr-benchmarks')
 

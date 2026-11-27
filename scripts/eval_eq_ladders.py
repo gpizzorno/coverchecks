@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from coverchecks.metrics import modularity_dwo, modularity_eq, modularity_ov
+from coverchecks.metrics.extended_modularity import modularity_eq
+from coverchecks.metrics.overlapping_modularity import modularity_ov
+from coverchecks.metrics.weighted_overlapping_modularity import modularity_dwo
 
 
 def _validation() -> Any:

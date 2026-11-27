@@ -17,13 +17,9 @@ from typing import Any
 
 from coverchecks.datasets import load_dataset
 from coverchecks.diagnostics import load_cover
-from coverchecks.metrics import (
-    _node_universe,
-    omega_index,
-    omega_index_sampled,
-    omega_terms_by_moments,
-    seed_agreement_interval,
-)
+from coverchecks.metrics.covers import node_universe
+from coverchecks.metrics.omega_index import omega_index, omega_index_sampled, omega_terms_by_moments
+from coverchecks.metrics.stability import seed_agreement_interval
 
 # retained cover directories -> the graph they were detected on
 COVER_SETS: dict[str, tuple[str, dict[str, Any]]] = {
@@ -103,10 +99,10 @@ def c3_exact(task: tuple[str, dict[str, Any]]) -> dict[str, Any]:
     if recorded_seeds != set(seeds) or len(row['agreement_pairs']) != len(seeds) * (len(seeds) - 1) // 2:
         msg = f'{name}: the covers on disk ({len(seeds)} seeds) are not the ones the row was scored on'
         raise ValueError(msg)
-    nodes = _node_universe(*covers)
+    nodes = node_universe(*covers)
     # the exact path's universe (`pairwise_agreements`: every cover's nodes) and the sampled path's (each pair's)
     # are the same set only when every cover places every node
-    if any(set(_node_universe(cover)) != set(nodes) for cover in covers):
+    if any(set(node_universe(cover)) != set(nodes) for cover in covers):
         msg = f'{name}: the covers place different nodes, so the two universes differ'
         raise ValueError(msg)
     index = {seed: i for i, seed in enumerate(seeds)}
@@ -149,7 +145,7 @@ def c3_coverage(task: tuple[str, dict[str, Any], int, int, int]) -> dict[str, An
     """Draw fresh estimates on one seed pair of one estimated arm, each interval checked against the exact value."""
     name, row, i, j, draws = task
     seeds, covers = _c3_covers(row)
-    nodes = _node_universe(*covers)
+    nodes = node_universe(*covers)
     exact = _exact(omega_terms_by_moments(covers[i], covers[j], nodes))
     estimates = []
     for draw in range(draws):

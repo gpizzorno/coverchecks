@@ -32,7 +32,7 @@ import numpy as np
 from coverchecks.benchmarks.dblp import load_subsample
 from coverchecks.benchmarks.lfr import load_lfr
 from coverchecks.benchmarks.ring import ring_of_cliques
-from coverchecks.metrics import linkrank_modularity
+from coverchecks.metrics.linkrank_modularity import linkrank_modularity
 
 SUITE = Path('data/lfr-benchmarks')
 DBLP = Path('data/dblp-k60x10d')

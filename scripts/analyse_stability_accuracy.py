@@ -22,7 +22,7 @@ from typing import Any
 from coverchecks.cover_store import find_cover, has_covers, prefetch
 from coverchecks.datasets import load_ground_truth
 from coverchecks.diagnostics import DEBRIS_SIZE, GIANT_SHARE, SIZE_FLOOR, resolution
-from coverchecks.methods.slpa import nodes_to_comms_dict
+from coverchecks.metrics.covers import nodes_to_comms_dict
 
 # results.csv column -> the name it is written under. Seed means throughout.
 COLUMNS: dict[str, str] = {

@@ -18,8 +18,8 @@ from typing import Any
 
 from coverchecks.consensus import fallback_cover
 from coverchecks.datasets import load_dataset
-from coverchecks.methods.slpa import cover_shape
-from coverchecks.metrics import omega_index
+from coverchecks.metrics.cluster_stats import cover_shape
+from coverchecks.metrics.omega_index import omega_index
 
 RULES = ('representative', 'first', 'random')
 

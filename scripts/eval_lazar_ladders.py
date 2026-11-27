@@ -16,7 +16,8 @@ from typing import Any
 
 import networkx as nx
 
-from coverchecks.metrics import modularity_dwo, modularity_ov
+from coverchecks.metrics.overlapping_modularity import modularity_ov
+from coverchecks.metrics.weighted_overlapping_modularity import modularity_dwo
 
 
 def _module(name: str, filename: str) -> Any:

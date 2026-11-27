@@ -18,14 +18,11 @@ from pathlib import Path
 from typing import Any
 
 from coverchecks.benchmarks.ring import CLIQUE_SIZE, pairwise_merged, ring_of_cliques
-from coverchecks.metrics import (
-    cpm_components,
-    cpm_truth_window,
-    directed_modularity,
-    linkrank_modularity,
-    modularity_dwo,
-    modularity_ov,
-)
+from coverchecks.metrics.constant_potts_model import cpm_components, cpm_truth_window
+from coverchecks.metrics.directed_modularity import directed_modularity
+from coverchecks.metrics.linkrank_modularity import linkrank_modularity
+from coverchecks.metrics.overlapping_modularity import modularity_ov
+from coverchecks.metrics.weighted_overlapping_modularity import modularity_dwo
 
 # ring sizes
 SIZES = (4, 6, 8, 10, 12, 14, 16, 20, 24, 30)

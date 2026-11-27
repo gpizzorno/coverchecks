@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from coverchecks.metrics import seed_agreement_interval
+from coverchecks.metrics.stability import seed_agreement_interval
 
 
 def _load(stem: str) -> Any:

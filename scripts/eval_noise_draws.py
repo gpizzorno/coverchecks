@@ -20,14 +20,12 @@ from typing import Any
 import networkx as nx
 
 from coverchecks.benchmarks import SBM_DIR
-from coverchecks.metrics import (
-    directed_modularity,
-    linkrank_modularity,
-    modularity_density_ov,
-    modularity_dwo,
-    modularity_eq,
-    modularity_ov,
-)
+from coverchecks.metrics.directed_modularity import directed_modularity
+from coverchecks.metrics.extended_modularity import modularity_eq
+from coverchecks.metrics.linkrank_modularity import linkrank_modularity
+from coverchecks.metrics.overlapping_modularity import modularity_ov
+from coverchecks.metrics.overlapping_modularity_density import modularity_density_ov
+from coverchecks.metrics.weighted_overlapping_modularity import modularity_dwo
 from coverchecks.validation import (
     NOISE_DRAWS,
     NOISE_LEVELS,

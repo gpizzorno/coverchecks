@@ -26,8 +26,8 @@ from analyse_consensus import STREAM_DRAWS, stream_intervals
 from coverchecks.cluster.methods import _OslomStreamDetector
 from coverchecks.consensus import consensus_cover
 from coverchecks.datasets import load_dataset
-from coverchecks.methods.slpa import cover_shape
-from coverchecks.metrics import omega_index
+from coverchecks.metrics.cluster_stats import cover_shape
+from coverchecks.metrics.omega_index import omega_index
 
 ARMS = {'weighted': True, 'unweighted': False}
 # the sweep's stream settings (configs/consensus/*_undir_consensus_*.yaml)

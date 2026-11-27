@@ -20,8 +20,9 @@ from research_helpers.sweep import confidence_interval
 from coverchecks.cluster.grid import Manifest
 from coverchecks.cover_store import find_cover, prefetch
 from coverchecks.datasets import load_dataset
-from coverchecks.methods.slpa import cover_shape
-from coverchecks.metrics import omega_index, overlapping_nmi
+from coverchecks.metrics.cluster_stats import cover_shape
+from coverchecks.metrics.omega_index import omega_index
+from coverchecks.metrics.overlapping_normalized_mutual_information import overlapping_nmi
 
 STREAM_PATTERN = re.compile(r'^(?P<prefix>.*?)consensus_tau(?P<tau>\d+)_s(?P<stream>\d+)$')
 

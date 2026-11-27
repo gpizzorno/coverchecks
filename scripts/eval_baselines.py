@@ -20,7 +20,9 @@ from coverchecks.cluster.grid import combination_id
 from coverchecks.datasets import load_dataset, load_ground_truth
 from coverchecks.methods.cd_dawn import cd_dawn
 from coverchecks.methods.ego_splitting import _leiden, ego_split
-from coverchecks.metrics import average_f1, omega_index, overlapping_nmi
+from coverchecks.metrics.average_best_match_f1 import average_f1
+from coverchecks.metrics.omega_index import omega_index
+from coverchecks.metrics.overlapping_normalized_mutual_information import overlapping_nmi
 
 # method -> (output file stem, the settings swept, the seeds each setting is run at)
 SUITES: dict[str, tuple[str, list[dict[str, Any]], list[int]]] = {

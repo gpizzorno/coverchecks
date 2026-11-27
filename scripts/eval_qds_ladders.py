@@ -20,7 +20,7 @@ import networkx as nx
 from coverchecks.benchmarks import SBM_DIR
 from coverchecks.benchmarks.lfr import load_lfr
 from coverchecks.benchmarks.sbm import load_sbm
-from coverchecks.metrics import modularity_density_ov
+from coverchecks.metrics.overlapping_modularity_density import modularity_density_ov
 from coverchecks.validation import NOISE_LEVELS, SPLIT_STEPS, assert_conserved, merge_ladder, noise_ladder, split_ladder
 
 SUITE = Path('data/lfr-benchmarks')

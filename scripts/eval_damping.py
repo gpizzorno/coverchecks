@@ -16,7 +16,8 @@ from typing import Any
 import networkx as nx
 
 from coverchecks.benchmarks.lfr import load_lfr
-from coverchecks.metrics import directed_modularity, modularity_ov
+from coverchecks.metrics.directed_modularity import directed_modularity
+from coverchecks.metrics.overlapping_modularity import modularity_ov
 
 SUITE = Path('data/lfr-benchmarks')
 

@@ -22,8 +22,9 @@ from coverchecks.datasets import load_dataset
 from coverchecks.diagnostics import oslom_depth, save_cover, stability_or_reason, strip_weights
 from coverchecks.hubs import DEFAULT_TOUCH_RATIO, MAX_PLACED, highest_degree, reattach
 from coverchecks.methods.oslom import oslom
-from coverchecks.methods.slpa import comms_dict_to_nodes
-from coverchecks.metrics import directed_modularity, modularity_ov
+from coverchecks.metrics.covers import comms_dict_to_nodes
+from coverchecks.metrics.directed_modularity import directed_modularity
+from coverchecks.metrics.overlapping_modularity import modularity_ov
 
 SEEDS = (42, 43, 44, 45, 46)
 # re-attach wherever the hub touches this share of a community

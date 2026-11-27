@@ -15,7 +15,7 @@ from pathlib import Path
 
 from coverchecks.benchmarks import load_lfr
 from coverchecks.methods.oslom import oslom
-from coverchecks.methods.slpa import cover_shape
+from coverchecks.metrics.cluster_stats import cover_shape
 from coverchecks.scoring import _score_against_reference
 
 # both of OSLOM's exposed parameters are nearly inert on the unweighted suite: `-t` varies gt_Ω
