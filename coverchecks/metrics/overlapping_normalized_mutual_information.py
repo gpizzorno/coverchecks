@@ -1,4 +1,4 @@
-"""Implementation of the overlapping NMI (Lancichinetti, Fortunato, and Kertesz, 2009) and NMI_max (McDaid et al., 2011)."""
+"""Implementation of the overlapping NMI (Lancichinetti, Fortunato, and Kertesz, 2009) and NMI_max (McDaid et al., 2013)."""
 
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def overlapping_nmi(
         cover_a: Dict mapping community ID -> list of node IDs
         cover_b: Dict mapping community ID -> list of node IDs
         variant: 'lfk' for Lancichinetti, Fortunato, and Kertesz (2009), or 'max' for the
-            NMI_max of McDaid et al. (2011)
+            NMI_max of McDaid et al. (2013)
         nodes: Node universe, by default the union of both covers' nodes
 
     Returns:
