@@ -83,6 +83,7 @@ ignore = [
   "RUF012", # mutable-class-default annotated with ClassVar
   "T201", # print statements
   "PTH123", # use Pathlib instead of built in open
+  "COM812", # let the formatter handle trailing commas
 ]
 select = [
   "A",
