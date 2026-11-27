@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Correct the weight-channel record of the stored weighted LFR suite.
+"""Correct the recorded weight parameters of the stored weighted suite.
 
 python scripts/repair_weighted_lfr_params.py --dry-run
 python scripts/repair_weighted_lfr_params.py

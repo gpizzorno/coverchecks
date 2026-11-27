@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Chen, Kuzmin and Szymanski's overlapping modularity density through the validation ladders.
+"""Run Chen, Kuzmin, and Szymanski's overlapping modularity density through the validation ladders.
 
 python scripts/eval_qds_ladders.py                   # runs/qds_ladders.json
 
@@ -195,7 +195,7 @@ def evaluate(
 
 
 def main() -> int:
-    """Check the oracle, score both planted suites, and write the deposit."""
+    """Check the oracle, score both planted suites, and write the result file."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, default=Path('runs/qds_ladders.json'))
     args = parser.parse_args()

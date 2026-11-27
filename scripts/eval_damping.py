@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Locate what the damping of Nicosia's null term actually governs.
+"""Locate what the damping of Nicosia et al.'s null term governs.
 
 python scripts/eval_damping.py --out runs/damping.json
 

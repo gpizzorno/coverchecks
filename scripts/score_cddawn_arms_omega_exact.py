@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Omega exactly, by moments, on the arms in `runs/c19/`, and complete their rows.
+"""Score Omega exactly, by moments, on the configurations in `runs/c19/`, and complete their rows.
 
 python scripts/score_cddawn_arms_omega_exact.py --workers 4
 

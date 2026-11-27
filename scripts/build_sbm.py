@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Generate the second planted family: a directed degree-corrected block model with overlap.
+"""Generate the second planted family, a directed, degree-corrected block model with overlap.
 
 python scripts/build_sbm.py                       # the 36-graph suite mirroring LFR's
 python scripts/build_sbm.py --prefix probe_ --mu 0.3 --on-fraction 0.1

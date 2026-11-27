@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure detector wall clock on a size ladder, under one controlled protocol.
+"""Measure each method's wall-clock time on a size ladder, under one controlled protocol.
 
     for n in 1000 2000 5000 10000 20000 50000; do   # one rung a call; the index keeps every rung
         python scripts/build_lfr.py --n-nodes $n --mu 0.3 --on-fraction 0.1 --prefix scale_

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gather the hub-conditioning arms in `runs/c6/` into the record files.
+"""Gather the hub-removal configurations in `runs/c6/` into the record files.
 
 python scripts/merge_hub_conditioning.py      # runs/c6_hub_conditioning_r{R}h{H}.json, one per search depth
 

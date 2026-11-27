@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build DBLP co-authorship subsamples, the overlap-only control.
+"""Build the DBLP co-authorship subsamples.
 
 python scripts/build_dblp.py [--n 5] [--out data/dblp-subsamples]
 

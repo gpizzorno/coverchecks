@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build further realisations of every planted suite, from each graph's own recorded parameters.
+"""Build further realizations of every planted suite, from each graph's own recorded parameters.
 
 python scripts/build_replicates.py --suite all --realisations 1 2 3 4 5 6 7 8 9
 python scripts/build_replicates.py --suite wlfr --realisations 1

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record where the DC-SBM puts the planted overlapping nodes, on the two-membership LFR suite.
+"""Record where the DC-SBM puts the planted overlapping nodes, on the main suite.
 
 python scripts/eval_dcsbm_overlap_blocks.py          # runs/dcsbm_overlap_blocks.json
 

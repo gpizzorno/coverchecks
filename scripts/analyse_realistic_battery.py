@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consolidate the reference-free battery on planted weights drawn from the real corpora's own distributions.
+"""Consolidate the reference-free diagnostics on the real-weight suite.
 
 python scripts/analyse_realistic_battery.py --workers 8      # runs/realistic_battery.json
 """

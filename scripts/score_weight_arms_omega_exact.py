@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Omega exactly on the arms in `runs/c3/` that sampled it, and check the method on every enumerated arm.
+"""Score Omega exactly on the configurations in `runs/c3/` that sampled it, and check the method on each enumerated one.
 
     python scripts/score_weight_arms_omega_exact.py --workers 8     # runs/c3_omega_exact.json (~10 min)
     python scripts/merge_real_weight_arms.py                         # then the merged files carry the exact values

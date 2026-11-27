@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect stability, Q_ov and accuracy for every setting of every planted sweep into one file.
+"""Collect stability, overlapping modularity, and accuracy for every setting of every planted sweep into one file.
 
 python scripts/analyse_stability_accuracy.py                     # lfr-om2
 python scripts/analyse_stability_accuracy.py --suite lfr-om3

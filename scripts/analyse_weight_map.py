@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consolidate the weight map and the weight-only suite: where withholding the edge weights stops helping.
+"""Consolidate the contrast and weights-only suites, which locate where withholding the edge weights stops helping.
 
 python scripts/analyse_weight_map.py --workers 8      # runs/weight_map.json
 

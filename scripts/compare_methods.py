@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score every method on the planted suite under one matched selection protocol.
+"""Score every method on a planted suite under one matched selection protocol.
 
 python scripts/compare_methods.py [--out runs/method_comparison.json]
 

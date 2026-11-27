@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score weighted OSLOM (`-w`) against its unweighted null model on the weighted LFR suite.
+"""Score OSLOM with the weights (`-w`) against OSLOM without them (`-uw`) on the weighted suite.
 
 python scripts/eval_weighted_oslom.py [--workers 8] [--out runs/wlfr_oslom.json]
 

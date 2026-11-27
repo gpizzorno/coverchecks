@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the no-ground-truth battery on a registered dataset.
+"""Run the reference-free diagnostics on a registered dataset.
 
 python scripts/eval_diagnostics.py --dataset email-eu-core --out runs/x.json            # defaults: OSLOM at 10/50, five seeds
 python scripts/eval_diagnostics.py --preset enron --out runs/enron_diagnostics.json

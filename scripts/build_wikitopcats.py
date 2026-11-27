@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Build and save wiki-topcats benchmark subsamples.
+"""Build the wiki-topcats subsamples.
 
     python scripts/build_wikitopcats.py --data-dir data --n 5
     python scripts/build_wikitopcats.py --data-dir data --n 5 --extend 20   # and 20 further subsamples

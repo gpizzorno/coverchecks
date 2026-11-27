@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure what pairing buys a two-arm comparison, on the wiki-topcats subsamples.
+"""Measure what pairing gains a comparison of two configurations, on the wiki-topcats subsamples.
 
 python scripts/eval_pairing.py --out runs/pairing_gain.json
 

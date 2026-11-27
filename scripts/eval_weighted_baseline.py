@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Leiden against the weighted LFR suite, on both weight arms, as the bar for `tab:weight-arms`.
+"""Score Leiden on the weighted suite, with and without the weights, as the baseline of `tab:weight-arms`.
 
 python scripts/eval_weighted_baseline.py [--out runs/wlfr_leiden_baseline.json]
 

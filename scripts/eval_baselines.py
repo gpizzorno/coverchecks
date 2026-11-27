@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Leiden, ego-splitting and CD-DAWN on a planted suite, for the method comparison.
+"""Score Leiden, ego-splitting, and CD-DAWN on a planted suite, for the method comparison.
 
 python scripts/eval_baselines.py --index index.json   --out-prefix lfr_
 python scripts/eval_baselines.py --index om3_index.json --out-prefix om3_
@@ -157,7 +157,7 @@ def _write_cover(
     cover: dict[int, list[Any]],
     params: dict[str, Any],
 ) -> str:
-    """Deposit one cover beside the scores, and return the id that joins them.
+    """Write one cover beside the scores, and return the id that joins them.
 
     Arguments:
         root: directory for this method's covers.
@@ -202,7 +202,7 @@ def main() -> int:
     parser.add_argument(
         '--keep-covers',
         action='store_true',
-        help='deposit every detected cover under '
+        help='write every detected cover under '
         'runs/<prefix><method>_covers/<stem>/<combination_id>.json and add '
         'that id to each scored row. Off by default, so the result files '
         'stay field for field what compare_methods.py already reads.',

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ask whether the quality measures peak at the true cover.
+"""Test whether the quality measures peak at the planted cover.
 
 python scripts/validate_quality_measures.py [--out runs/quality_validation.json]
 

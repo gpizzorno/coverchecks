@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consolidate the reference-free battery on the weighted planted suite, where accuracy is known.
+"""Consolidate the reference-free diagnostics on the weighted suite, where accuracy is known.
 
 python scripts/analyse_weighted_battery.py --workers 8      # runs/weighted_battery.json
 python scripts/analyse_weighted_battery.py --extension     # runs/weighted_battery_extended.json

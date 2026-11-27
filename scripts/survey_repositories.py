@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Count public corpora meeting certain criteria.
+"""Count the Netzschleuder networks that are directed, weighted, tagged with metadata, and of at least 1,000 nodes.
 
 python scripts/survey_repositories.py --out runs/repository_survey.json
 

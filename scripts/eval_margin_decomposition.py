@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decompose the detector's margin over the partitioner by each node's planted membership count.
+"""Decompose OSLOM's margin over the partition baseline by each node's planted membership count.
 
 python scripts/eval_margin_decomposition.py --out runs/margin_decomposition.json
 python scripts/eval_margin_decomposition.py --replicated    # ten realisations, caps 2-5

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Shen et al.'s EQ through the validation ladders beside Q_ov.
+"""Run Shen et al.'s extended modularity (EQ) through the validation ladders beside overlapping modularity.
 
 python scripts/eval_eq_ladders.py                    # runs/eq_ladders.json
 

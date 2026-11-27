@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Run WECAN on the weighted suite's first realisation: the producer of `runs/wlfr_wecan.json`.
+"""Run WECAN on the weighted suite's first realization, to produce `runs/wlfr_wecan.json`.
 
     python scripts/eval_wecan.py --out runs/wlfr_wecan.json
 
-Needs R with the WECAN package: `coverchecks/methods/wecan_setup.md`.
+Needs R with the WECAN package: `docs/wecan_setup.md`.
 """
 
 from __future__ import annotations

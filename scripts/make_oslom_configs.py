@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Emit OSLOM sweep configs for the cluster: the LFR grid and the wiki-topcats subsamples.
+"""Emit OSLOM's sweep configs for the cluster, for the LFR grid and the wiki-topcats subsamples.
 
 python scripts/make_oslom_configs.py
 

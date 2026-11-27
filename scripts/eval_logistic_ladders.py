@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Q_ov's logistic belonging form through the validation ladders beside the product form.
+"""Run overlapping modularity's logistic belonging form through the validation ladders beside the product form.
 
 python scripts/eval_logistic_ladders.py              # runs/logistic_ladders.json
 

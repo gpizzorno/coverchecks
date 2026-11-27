@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gather the real-data arms in `runs/c3/` into the record files.
+"""Gather the real-data configurations in `runs/c3/` into the record files.
 
 python scripts/merge_real_weight_arms.py      # runs/c3_{advogato,enron,enron_full}.json, runs/c3_controls.json
 

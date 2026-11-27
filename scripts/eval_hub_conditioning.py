@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hub conditioning on any corpus.
+"""Detect with the highest-degree nodes removed and then re-attached, on any dataset.
 
 python scripts/eval_hub_conditioning.py --dataset enron \
         --options '{"internal_only": true, "min_weight": 1}' \

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Q_lr against an external oracle, dense and independent, from Kim, Son and Jeong's published equations.
+"""Check LinkRank modularity (Q_lr) against a dense, independent oracle from Kim, Son, and Jeong's published equations.
 
     python scripts/eval_qlr_oracle.py            # runs/qlr_oracle.json
 
@@ -10,7 +10,7 @@ Kim, Son and Jeong (2010), dense matrices, block sums over explicit Google matri
 - published (eq 8): a dangling row of the Google matrix is a full teleport, ``1/N``
   (``alpha * a_i + 1 - alpha`` over ``N`` with the walk term zero), so G stays row-stochastic;
 - implementation: the dangling row keeps only ``(1 - alpha)/N`` -- the convention
-  ``coverchecks.metrics.linkrank_modularity`` deliberately preserves (see its docstring), under which a
+  ``linkrank_modularity`` deliberately preserves (see its docstring), under which a
   one-community partition scores ``-alpha * P_dangling`` instead of 0.
 
 In both cases the PageRank vector is the published one (the stationary vector of the published G,
@@ -105,7 +105,7 @@ def as_index_lists(cover: dict[Any, list[Any]], index: dict[Any, int]) -> list[l
 def collapsed_form(weights: np.ndarray, communities: list[list[int]], pi: np.ndarray, alpha: float) -> float:
     """Compute `linkrank_modularity`'s collapsed expression, re-derived here with an exact PageRank vector.
 
-    The closed form in `coverchecks.metrics` folds the teleportation terms analytically:
+    The closed form in `coverchecks.metrics.linkrank_modularity` folds the teleportation terms analytically:
     ``alpha * sum pi_i s_i^in-community + (1 - alpha) |S_c| P_c / n - P_c^2`` per community. This
     re-implementation exists so the algebra can be compared with the dense pair sum at machine
     precision. The comparison against `linkrank_modularity` itself inherits the tolerance of

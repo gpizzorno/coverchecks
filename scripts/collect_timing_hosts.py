@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record which cluster node ran every timing cell, from the jobs' logs.
+"""Record which cluster node ran every timed run, from the jobs' logs.
 
 python scripts/collect_timing_hosts.py    # writes runs/timing_hosts.json
 

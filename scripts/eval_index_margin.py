@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read the detector's margin over the partitioner under all three comparative indices.
+"""Measure OSLOM's margin over the partition baseline under all three accuracy indices.
 
 python scripts/eval_index_margin.py --out runs/index_margin.json
 python scripts/eval_index_margin.py --replicated    # ten realisations, both methods from sweeps
@@ -279,7 +279,7 @@ def _turns(summary: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    """Read the margin under three indices and write the deposit."""
+    """Read the margin under three indices and write the result file."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=None)
     parser.add_argument('--replicated', action='store_true', help='every realisation, both methods from sweeps')

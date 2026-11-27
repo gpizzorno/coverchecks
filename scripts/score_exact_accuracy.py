@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score exactly the large-graph accuracy cells.
+"""Score Omega exactly on the 10,000-node and 50,000-node graphs where the sweeps sampled it.
 
     python scripts/score_exact_accuracy.py --list > /tmp/covers.txt     # the covers to pull from the cluster
     python scripts/score_exact_accuracy.py --workers 8                   # runs/omega_exact_large.json
