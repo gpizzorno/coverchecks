@@ -4,7 +4,7 @@
 pinned to a commit. `scripts/build_wecan_rlib.sh` rebuilds the library from these tarballs into `rlib/` in the tools
 folder (`coverchecks/tools.py`), per user and machine.
 
-**WECAN** (Li & Sewell 2025)
+**WECAN** (Li and Sewell 2025)
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ folder (`coverchecks/tools.py`), per user and machine.
 | version | 0.0.0.9000 |
 | licence | MIT (the archive carries `LICENSE`) |
 
-**aLSEC** (Pham & Sewell 2024)
+**aLSEC** (Pham and Sewell 2024)
 
 | | |
 |---|---|
@@ -28,8 +28,7 @@ folder (`coverchecks/tools.py`), per user and machine.
 | version | 0.1.0 |
 | licence | MIT (the archive carries `LICENSE`) |
 
-The installed-version table in `coverchecks/methods/wecan_setup.md` is the cross-check
-(WECAN 0.0.0.9000, aLSEC 0.1.0), and each build writes `rlib/MANIFEST.json` recording what
-it actually installed. The tarballs are the authors' code, unmodified. The one local change the
-install needs (WECAN's MASS pin relaxed by one patch level, `wecan_setup.md` §3) is applied by
-the build script at build time.
+The installed-version table in `docs/wecan_setup.md` is the cross-check (WECAN 0.0.0.9000, aLSEC 0.1.0), and each build
+writes `rlib/MANIFEST.json` to record what it installed. The tarballs are the authors' code, unmodified. The two local
+changes the install needs, WECAN's MASS pin relaxed by one patch level and its C++ standard raised to C++17
+(`docs/wecan_setup.md`, Section 3), are applied by the build script at build time.
