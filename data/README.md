@@ -118,13 +118,9 @@ Every network is read as a directed graph, with each edge of an undirected netwo
 ## References
 
 - Klimt, B. and Yang, Y. (2004). Introducing the Enron corpus. *International Conference on Email and Anti-Spam*.
-- Klymko, C., Gleich, D. F., and Kolda, T. G. (2014). Using triangles to improve community detection in directed
-  networks. *ASE BigData Conference*.
-- Leskovec, J., Kleinberg, J., and Faloutsos, C. (2007). Graph evolution: densification and shrinking diameters. *ACM
-  Transactions on Knowledge Discovery from Data* 1(1).
-- Mall, R., Langone, R., and Suykens, J. A. K. (2014). Multilevel hierarchical kernel spectral clustering for real-life
-  large scale complex networks. *PLoS ONE* 9(6).
-- Massa, P., Salvetti, M., and Tomasoni, D. (2009). Bowling alone and trust decline in social network sites. *Eighth
-  IEEE International Conference on Dependable, Autonomic and Secure Computing*, 658–663.
+- Klymko, C., Gleich, D. F., and Kolda, T. G. (2014). Using triangles to improve community detection in directed networks. *ASE BigData Conference*.
+- Leskovec, J., Kleinberg, J., and Faloutsos, C. (2007). Graph evolution: densification and shrinking diameters. *ACM Transactions on Knowledge Discovery from Data* 1(1).
+- Mall, R., Langone, R., and Suykens, J. A. K. (2014). Multilevel hierarchical kernel spectral clustering for real-life large scale complex networks. *PLoS ONE* 9(6).
+- Massa, P., Salvetti, M., and Tomasoni, D. (2009). Bowling alone and trust decline in social network sites. *Eighth IEEE International Conference on Dependable, Autonomic and Secure Computing*, 658–663.
 - Yang, J. and Leskovec, J. (2012). Defining and evaluating network communities based on ground-truth. *ICDM 2012*.
 - Yin, H., Benson, A. R., Leskovec, J., and Gleich, D. F. (2017). Local higher-order graph clustering. *KDD 2017*.
