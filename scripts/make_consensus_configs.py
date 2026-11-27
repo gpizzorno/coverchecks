@@ -420,6 +420,7 @@ def write_configs(spec: dict[str, Any], config_dir: Path, *, undirected: bool = 
             if options:
                 rendered = '\n'.join(f'  {k}: {json.dumps(v)}' for k, v in options.items())
                 option_block = f'dataset_options:\n{rendered}\n'
+            # streams start 1,000 seeds apart, so above 1,000 runs adjacent streams share first-round seeds
             body = f"""method: consensus
 dataset: {spec['dataset']}
 {option_block}graph_label: {spec['graph_label']}
