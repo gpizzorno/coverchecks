@@ -78,12 +78,10 @@ PRODUCERS[PUBLIC_Q_OV_LATEST] = (
     '.venv-latest/bin/python scripts/check_public_q_ov.py --out runs/public_q_ov_latest.json'
 )
 
-for _ladder_family, _names in LADDER_FAMILIES.items():
-    for _name in _names:
-        _flags = {'lfr': '', 'sbm': '--family sbm ', 'dblp': '--family dblp ', 'dblp-partition': '--family dblp '}
-        PRODUCERS.setdefault(
-            _name, f'python scripts/validate_quality_measures.py {_flags[_ladder_family]}... --out runs/{_name}'
-        )
+_flags = {'lfr': '', 'sbm': '--family sbm ', 'dblp': '--family dblp ', 'dblp-partition': '--family dblp '}
+for _ladder_family, _flag in _flags.items():
+    for _name in LADDER_FAMILIES[_ladder_family]:
+        PRODUCERS.setdefault(_name, f'python scripts/validate_quality_measures.py {_flag}... --out runs/{_name}')
 
 for _ladder_family in ('lfr10k', 'lfr50k'):
     for _name in LADDER_FAMILIES[_ladder_family]:
