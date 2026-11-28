@@ -117,4 +117,4 @@ for bin in "${MISSING[@]}"; do
 done
 echo
 echo "Verify with:"
-echo "  python -m pytest tests/test_oslom.py -q"
+echo "  python -m pytest -m oslom -q"

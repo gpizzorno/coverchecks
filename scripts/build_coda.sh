@@ -42,4 +42,4 @@ mv -f coda_coverchecks.new coda_coverchecks
 mv -f coda_stock.new coda_stock
 echo "built $DEST/coda_coverchecks and $DEST/coda_stock with $CXX"
 echo "Verify with:"
-echo "  python -m pytest tests/test_coda.py -q"
+echo "  python -m pytest -m coda -q"
