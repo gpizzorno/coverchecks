@@ -132,7 +132,9 @@ def oslom(  # noqa: PLR0913
         threshold: OSLOM's significance threshold `-t`, stricter when lower.
         coverage: OSLOM's `-cp`, in (0, 1), higher giving larger clusters.
         runs: `-r`, runs at the first hierarchical level.
-        higher_runs: `-hr`, runs at higher levels.
+        higher_runs: `-hr`, runs at higher levels. The papers read level 0 alone, so only `runs` acts on what they
+            report. With `-hr` lowered from 50 to ten and all else held fixed, OSLOM returned identical covers at
+            every seed.
         seed: OSLOM's `-seed`.
         level: The hierarchical level to return, 0 the finest (`tp`) and 1 the next (`tp1`).
         min_community_size: Drop communities below this, which OSLOM does not do itself. A value of 1 keeps
