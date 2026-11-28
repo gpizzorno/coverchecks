@@ -3,18 +3,16 @@
 from __future__ import annotations
 
 import random
-from typing import TypeVar, cast
+from typing import cast
 
 import networkx as nx
 
 # the views `weight_view` accepts, in the order the experiments read them
 WEIGHT_MODES = ('none', 'real', 'permuted', 'constant')
 
-# each view is built in the input's own class, directed or not
-GraphT = TypeVar('GraphT', bound=nx.Graph)
 
-
-def strip_weights(graph: GraphT) -> GraphT:
+# each view is built in the input's own class, directed or not, so each function is generic in it
+def strip_weights[GraphT: nx.Graph](graph: GraphT) -> GraphT:
     """Return a copy with every `weight` attribute removed."""
     # the input's own class, since an undirected graph must not come back directed
     stripped = graph.__class__()
@@ -24,7 +22,7 @@ def strip_weights(graph: GraphT) -> GraphT:
     return stripped
 
 
-def permute_weights(graph: GraphT, seed: int) -> GraphT:
+def permute_weights[GraphT: nx.Graph](graph: GraphT, seed: int) -> GraphT:
     """Return a copy whose `weight` values are shuffled across edges.
 
     The two arcs of a reciprocal pair are permuted independently, and an edge
@@ -59,7 +57,7 @@ def has_weights(graph: nx.Graph | nx.DiGraph) -> bool:
     return any('weight' in data for _, _, data in graph.edges(data=True))
 
 
-def constant_weights(graph: GraphT, value: float = 1.0) -> GraphT:
+def constant_weights[GraphT: nx.Graph](graph: GraphT, value: float = 1.0) -> GraphT:
     """Return a copy in which every edge carries the same weight.
 
     Unlike :func:`permute_weights`, an edge with no weight is given one, and the graph's own
@@ -81,7 +79,7 @@ def constant_weights(graph: GraphT, value: float = 1.0) -> GraphT:
     return flat
 
 
-def weight_view(
+def weight_view[GraphT: nx.Graph](
     graph: GraphT,
     mode: str,
     seed: int | None = None,

@@ -290,7 +290,7 @@ def omega_index_sampled(  # noqa: PLR0913
     shared_a, shared_b = _draw_shared(
         node_list, _membership_sets(cover_a, universe), _membership_sets(cover_b, universe), samples, rng
     )
-    width = int(max(shared_a.max(), shared_b.max())) + 1  # ty: ignore[invalid-argument-type]
+    width = int(max(shared_a.max(), shared_b.max())) + 1
 
     def estimate(a: npt.NDArray[np.int32], b: npt.NDArray[np.int32]) -> float:
         """Return Omega over one set of drawn pairs."""

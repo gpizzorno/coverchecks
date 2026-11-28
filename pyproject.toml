@@ -84,7 +84,7 @@ markers = [
 
 [tool.ruff]
 line-length = 120
-target-version = "py311"
+target-version = "py312"
 extend-include = ["*.ipynb"]
 
 [tool.ruff.lint]
@@ -174,7 +174,7 @@ section-order = [
 max-line-length = 130 # to detect extra-long lines that the formatter can't automatically split
 
 [tool.ty.environment]
-python-version = "3.11"
+python-version = "3.12"
 python-platform = "linux"
 root = ["."]
 
