@@ -108,7 +108,7 @@ class LFRBenchmark:
         }
 
     def _realised_weights(self, node_comms: dict[int, set[int]]) -> dict[str, float]:
-        """Return the weight channel's realized properties, for a weighted graph only.
+        """Return the realized properties of the weights, for a weighted graph only.
 
         Returns:
             ``realised_weight_mu``, the external edges' share of total edge weight, and

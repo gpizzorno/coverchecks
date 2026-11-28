@@ -69,7 +69,7 @@ class Manifest:
     stability_metrics: list[str] = field(default_factory=lambda: list(DEFAULT_STABILITY_METRICS))
     # persist every seed's cover to `covers/`
     keep_covers: bool = False
-    # the detector the sweep runs
+    # the method the sweep runs
     method: str = 'slpa'
 
     @property

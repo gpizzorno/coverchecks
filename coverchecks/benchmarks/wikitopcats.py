@@ -24,7 +24,7 @@ DEFAULT_MAX_CATEGORIES = 60
 
 @dataclass
 class Subsample:
-    """A directed subgraph of wiki-topcats with its overlapping category ground truth."""
+    """A directed subgraph of wiki-topcats with its overlapping reference cover of categories."""
 
     graph: nx.DiGraph
     ground_truth: dict[int, list[int]]
@@ -33,7 +33,7 @@ class Subsample:
     params: dict[str, Any] = field(default_factory=dict)
 
     def stats(self) -> dict[str, Any]:
-        """Summarize the subsample: size, directedness, and ground-truth overlap."""
+        """Summarize the subsample: size, directedness, and the overlap of its reference cover."""
         memberships: Counter[int] = Counter()
         for members in self.ground_truth.values():
             memberships.update(members)
@@ -260,7 +260,7 @@ def build_subsamples(  # noqa: C901, PLR0913
         max_attempts_per_subsample: Seeds to try per accepted subsample before giving up
 
     Returns:
-        List of subsamples with ground truth restricted to nodes present in each subgraph
+        List of subsamples with the reference cover restricted to nodes present in each subgraph
 
     Raises:
         ValueError: If the size band is empty, or no seed meets the acceptance criteria

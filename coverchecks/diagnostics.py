@@ -1,4 +1,4 @@
-"""Module implementing the reference-free diagnostic battery."""
+"""Module implementing the reference-free diagnostics."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from coverchecks.metrics.stability import pairwise_agreements, seed_agreement_in
 from coverchecks.metrics.weighted_overlapping_modularity import modularity_dwo
 from coverchecks.weights import permute_weights, strip_weights  # noqa: F401
 
-# communities at or below this size are counted as debris
+# communities at or below this size are counted as very small
 DEBRIS_SIZE = 5
 # the size floor of a substantive community
 SIZE_FLOOR = 20
@@ -80,7 +80,7 @@ GIANT_SHARE = 0.5
 def resolution(cover: Mapping[Any, Sequence[Any]], n_nodes: int) -> dict[str, float]:
     """Return how much of the graph a cover resolves into substantive communities.
 
-    The three quantities are low both for debris and for one giant community:
+    The three quantities are low both for very small communities and for one giant community:
 
     * ``substantive_per_kn``, the communities of at least :data:`SIZE_FLOOR` members, with no upper cap,
       per 1,000 nodes;
@@ -113,7 +113,7 @@ def resolution(cover: Mapping[Any, Sequence[Any]], n_nodes: int) -> dict[str, fl
 
 
 def battery_shape(graph: nx.Graph | nx.DiGraph, cover: Mapping[Any, Sequence[Any]]) -> dict[str, float]:
-    """Return the shape columns of the reference-free battery, unrounded.
+    """Return the shape columns of the reference-free diagnostics, unrounded.
 
     Returns:
         ``k``, ``k_above_floor`` (communities of at least :data:`SIZE_FLOOR`), ``debris_pct`` (share
@@ -366,7 +366,7 @@ def detect_cover(  # noqa: PLR0913
     method_settings: dict[str, Any] | None = None,
     timeout: int = 5400,
 ) -> dict[Any, list[Any]]:
-    """Run one detector at one seed.
+    """Run one method at one seed.
 
     `oslom_runs` sets OSLOM's `-r` and `-hr` together, None keeping its own 10/50, and
     `oslom_higher_runs` sets `-hr` apart from `-r`. `slpa_grouping` and `slpa_drop_nested` select
@@ -436,18 +436,18 @@ def run_arm(  # noqa: PLR0913
     keep_covers: Path | None = None,
     provenance: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Run one (graph, method, weight-arm, setting) across every seed.
+    """Run one (graph, method, weight configuration, setting) across every seed.
 
     Q_dwo is recorded twice, as `dwo_modularity` on `graph` with every edge at weight 1, and as
-    `dwo_modularity_w` on `score_graph` with its `weight` attribute. The corpus's weighted graph is
-    passed as `score_graph` even for the unweighted arm, so that both arms are scored on one graph.
+    `dwo_modularity_w` on `score_graph` with its `weight` attribute. The dataset's weighted graph is
+    passed as `score_graph` even for the unweighted configuration, so that both configurations are scored on one graph.
 
     Arguments:
-        graph: the graph the detector sees, weighted or stripped, per the arm.
+        graph: the graph the method sees, weighted or stripped, per the configuration.
         name: the dataset name, recorded on the row.
         method: one of :data:`METHODS`.
-        threshold: the detector's threshold, or None for the gridless methods.
-        weighted: which weight arm this is.
+        threshold: the method's threshold, or None for the gridless methods.
+        weighted: which weight configuration this is.
         seeds: one cover is detected per seed.
         oslom_runs: OSLOM's `-r`/`-hr`, or None for its own 10/50.
         oslom_higher_runs: OSLOM's `-hr` apart from `-r`.
@@ -458,7 +458,7 @@ def run_arm(  # noqa: PLR0913
         method_settings: the gridless methods' setting, recorded whenever given.
         timeout: seconds per OSLOM call.
         omega_budget_gib: see :func:`stability_or_reason`.
-        score_graph: the corpus's weighted graph, for `dwo_modularity_w`, or None to omit it.
+        score_graph: the dataset's weighted graph, for `dwo_modularity_w`, or None to omit it.
         keep_covers: a directory for every seed's cover, one file each, or None to keep none.
         provenance: extra fields for each cover file, such as the loader options.
 
@@ -554,7 +554,7 @@ def save_cover(directory: Path, cover: Mapping[Any, Sequence[Any]], **meta: Any)
 
     Arguments:
         directory: where to write, created if absent.
-        cover: community -> members, as the detectors return it.
+        cover: community -> members, as the methods return it.
         **meta: identifying fields, of which `graph`, `method`, `arm`, `threshold`, and `seed` name the file.
 
     Returns:
@@ -618,7 +618,7 @@ def load_sweep_covers(path: Path, nodes: Iterable[Any]) -> list[dict[Any, list[A
     return covers
 
 
-# an arm is one weight treatment crossed with one detector
+# a configuration is one weight treatment crossed with one method
 WEIGHT_ARMS = ('unweighted', 'weighted')
 METHODS = ('oslom', 'slpa', 'ego_splitting', 'cd_dawn')
 ALL_ARMS = tuple(f'{weight}:{method}' for weight in WEIGHT_ARMS for method in METHODS)
@@ -626,16 +626,16 @@ DEFAULT_ARMS = tuple(f'{weight}:{method}' for weight in WEIGHT_ARMS for method i
 
 
 def parse_arms(values: list[str] | None) -> list[tuple[bool, str]]:
-    """Resolve arm names into the (weighted, method) pairs.
+    """Resolve configuration names into the (weighted, method) pairs.
 
     Arguments:
-        values: names as `weight:method`, or None for the four OSLOM and SLPA arms.
+        values: names as `weight:method`, or None for the four OSLOM and SLPA configurations.
 
     Returns:
         The pairs, in the order given.
 
     Raises:
-        ValueError: on a name that is not an arm, listing the ones that are.
+        ValueError: on a name that is not a configuration, listing the ones that are.
 
     """
     if not values:
@@ -656,7 +656,7 @@ def identity(row: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def load_existing(path: Path) -> list[dict[str, Any]]:
-    """Read the arms already recorded at `path`.
+    """Read the configurations already recorded at `path`.
 
     Arguments:
         path: the output file.

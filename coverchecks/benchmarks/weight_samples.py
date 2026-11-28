@@ -1,4 +1,4 @@
-"""Empirical edge-weight samples for planted suites with realistic weights."""
+"""Empirical edge-weight samples, from which the real-weight suite draws its weights."""
 
 from __future__ import annotations
 

@@ -240,7 +240,7 @@ def load_ground_truth(
     data_dir: str | Path = 'data',
     options: dict[str, Any] | None = None,
 ) -> dict[int, list[Any]] | None:
-    """Return a dataset's ground-truth cover, or None if it does not have one.
+    """Return a dataset's reference cover, or None if it does not have one.
 
     Arguments:
         name: Dataset name, as passed to :func:`load_dataset`

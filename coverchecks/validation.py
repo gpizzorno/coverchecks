@@ -1,4 +1,4 @@
-"""Module to validate a quality measure,any callable `measure(graph, cover)` that returns one score, against a planted cover."""
+"""Module to validate a quality measure, any callable `measure(graph, cover)` that returns one score, against a planted cover."""
 
 from __future__ import annotations
 

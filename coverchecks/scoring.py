@@ -47,7 +47,7 @@ def _score_against_reference(
     reference: Mapping[Any, Sequence[Any]],
     nodes: list[Any] | None,
 ) -> dict[str, float]:
-    """Score one detected cover against a ground-truth cover.
+    """Score one detected cover against a reference cover.
 
     NMI is NMI_max (McDaid et al. 2013). Above :data:`coverchecks.diagnostics.OMEGA_BUDGET_GIB`,
     Omega is computed exactly by :func:`~coverchecks.metrics.omega_index.omega_index_by_moments` where
@@ -57,7 +57,7 @@ def _score_against_reference(
 
     Arguments:
         detected: Cover produced by the algorithm.
-        reference: Ground-truth cover.
+        reference: Reference cover.
         nodes: Node universe, normally every node in the graph.
 
     Returns:
@@ -244,9 +244,9 @@ ARM_SUFFIX = '_arm'
 
 
 def flatten_arms(params: dict[str, Any]) -> dict[str, Any]:
-    """Merge every `*_arm` bundle into the parameters of a detector.
+    """Merge every `*_arm` bundle into the parameters of a method.
 
-    The bundles themselves are kept, so that a row still records its arm.
+    The bundles themselves are kept, so that a row still records its configuration.
 
     Arguments:
         params: one grid combination.
@@ -278,11 +278,11 @@ def detection_view(
     graph: nx.Graph | nx.DiGraph,
     params: dict[str, Any],
 ) -> tuple[nx.Graph | nx.DiGraph, str | None]:
-    """Return the graph run by a detector under the combination's weight mode, and its attribute.
+    """Return the graph run by a method under the combination's weight mode, and its attribute.
 
     The `weights` key selects one of :data:`coverchecks.weights.WEIGHT_MODES`, with `weights_seed`
     fixing a permutation. Without it, the graph is returned unchanged with `params.get('weight')`.
-    Only the detector sees the view, and every measure is scored on the graph as loaded.
+    Only the method sees the view, and every measure is scored on the graph as loaded.
     """
     if 'weights' not in params:
         return graph, params.get('weight')
@@ -290,7 +290,7 @@ def detection_view(
 
 
 def cover_measures(graph: nx.Graph | nx.DiGraph, cover: Mapping[Any, Sequence[Any]]) -> dict[str, float]:
-    """Return a seed's reference-free battery columns beyond Q_ov/DQ/LQ.
+    """Return a seed's reference-free diagnostic columns beyond Q_ov/DQ/LQ.
 
     The shape columns of :func:`coverchecks.diagnostics.battery_shape` under a `shape_` prefix, and Q_dwo
     as `dwo_modularity`, with every edge at weight 1, and as `dwo_modularity_w`, on the graph's own
@@ -394,7 +394,7 @@ def score_parameter_set(  # noqa: PLR0913, PLR0915
     max_community_size = params.get('max_community_size', 200)
     target_size_range = params.get('target_size_range', (12, 100))
     use_dlpa_weights = params.get('use_dlpa_weights', False)
-    # SLPA reads any `weight` attribute it finds, so an unweighted arm needs a stripped view
+    # SLPA reads any `weight` attribute it finds, so an unweighted configuration needs a stripped view
     # the measures are scored on `graph`, not on the view
     detect_graph, _ = detection_view(graph, params)
     per_seed_measures: list[dict[str, float]] = []

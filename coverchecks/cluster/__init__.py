@@ -1,4 +1,4 @@
-"""Cluster execution harness for parameter sweeps of community detectors."""
+"""Cluster execution harness for parameter sweeps of community detection methods."""
 
 from coverchecks.cluster.aggregate import (
     aggregate_runs,

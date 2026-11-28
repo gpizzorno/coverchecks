@@ -104,7 +104,7 @@ def compare_dlpa(aggregated: pd.DataFrame, metric: str = 'ov_modularity_mean') -
     """Compare each setting's aggregated DLPA mean to its standard mean.
 
     The comparison is unpaired, so it inherits the between-subsample spread, and
-    :func:`paired_dlpa_comparison` pairs the arms within each subsample.
+    :func:`paired_dlpa_comparison` pairs the configurations within each subsample.
 
     Arguments:
         aggregated: Output of :func:`aggregate_runs`, which must include ``use_dlpa_weights``
@@ -139,7 +139,7 @@ def paired_dlpa_comparison(
     metric: str = 'ov_modularity_mean',
     confidence: float = 0.95,
 ) -> pd.DataFrame:
-    """Compare the DLPA and standard arms as a paired difference within each subsample.
+    """Compare the DLPA and standard configurations as a paired difference within each subsample.
 
     Arguments:
         run_dirs: One run directory per subsample, all sharing a parameter grid
@@ -151,7 +151,7 @@ def paired_dlpa_comparison(
         (half-width), ``n_pairs``, and ``significant`` (whether the interval excludes zero)
 
     Raises:
-        ValueError: If no results were found, or the DLPA arm was not swept
+        ValueError: If no results were found, or the DLPA configuration was not swept
         KeyError: If ``metric`` is not in the results
 
     """
@@ -190,7 +190,7 @@ def paired_dlpa_comparison(
     standard = combined[~is_dlpa].set_index([*keys, 'run_dir'])[metric]
     dlpa = combined[is_dlpa].set_index([*keys, 'run_dir'])[metric]
 
-    # keep only the settings measured in both arms on the same subsample
+    # keep only the settings measured in both configurations on the same subsample
     paired = pd.concat({'standard': standard, 'dlpa': dlpa}, axis=1, join='inner').reset_index()
     paired['delta'] = paired['dlpa'] - paired['standard']
 

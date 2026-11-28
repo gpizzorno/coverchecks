@@ -1,4 +1,4 @@
-"""Detector dispatch for the cluster harness."""
+"""Method dispatch for the cluster harness."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ from coverchecks.werw import weighted_by_werw
 
 Detector = Callable[[nx.Graph | nx.DiGraph, dict[str, Any], int], dict[int, list[Any]]]
 
-# WERW arms: 'none' (unweighted), 'reinforced' (De Meo et al.'s Algorithm 1), and 'uniform' (their Definition 3)
+# WERW configurations: 'none' (unweighted), 'reinforced' (De Meo et al.'s Algorithm 1), and 'uniform' (Definition 3)
 _WERW_ARMS = {'none', 'reinforced', 'uniform'}
 
 
@@ -99,7 +99,7 @@ def _oslom_detector(
 
 
 class _OslomStreamDetector:
-    """OSLOM as a consensus base detector.
+    """OSLOM as a consensus base method.
 
     Exposed as callable that can be pickled. With `weighted`, weights are read only from
     a graph carrying :data:`coverchecks.consensus.CONSENSUS_GRAPH`, never from the input graph.
@@ -142,7 +142,7 @@ DEFAULT_STREAM_TIMEOUT = 5400
 
 
 def stream_timeout() -> int:
-    """Return the per-call OSLOM limit for a consensus stream or a battery sweep, in seconds.
+    """Return the per-call OSLOM limit for a consensus stream or a diagnostics sweep, in seconds.
 
     The limit is read from :data:`TIMEOUT_ENV`, not the grid.
     """
@@ -155,7 +155,7 @@ def _consensus_oslom(
     params: dict[str, Any],
     seed: int,
 ) -> dict[int, list[Any]]:
-    """Run one consensus-clustering stream with OSLOM as the base detector.
+    """Run one consensus-clustering stream with OSLOM as the base method.
 
     Consensus clustering follows Lancichinetti and Fortunato (2012). Each call is one independent
     stream, so a sweep puts the stream index in the grid and sets `n_seeds: 1`. The `n_runs` runs of
@@ -408,7 +408,7 @@ def run_parameter_set(  # noqa: PLR0913
     gt_scored: list[dict[str, Any]] = []
     shape_runs: list[dict[str, float]] = []
     per_seed_measures: list[dict[str, float]] = []
-    # numeric `notes` a detector attaches to its cover
+    # numeric `notes` a method attaches to its cover
     # one value per seed (e.g. CoDA's K)
     notes: dict[str, list[float]] = {}
 

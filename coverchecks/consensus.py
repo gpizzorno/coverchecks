@@ -19,7 +19,7 @@ DEFAULT_TAU = 0.5
 DEFAULT_MAX_ITERATIONS = 10
 
 # graph attribute marking a graph as a consensus matrix
-# a base detector reads the weights of a graph marked as such
+# a base method reads the weights of a graph marked as such
 # and ignores the original weights
 CONSENSUS_GRAPH = 'is_consensus_matrix'
 
@@ -112,7 +112,7 @@ def consensus_cover(  # noqa: PLR0913
 ) -> tuple[dict[Any, list[Any]], dict[str, Any]]:
     """Run the Lancichinetti-Fortunato procedure and return a reproducible cover.
 
-    The detector runs `n_runs` times, then `n_runs` times on their co-association matrix thresholded
+    The method runs `n_runs` times, then `n_runs` times on their co-association matrix thresholded
     at `tau`, repeating until every run agrees (Lancichinetti and Fortunato 2012). Without agreement,
     the cover returned is the final ensemble's :func:`most_representative`.
 
@@ -127,8 +127,8 @@ def consensus_cover(  # noqa: PLR0913
             seeds on the same graph once `n_runs` exceeds 1,000.
         initial_covers: Covers for iteration 1, if already computed. Must come from `n_runs`
             runs on `graph` itself.
-        map_fn: Runs each iteration's `n_runs` detector calls, which a process pool's `map`
-            parallelizes if the detector and graph are picklable.
+        map_fn: Runs each iteration's `n_runs` method calls, which a process pool's `map`
+            parallelizes if the method and graph are picklable.
         retain_dir: A directory to write every examined ensemble into, as
             `iter<k>_run<j>.json.gz`, with `report.json` holding the report and the fallback rule
             applied, or None to keep nothing.

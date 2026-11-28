@@ -22,7 +22,7 @@ def ring_of_cliques(n_cliques: int, clique_size: int = CLIQUE_SIZE) -> tuple[nx.
         clique_size: nodes per clique.
 
     Returns:
-        The graph, and the true cover as community id -> node ids.
+        The graph, and the reference cover as community id -> node ids.
 
     Raises:
         ValueError: if fewer than three cliques are requested, or the count is odd.
@@ -53,7 +53,7 @@ def pairwise_merged(cover: Mapping[Any, list[Any]]) -> dict[int, list[Any]]:
     """Fuse adjacent communities in pairs, halving the count.
 
     Arguments:
-        cover: the true cover, keyed by consecutive integers.
+        cover: the reference cover, keyed by consecutive integers.
 
     Returns:
         A cover with half as many communities, each the union of two adjacent ones.

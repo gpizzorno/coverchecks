@@ -1,4 +1,4 @@
-"""Module defining how edge weights are presented to detectors."""
+"""Module defining how edge weights are presented to methods."""
 
 from __future__ import annotations
 
@@ -92,12 +92,12 @@ def weight_view(
     across edges, and ``constant`` sets every weight to 1.0.
 
     Arguments:
-        graph: the corpus as loaded, weights included where it has them.
+        graph: the dataset as loaded, weights included where it has them.
         mode: one of :data:`WEIGHT_MODES`.
         seed: the permutation seed, required for ``permuted``.
 
     Returns:
-        ``(view, attribute)``, the graph to detect on and ``'weight'`` or None for the detector's
+        ``(view, attribute)``, the graph to detect on and ``'weight'`` or None for the method's
         weight argument. ``real``, and ``none`` on a graph without weights, return the input graph
         itself, not a copy.
 

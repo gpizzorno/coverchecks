@@ -1,4 +1,4 @@
-"""Ego-splitting (Epasto, Lattanzi & Paes Leme 2017) on directed, weighted graphs, with Leiden as the partitioner."""
+"""Ego-splitting (Epasto, Lattanzi & Paes Leme 2017) on directed, weighted graphs, partitioned by Leiden."""
 
 from __future__ import annotations
 

@@ -161,7 +161,7 @@ def run_unit(  # noqa: PLR0913
 ) -> Path:
     """Run one slice of a sweep, loading its graph from scratch, and return the part file written.
 
-    The graph is never shared between slices, because a detector such as ego-splitting depends on a
+    The graph is never shared between slices, because a method such as ego-splitting depends on a
     graph's internal order.
     """
     manifest = Manifest.load(run_dir)

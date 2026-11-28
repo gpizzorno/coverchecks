@@ -33,7 +33,7 @@ MIN_ACCEPTED_OVERLAP_PCT = 5.0
 
 @dataclass
 class DblpSubsample:
-    """A DBLP subgraph with its overlapping venue ground truth."""
+    """A DBLP subgraph with its overlapping reference cover of venues."""
 
     graph: nx.DiGraph
     ground_truth: dict[int, list[int]]

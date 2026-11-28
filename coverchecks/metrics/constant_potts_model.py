@@ -43,14 +43,14 @@ def cpm_quality(graph: nx.DiGraph, cover: Mapping[Any, Sequence[Any]], resolutio
 
 
 def cpm_truth_window(truth: tuple[int, int], rivals: Iterable[tuple[int, int]]) -> tuple[float, float]:
-    """Return the interval of `gamma` over which the truth scores at least every rival under CPM.
+    """Return the interval of `gamma` over which the reference cover scores at least every rival under CPM.
 
-    The truth scores at least as well as a rival `(E_r, P_r)` exactly when `gamma * (P_r - P_t) >= E_r - E_t`,
-    so a coarser rival (`P_r > P_t`) bounds `gamma` below, a finer one (`P_r < P_t`) bounds it above,
-    and a rival with the same `P` is outscored at every `gamma` or at none.
+    The reference cover scores at least as well as a rival `(E_r, P_r)` exactly when
+    `gamma * (P_r - P_t) >= E_r - E_t`, so a coarser rival (`P_r > P_t`) bounds `gamma` below, a finer one
+    (`P_r < P_t`) bounds it above, and a rival with the same `P` is outscored at every `gamma` or at none.
 
     Returns:
-        `(low, high)`, empty (`low > high`) when no `gamma` puts the truth on top of every rival.
+        `(low, high)`, empty (`low > high`) when no `gamma` puts the reference cover on top of every rival.
 
     """
     edges_t, pairs_t = truth
