@@ -1,0 +1,28 @@
+# Checks lint, types, floats, and runs the tests.
+
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e '.[dev]'
+      - name: Lint
+        run: ruff check coverchecks scripts tests
+      - name: Types
+        run: ty check coverchecks scripts tests
+      - name: The criteria paper's tables and figures
+        run: python -m coverchecks.report.criteria --check
+      - name: The comparison paper's tables and figures
+        run: python -m coverchecks.report.comparison --check
+      - name: Tests
+        run: python -m pytest -n auto -q
