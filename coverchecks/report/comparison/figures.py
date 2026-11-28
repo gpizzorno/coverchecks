@@ -6,7 +6,7 @@ from research_helpers.build import FIGURES, Registry
 from research_helpers.figures import apply_style
 
 from coverchecks.report import sources
-from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png
+from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png, _subplots
 
 comparison_figures = Registry(FIGURES)
 
@@ -73,11 +73,9 @@ def _realisation_range(triples: list[tuple[float, float, str]]) -> tuple[list[fl
 @comparison_figures.register('fig:methods-vs-mu')
 def methods_vs_mu() -> bytes:
     """Plot accuracy against the planted cover as the graphs get harder."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
-
     scores = sources.method_scores(methods=sources.COMPARISON_METHODS)
     apply_style(width='column')
-    figure, ax = plt.subplots()
+    figure, ax = _subplots()
 
     # the baseline is drawn first
     order = [sources.BASELINE, *(m for m in METHOD_MARKERS if m != sources.BASELINE)]
@@ -116,12 +114,10 @@ def methods_vs_mu() -> bytes:
 @comparison_figures.register('fig:overlap-margin')
 def overlap_margin() -> bytes:
     """Plot OSLOM's margin over the baseline against planted overlap, in the two mixing regimes."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
-
     scores = sources.method_scores()
     margins = sources.margin_over_baseline(scores, 'OSLOM')
     apply_style(width='column')
-    figure, ax = plt.subplots()
+    figure, ax = _subplots()
 
     regimes = (
         (rf'$\mu \leq {DETECTABLE_MU}$', lambda s: s.mixing <= DETECTABLE_MU, 'o', '-', NON_METHOD_DARK),
@@ -153,11 +149,9 @@ def overlap_margin() -> bytes:
 @comparison_figures.register('fig:weight-arm-accuracy')
 def weight_arm_accuracy() -> bytes:
     """Plot the cost in accuracy of passing weights to the method, paired graph by graph."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
-
     deltas = sources.weight_arm_deltas()
     apply_style(width='column')
-    figure, ax = plt.subplots()
+    figure, ax = _subplots()
 
     overlaps = sorted({d.planted_overlap for d in deltas})
     # every graph realization
@@ -187,11 +181,9 @@ def weight_arm_accuracy() -> bytes:
 @comparison_figures.register('fig:weight-arm-overlap')
 def weight_arm_overlap() -> bytes:
     """Plot how much overlap each configuration detects against how much was planted."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
-
     arms = sources.weight_arms()
     apply_style(width='column')
-    figure, ax = plt.subplots()
+    figure, ax = _subplots()
 
     styles = {
         'unweighted': ('o', '-', 'Method run unweighted', NON_METHOD_DARK),
@@ -225,13 +217,11 @@ def weight_arm_overlap() -> bytes:
 @comparison_figures.register('fig:recovery-by-cap')
 def recovery_by_cap() -> bytes:
     """Plot OSLOM's margin and its assignments as the membership cap rises."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
-
     cells = sources.multiplicity_margins()
     rows = {(r.suite, r.planted): r for r in sources.membership_recovery()}
     caps = sorted({cell.cap for cell in cells})
     apply_style(width='text')
-    figure, (left, right) = plt.subplots(1, 2)
+    figure, (left, right) = _subplots(1, 2)
     # the non-method ramp
     shades = dict(zip(caps, NON_METHOD_RAMP, strict=True))
     markers = dict(zip(caps, ('o', 's', '^', 'D'), strict=True))
@@ -286,12 +276,10 @@ def recovery_by_cap() -> bytes:
 @comparison_figures.register('fig:methods-scale')
 def methods_scale() -> bytes:
     """Plot accuracy against mu at 1,000, 10,000, and 50,000 nodes, with one panel per size."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
-
     methods = (sources.BASELINE, 'OSLOM', 'ego-splitting', 'CoDA')
     suites = (('lfr-om2', '1,000 nodes'), ('lfr10k', '10,000 nodes'), ('lfr50k', '50,000 nodes'))
     apply_style(width='text')
-    figure, axes = plt.subplots(1, len(suites), sharey=True)
+    figure, axes = _subplots(1, len(suites), sharey=True)
     colors = _method_colors()
     for ax, (suite, title) in zip(axes, suites, strict=True):
         scores = sources.method_scores(suite, methods=methods)
@@ -325,15 +313,13 @@ def methods_scale() -> bytes:
 @comparison_figures.register('fig:timing')
 def timing() -> bytes:
     """Plot runtime against graph size and against density, in two panels."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
-
     ladder = sources.timings()
     large = sources.timing_sizes()
     density = sources.timing_density()
     degrees = list(sources.TIMING_DEGREES.values())
     _small, big = sources.TIMING_DENSITY_SIZES
     apply_style(width='text')
-    figure, (left, right) = plt.subplots(1, 2)
+    figure, (left, right) = _subplots(1, 2)
     colors = _method_colors()
     plotted: list[float] = []
     lower_bounds: list[float] = []

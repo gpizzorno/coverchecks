@@ -12,7 +12,7 @@ from coverchecks.report import sources
 if TYPE_CHECKING:
     from matplotlib.artist import Artist
 
-from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png
+from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png, _subplots
 
 criteria_figures = Registry(FIGURES)
 
@@ -23,14 +23,13 @@ DATASET_MARKERS = {'Enron (internal)': 'o', 'Enron (full)': 's', 'Advogato': '^'
 @criteria_figures.register('fig:stability-debris')
 def stability_debris() -> bytes:
     """Plot run-to-run stability against the share of very small communities, with one point per configuration."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
     from matplotlib.patches import Patch  # noqa: PLC0415
 
     arms = sources.diagnostic_arms()
     # half width (`\floatcolumn`)
     apply_style(width='column')
 
-    figure, ax = plt.subplots()
+    figure, ax = _subplots()
     corpora = list(dict.fromkeys(arm.corpus for arm in arms))
     missing = {arm.corpus for arm in arms} - set(DATASET_MARKERS)
     if missing:
@@ -161,12 +160,10 @@ STABILITY_METHODS = ('OSLOM', 'SLPA')
 @criteria_figures.register('fig:stability-regime')
 def stability_regime() -> bytes:
     """Plot accuracy, stability, and the share of very small communities by mixing parameter."""
-    import matplotlib.pyplot as plt  # noqa: PLC0415
-
     apply_style(width='text')
     suites = list(sources.STABILITY_SUITES)
     assert set(suites) == set(REGIME_TITLES), 'every planted family needs a title'
-    figure, axes = plt.subplots(1, len(suites), sharey=True, figsize=(7.0, 2.6))
+    figure, axes = _subplots(1, len(suites), sharey=True, figsize=(7.0, 2.6))
     for ax, suite in zip(axes, suites, strict=True):
         for method in STABILITY_METHODS:
             colour = METHOD_COLOURS[method]

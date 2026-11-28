@@ -78,3 +78,48 @@ def test_each_document_builds_and_reads_its_floats_in_directories_of_its_own() -
     companion = {comparison.build_dir(comparison_tables), comparison.build_dir(comparison_figures),
                  comparison.install_dir(comparison_tables), comparison.install_dir(comparison_figures)}
     assert criteria.isdisjoint(companion)
+
+
+# --- the figures' bytes ---------------------------------------------------------------------------
+
+
+def test_a_figure_is_written_from_its_pixels_alone() -> None:
+    """The PNG holds the header, the resolution, the data, and the end, and decodes to the pixels Agg drew."""
+    import io  # noqa: PLC0415
+    import struct  # noqa: PLC0415
+
+    import matplotlib.pyplot as plt  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    from research_helpers.figures import apply_style, render  # noqa: PLC0415
+
+    from coverchecks.report.common import _png, _subplots  # noqa: PLC0415
+
+    held = plt.get_fignums()
+    apply_style(width='column')
+    figure, ax = _subplots()
+    ax.plot([0, 1, 2], [0, 1, 0], marker='o')
+    written = _png(figure)
+    drawn = np.asarray(Image.open(io.BytesIO(render(figure, tight=False))).convert('RGBA'))
+
+    chunks, at = [], 8
+    while at < len(written):
+        length, kind = struct.unpack('>I4s', written[at:at + 8])
+        chunks.append(kind)
+        at += 12 + length
+    assert written[:8] == b'\x89PNG\r\n\x1a\n'
+    assert chunks == [b'IHDR', b'pHYs', b'IDAT', b'IEND']
+    image = Image.open(io.BytesIO(written))
+    assert round(image.info['dpi'][0]) == 300
+    assert np.array_equal(np.asarray(image.convert('RGBA')), drawn)
+    assert plt.get_fignums() == held
+
+
+def test_no_figure_is_drawn_through_pyplot() -> None:
+    """A GUI backend resizes a pyplot figure to whole screen pixels, so every emitter draws on `_subplots`."""
+    import inspect  # noqa: PLC0415
+
+    for registry in (criteria_figures, comparison_figures):
+        module = inspect.getmodule(next(iter(registry)).emitter)
+        assert module is not None
+        assert 'pyplot' not in inspect.getsource(module), module
