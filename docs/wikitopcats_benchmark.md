@@ -89,12 +89,12 @@ The draw is seeded, so the command rebuilds the 25 subsamples above. Its options
 
 | Option | Default | Effect |
 |---|---:|---|
-| `--min-category-size`,<br />`--max-category-size` | 50, 400 | size band of the categories |
-| `--min-shared` | 10 | snowball's tightness (a higher value gives smaller, more coherent subsamples) |
-| `--max-categories` | 60 | category budget |
-| `--target-nodes` | 8,000 | article budget (whichever budget is reached first stops the snowball) |
-| `--min-categories`,<br />`--min-nodes` | 20, 1,000 | the screen |
-| `--random-seed` | 42 | seed draw |
+| `--min-category-size`,<br />`--max-category-size` | 50, 400 | Size band of the categories. |
+| `--min-shared` | 10 | Snowball's tightness (a higher value gives smaller, more coherent subsamples). |
+| `--max-categories` | 60 | Category budget. |
+| `--target-nodes` | 8,000 | Article budget (whichever budget is reached first stops the snowball). |
+| `--min-categories`,<br />`--min-nodes` | 20, 1,000 | The screen. |
+| `--random-seed` | 42 | Seed draw. |
 
 Each file holds the induced edge list, the reference cover, the category names, and the parameters of the construction. A rebuild reads the 481 MB source, so the files are best built once and copied to the machine that runs the sweeps.
 
@@ -117,8 +117,8 @@ A sweep reports two kinds of agreement under similar names.
 
 | Columns | Agreement between | Criterion |
 |---|---|---|
-| `omega_mean`, `onmi_mean`, `ari_mean` | the covers of different seeds | Stability |
-| `gt_omega_mean`, `gt_onmi_mean`, `gt_f1_mean` | each seed's cover and the categories | Accuracy |
+| `omega_mean`, `onmi_mean`, `ari_mean` | The covers of different seeds. | Stability |
+| `gt_omega_mean`, `gt_onmi_mean`, `gt_f1_mean` | Each seed's cover and the categories. | Accuracy |
 
 Accuracy is scored over all of a subsample's nodes, so a node that a method leaves out of every community counts against it. `gt_onmi` is NMI_max (McDaid et al. 2013), not the normalization of Lancichinetti et al. (2009), which does not reach zero for unrelated covers. On one subsample, the latter scored a single all-node community 0.5000 and a cover detected on the same graph 0.0171, whereas NMI_max scored the single community zero (the criteria paper, Section 3.3).
 
