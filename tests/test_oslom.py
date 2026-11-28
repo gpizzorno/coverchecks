@@ -7,6 +7,8 @@ against its configuration-model null, so an empty cover is a correct answer, not
 
 from __future__ import annotations
 
+import ast
+import inspect
 from pathlib import Path
 
 import networkx as nx
@@ -294,6 +296,47 @@ def test_the_vendored_archive_is_not_committed() -> None:
     """OSLOM ships with no licence, so only the archive's provenance is tracked (`vendor/oslom/README.md`)."""
     ignore_rules = (_REPO_ROOT / '.gitignore').read_text()
     assert 'vendor/oslom/*.tar.gz' in ignore_rules
+
+
+def test_only_the_first_hierarchical_level_is_ever_read() -> None:
+    r"""The higher-level count is inert because only level 0 is read, a property of the call site.
+
+    `coverchecks.methods.oslom.oslom` defaults to `level=0` and parses OSLOM's `tp`, and nothing in the pipeline opens
+    `tp1` or above, the files the higher-level runs produce.
+    """
+    assert inspect.signature(oslom).parameters['level'].default == 0
+
+    # one call site forwards a level, whatever the sweep's parameter dictionary holds
+    # nothing puts a level in one, so every deposited cover is level 0
+    forwarding, hard_coded = [], []
+    for path in [*(_REPO_ROOT / 'coverchecks').rglob('*.py'), *(_REPO_ROOT / 'scripts').rglob('*.py')]:
+        for node in ast.walk(ast.parse(path.read_text())):
+            if not isinstance(node, ast.Call):
+                continue
+            called = getattr(node.func, 'attr', None) or getattr(node.func, 'id', None)
+            if called != 'oslom':
+                continue
+            asked = next((kw for kw in node.keywords if kw.arg == 'level'), None)
+            if asked is None:
+                continue
+            (forwarding if isinstance(asked.value, ast.Call) else hard_coded).append(path)
+    assert not hard_coded, hard_coded
+    assert len(forwarding) == 1, forwarding
+
+    # one exception, `scripts/eval_mall_enron.py`, reads every level through `oslom_levels` to count communities
+    # per level as Mall et al. report them
+    # it produces counts, never a cover either paper scores, and stays the only reader
+    level_counter = _REPO_ROOT / 'scripts' / 'eval_mall_enron.py'
+    grids = [*(_REPO_ROOT / 'coverchecks' / 'cluster').rglob('*.py'), *(_REPO_ROOT / 'scripts').rglob('*.py')]
+    setters = [path for path in grids
+               if path not in (forwarding[0], level_counter) and "'level':" in path.read_text()
+               and 'oslom' in path.read_text().lower()]
+    assert not setters, setters
+    readers = [path for path in [*(_REPO_ROOT / 'coverchecks').rglob('*.py'), *(_REPO_ROOT / 'scripts').rglob('*.py')]
+               for node in ast.walk(ast.parse(path.read_text()))
+               if isinstance(node, ast.Call)
+               and (getattr(node.func, 'attr', None) or getattr(node.func, 'id', None)) == 'oslom_levels']
+    assert readers == [level_counter], readers
 
 
 @pytest.mark.oslom
