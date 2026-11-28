@@ -10,30 +10,71 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
+import os
+import subprocess
 import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
+import networkx as nx
 
-from test_link_communities import CUTS, as_text, run_package  # noqa: E402  # ty: ignore[import-not-found]
-
-from coverchecks.datasets import load_dataset  # noqa: E402
-from coverchecks.methods.link_communities import (  # noqa: E402
+from coverchecks.datasets import load_dataset
+from coverchecks.methods.link_communities import (
     DENSITY,
     HEIGHT,
     HEIGHT_DECIMALS,
     link_communities,
     link_dendrogram,
 )
+from coverchecks.methods.wecan import DEFAULT_RLIB
+
+ROOT = Path(__file__).resolve().parents[1]
+# the height cuts compared besides the density cut
+CUTS = (0.3, 0.5, 0.7, 0.8, 0.9)
 
 LFR_FIRST_REALISATION = [
     f'lfr:lfr_mu{mu:02d}_on{on}_om2' for mu in (10, 20, 30, 40, 50, 60, 70, 75, 80) for on in (0, 100, 300, 500)
 ]
 REAL = ['email-eu-core', *(f'wikitopcats:sub0{i}' for i in range(5))]
+
+
+_DRIVER = r"""
+suppressMessages({ .libPaths(c(Sys.getenv('R_LIBS_USER'), .libPaths())); library(linkcomm) })
+a <- commandArgs(trailingOnly = TRUE)
+el <- utils::read.table(a[1], sep = '\t', colClasses = 'character')
+setwd(tempdir())
+x <- getLinkCommunities(el, hcmethod = 'single', edglim = 1e9, directed = a[3] == '1',
+                        dirweight = 0.5, plot = FALSE, verbose = FALSE)
+nodes_of <- function(obj) lapply(split(as.character(obj$nodeclusters$node), obj$nodeclusters$cluster), sort)
+quote <- function(v) paste0('[', paste0('"', v, '"', collapse = ','), ']')
+covers <- function(L) paste0('[', paste(vapply(L, quote, ''), collapse = ','), ']')
+cuts <- lapply(as.numeric(strsplit(a[4], ',')[[1]]), function(h) {
+  y <- tryCatch(suppressMessages(newLinkCommsAt(x, cutat = h)), error = function(e) NULL)
+  if (is.null(y)) list() else unname(nodes_of(y))
+})
+writeLines(sprintf('{"pdmax": %.17g, "n_edges": %d, "clusters": %s, "cuts": [%s]}', x$pdmax, nrow(x$edgelist),
+                   covers(unname(nodes_of(x))), paste(vapply(cuts, covers, ''), collapse = ',')), a[2])
+"""
+
+
+def run_package(graph: nx.Graph, workdir: Path, *, directed: bool = True) -> dict:
+    """Run `linkcomm` on `graph`'s edges in their order, in memory and with single linkage."""
+    edges = workdir / 'edges.tsv'
+    edges.write_text(''.join(f'{u}\t{v}\n' for u, v in graph.edges()))
+    driver = workdir / 'driver.R'
+    driver.write_text(_DRIVER)
+    out = workdir / 'out.json'
+    env = {**os.environ, 'R_LIBS_USER': os.environ.get('R_LIBS_USER') or str(DEFAULT_RLIB)}
+    subprocess.run(['Rscript', '--vanilla', str(driver), str(edges), str(out), '1' if directed else '0',
+                    ','.join(map(str, CUTS))], check=True, capture_output=True, env=env, timeout=3600)
+    return json.loads(out.read_text())
+
+
+def as_text(cover: list | dict) -> list[list[str]]:
+    """Return a cover as sorted lists of node names, so that covers read from R and Python compare."""
+    clusters = cover.values() if isinstance(cover, dict) else cover
+    return sorted(sorted(str(node) for node in members) for members in clusters)
 
 
 def check(name: str, data_dir: Path) -> dict:

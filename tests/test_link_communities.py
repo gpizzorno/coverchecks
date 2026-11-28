@@ -2,14 +2,14 @@
 
 The first reference, always run, is a literal rendering of the package's C++ in plain Python, with set neighbourhoods,
 the directed weights pair by pair, a naive single linkage, and the partition density recomputed after each group of
-merges. The second is the package itself, through `Rscript`, skipped unless R can load it from the tools folder's
-`rlib/` (`bash scripts/build_linkcomm_rlib.sh` builds it).
+merges. The second is the package itself, through `Rscript` and `scripts/check_link_communities.py`, run by
+`pytest -m linkcomm` once `bash scripts/build_linkcomm_rlib.sh` has built it.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import itertools
-import json
 import os
 import random
 import subprocess
@@ -32,7 +32,13 @@ from coverchecks.methods.link_communities import (
 )
 from coverchecks.methods.wecan import DEFAULT_RLIB
 
-CUTS = (0.3, 0.5, 0.7, 0.8, 0.9)
+ROOT = Path(__file__).resolve().parents[1]
+_SPEC = importlib.util.spec_from_file_location('check_link_communities', ROOT / 'scripts' / 'check_link_communities.py')
+assert _SPEC is not None
+assert _SPEC.loader is not None
+package_check = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(package_check)
+CUTS, as_text = package_check.CUTS, package_check.as_text
 
 
 def _random_digraph(seed: int) -> nx.DiGraph:
@@ -231,23 +237,6 @@ def test_an_empty_graph_has_no_communities() -> None:
 # the package itself
 # ---------------------------------------------------------------------------
 
-_DRIVER = r"""
-suppressMessages({ .libPaths(c(Sys.getenv('R_LIBS_USER'), .libPaths())); library(linkcomm) })
-a <- commandArgs(trailingOnly = TRUE)
-el <- utils::read.table(a[1], sep = '\t', colClasses = 'character')
-setwd(tempdir())
-x <- getLinkCommunities(el, hcmethod = 'single', edglim = 1e9, directed = a[3] == '1',
-                        dirweight = 0.5, plot = FALSE, verbose = FALSE)
-nodes_of <- function(obj) lapply(split(as.character(obj$nodeclusters$node), obj$nodeclusters$cluster), sort)
-quote <- function(v) paste0('[', paste0('"', v, '"', collapse = ','), ']')
-covers <- function(L) paste0('[', paste(vapply(L, quote, ''), collapse = ','), ']')
-cuts <- lapply(as.numeric(strsplit(a[4], ',')[[1]]), function(h) {
-  y <- tryCatch(suppressMessages(newLinkCommsAt(x, cutat = h)), error = function(e) NULL)
-  if (is.null(y)) list() else unname(nodes_of(y))
-})
-writeLines(sprintf('{"pdmax": %.17g, "n_edges": %d, "clusters": %s, "cuts": [%s]}', x$pdmax, nrow(x$edgelist),
-                   covers(unname(nodes_of(x))), paste(vapply(cuts, covers, ''), collapse = ',')), a[2])
-"""
 
 
 def _r_has_linkcomm() -> bool:
@@ -264,31 +253,14 @@ def _r_has_linkcomm() -> bool:
 needs_linkcomm = pytest.mark.skipif(not _r_has_linkcomm(), reason='R cannot load linkcomm (scripts/build_linkcomm_rlib.sh)')
 
 
-def run_package(graph: nx.DiGraph, workdir: Path, *, directed: bool = True) -> dict:
-    """Run `linkcomm` on `graph`'s edges in their order, in memory and with single linkage."""
-    edges = workdir / 'edges.tsv'
-    edges.write_text(''.join(f'{u}\t{v}\n' for u, v in graph.edges()))
-    driver = workdir / 'driver.R'
-    driver.write_text(_DRIVER)
-    out = workdir / 'out.json'
-    env = {**os.environ, 'R_LIBS_USER': os.environ.get('R_LIBS_USER') or str(DEFAULT_RLIB)}
-    subprocess.run(['Rscript', '--vanilla', str(driver), str(edges), str(out), '1' if directed else '0',
-                    ','.join(map(str, CUTS))], check=True, capture_output=True, env=env, timeout=3600)
-    return json.loads(out.read_text())
-
-
-def as_text(cover: list | dict) -> list[list[str]]:
-    clusters = cover.values() if isinstance(cover, dict) else cover
-    return sorted(sorted(str(node) for node in members) for members in clusters)
-
-
+@pytest.mark.linkcomm
 @needs_linkcomm
 @pytest.mark.parametrize('seed', range(12))
 def test_matches_the_package(seed: int, tmp_path: Path) -> None:
     """The links kept, the density cut's height, and the covers at it and at five height cuts match `linkcomm`'s."""
     graph = _random_digraph(seed)
     directed = seed % 3 != 2
-    reference = run_package(graph, tmp_path, directed=directed)
+    reference = package_check.run_package(graph, tmp_path, directed=directed)
     dendrogram = link_dendrogram(graph, directed=directed)
     assert dendrogram.n_links == reference['n_edges']
     assert dendrogram.density_cut() == pytest.approx(reference['pdmax'], abs=10 ** -HEIGHT_DECIMALS / 2)
