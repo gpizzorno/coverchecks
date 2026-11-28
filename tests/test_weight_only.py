@@ -76,6 +76,7 @@ def test_a_weight_only_graph_regenerates_from_its_record(tmp_path: Path) -> None
     replicates.verify_generator(path, generate_lfr, tmp_path)
 
 
+@pytest.mark.oslom
 @pytest.mark.skipif(not DEFAULT_BINARY.exists(), reason='OSLOM binary not built')
 def test_a_clean_weight_only_channel_is_read_by_the_weighted_arm_alone() -> None:
     """The weights-only check of `tests/test_oslom.py`, on the suite's generator.

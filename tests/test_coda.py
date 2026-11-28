@@ -85,6 +85,7 @@ def test_the_call_takes_a_fixed_k_or_a_selection_list_but_not_both(planted) -> N
         coda(planted, 5, seed=1, binary=Path('/nonexistent/coda_coverchecks'))
 
 
+@pytest.mark.coda
 @built
 def test_a_fixed_k_fit_repeats_exactly_at_one_seed_and_records_its_k(planted) -> None:
     first, again = coda(planted, 8, seed=42), coda(planted, 8, seed=42)
@@ -96,6 +97,7 @@ def test_a_fixed_k_fit_repeats_exactly_at_one_seed_and_records_its_k(planted) ->
     assert set().union(*map(set, first.values())) <= set(planted.nodes())
 
 
+@pytest.mark.coda
 @built
 @pytest.mark.skipif(not STOCK_BINARY.exists(), reason='the stock driver is built beside coda_coverchecks')
 def test_the_driver_reproduces_the_stock_driver_at_one_thread(planted, tmp_path) -> None:
@@ -118,12 +120,14 @@ def test_the_driver_reproduces_the_stock_driver_at_one_thread(planted, tmp_path)
         assert {frozenset(c[index]) for c in ours if len(c[index]) >= MIN_COMMUNITY_SIZE} == stock(side)
 
 
+@pytest.mark.coda
 @built
 def test_held_out_selection_chooses_from_its_list(planted) -> None:
     cover = coda(planted, None, seed=42, select=(5, 6, 8))
     assert cover.notes['coda_k'] in {5, 6, 8}
 
 
+@pytest.mark.coda
 @built
 def test_the_harness_row_carries_the_k_each_seed_fitted(planted) -> None:
     """A relative setting resolves on the graph, and the row records the result as `coda_k_min`, `_max`, and `_mean`."""

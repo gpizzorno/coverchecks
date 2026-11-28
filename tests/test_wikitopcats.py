@@ -266,6 +266,7 @@ def test_stats_reports_overlap_and_directedness(fake_wikitopcats: Path) -> None:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.network
 @needs_real_data
 def test_real_categories_match_published_counts() -> None:
     """The full category count detects a corrupted or truncated download."""
@@ -276,6 +277,7 @@ def test_real_categories_match_published_counts() -> None:
     assert 10_000 < len(band) < 17_364, 'default band should keep most but not all categories'
 
 
+@pytest.mark.network
 @needs_real_data
 def test_real_subsample_is_directed_and_overlapping() -> None:
     sub = build_subsamples(REAL_DATA, n_subsamples=1, target_nodes=3000, random_seed=42)[0]

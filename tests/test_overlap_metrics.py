@@ -9,6 +9,7 @@ import tracemalloc
 
 import networkx as nx
 import pytest
+from cdlib import evaluation as cdlib_evaluation
 
 from coverchecks.methods.slpa import slpa
 from coverchecks.metrics.adjusted_rand_index import ari_ov
@@ -244,12 +245,6 @@ def test_stability_rejects_unknown_metric() -> None:
 # ---------------------------------------------------------------------------
 # checks against cdlib's reference implementations
 # ---------------------------------------------------------------------------
-
-cdlib_evaluation = pytest.importorskip(
-    'cdlib.evaluation',
-    reason='cdlib is an optional dev dependency used only to cross-check these metrics',
-)
-
 
 def _as_node_clustering(cover: dict[int, list[str]], n_nodes: int):
     import networkx as nx  # noqa: PLC0415

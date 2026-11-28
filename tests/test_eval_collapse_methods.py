@@ -19,8 +19,6 @@ from coverchecks.datasets import load_ground_truth
 
 DATASET = 'lfr:lfr_mu30_on300_om2'
 STEM = 'lfr_mu30_on300_om2'
-needs_data = pytest.mark.skipif(not Path('data/lfr-benchmarks/lfr_mu30_on300_om2.json.gz').exists(),
-                                reason='LFR benchmarks not built -- run scripts/build_lfr.py')
 
 _SPEC = importlib.util.spec_from_file_location(
     'eval_collapse_methods', Path(__file__).parent.parent / 'scripts' / 'eval_collapse_methods.py')
@@ -57,7 +55,6 @@ def _node_labels(cover: dict[int, list] | None) -> dict[int, list[int]]:
     return held
 
 
-@needs_data
 def test_a_graphs_sweeps_are_gathered_from_every_root_and_the_planted_cover_scores_as_itself(tmp_path) -> None:
     truth = load_ground_truth(DATASET, 'data')
     planted = _node_labels(truth)
@@ -78,7 +75,6 @@ def test_a_graphs_sweeps_are_gathered_from_every_root_and_the_planted_cover_scor
     assert record['settings'][1]['detected']['omega'] == pytest.approx(0.0, abs=1e-9)
 
 
-@needs_data
 def test_a_setting_run_in_two_sweeps_is_refused(tmp_path) -> None:
     planted = _node_labels(load_ground_truth(DATASET, 'data'))
     _sweep(tmp_path / 'a', f'pbase_leiden_{STEM}', [(1.0, [planted])])

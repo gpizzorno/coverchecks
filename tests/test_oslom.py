@@ -117,6 +117,7 @@ def _planted(n_blocks: int = 6, size: int = 60, seed: int = 3) -> nx.DiGraph:
     return graph
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_planted_blocks_are_recovered() -> None:
     graph = _planted()
@@ -128,6 +129,7 @@ def test_planted_blocks_are_recovered() -> None:
     assert len(cover) == 6, f'expected six planted blocks, got sizes {sizes}'
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_arbitrary_node_labels_survive_the_round_trip() -> None:
     """The wrapper relabels to integers for OSLOM and restores the caller's own ids."""
@@ -141,6 +143,7 @@ def test_arbitrary_node_labels_survive_the_round_trip() -> None:
     assert all(isinstance(node, str) for node in returned)
 
 
+@pytest.mark.oslom
 @needs_undirected_binary
 def test_small_dense_blocks_are_still_recovered() -> None:
     """Four blocks of twelve, small for a significance-based method, are recovered.
@@ -158,6 +161,7 @@ def test_small_dense_blocks_are_still_recovered() -> None:
     assert sorted(len(v) for v in oslom(graph, runs=1, higher_runs=1, seed=42).values()) == [12] * 4
 
 
+@pytest.mark.oslom
 @needs_undirected_binary
 def test_higher_hierarchical_levels_are_reachable_and_may_be_empty() -> None:
     """`level` picks which of OSLOM's hierarchy files to read, and the upper ones can be empty."""
@@ -171,6 +175,7 @@ def test_higher_hierarchical_levels_are_reachable_and_may_be_empty() -> None:
     assert isinstance(oslom(graph, runs=1, higher_runs=1, level=1, seed=42), dict)
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_min_community_size_is_enforced() -> None:
     graph = _planted()
@@ -204,6 +209,7 @@ def test_the_wrong_platform_error_names_the_tools_variable(tmp_path: Path) -> No
         oslom(nx.path_graph(6).to_directed(), binary=fake)
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_the_weighted_null_model_is_reachable() -> None:
     """Passing `weight` switches OSLOM from `-uw` to `-w`, its weighted null model."""
@@ -219,6 +225,7 @@ def test_the_weighted_null_model_is_reachable() -> None:
     assert weighted, 'the weighted null model produced nothing'
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_the_weighted_null_model_recovers_structure_that_is_only_in_the_weights() -> None:
     """`-w` reads the weights rather than merely accepting them.
@@ -289,6 +296,7 @@ def test_the_vendored_archive_is_not_committed() -> None:
     assert 'vendor/oslom/*.tar.gz' in ignore_rules
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_every_level_comes_from_one_run() -> None:
     """`oslom_levels` reads `tp`, `tp1`, ... of a single run, and stops at the first level the binary did not write."""
@@ -343,6 +351,7 @@ def test_an_undirected_edge_list_has_each_edge_once(tmp_path: Path) -> None:
         assert {frozenset(line[:2]) for line in lines} == {frozenset(('0', '1')), frozenset(('1', '2'))}
 
 
+@pytest.mark.oslom
 def test_oslom_undir_refuses_a_directed_graph() -> None:
     if not UNDIRECTED_BINARY.exists():
         pytest.skip('oslom_undir not built')  # ty: ignore[too-many-positional-arguments]
@@ -350,6 +359,7 @@ def test_oslom_undir_refuses_a_directed_graph() -> None:
         oslom(nx.DiGraph([(0, 1), (1, 2)]), binary=UNDIRECTED_BINARY)
 
 
+@pytest.mark.oslom
 @needs_undirected_binary
 def test_an_undirected_planted_partition_is_recovered_without_invented_overlap() -> None:
     """`oslom_undir` recovers this graph's partition exactly, which `oslom_dir` on two arcs per edge does not.

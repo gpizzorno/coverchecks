@@ -11,10 +11,6 @@ import pytest
 
 from coverchecks.report import sources
 
-pytestmark = pytest.mark.skipif(
-    not all((sources.RUNS / name).exists() for name in sources.GRANULARITY_SWEEPS.values()),
-    reason='the granularity sweeps have not all been produced')
-
 
 @pytest.mark.parametrize('sweep', ['venues', 'partition'])
 def test_ten_distinct_draws_at_each_of_seven_targets(sweep: str) -> None:

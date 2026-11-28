@@ -100,6 +100,7 @@ def test_oslom_is_registered() -> None:
     assert 'oslom' in DETECTORS
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_an_oslom_row_has_the_same_shape_as_an_slpa_row() -> None:
     graph = nx.gnp_random_graph(120, 0.06, seed=5, directed=True)
@@ -120,6 +121,7 @@ def test_an_oslom_row_has_the_same_shape_as_an_slpa_row() -> None:
     assert set(slpa) - method_specific == set(oslom_row) - method_specific
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_oslom_recovers_planted_structure_through_the_harness() -> None:
     benchmark = _planted()
@@ -132,6 +134,7 @@ def test_oslom_recovers_planted_structure_through_the_harness() -> None:
     assert row['gt_omega_mean'] > 0.9, f"planted recovery failed: {row['gt_omega_mean']}"
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_input_parameters_are_echoed_onto_the_row() -> None:
     graph = nx.gnp_random_graph(100, 0.07, seed=7, directed=True)
@@ -175,6 +178,7 @@ def test_the_consensus_detector_survives_pickling() -> None:
     assert restored.params == detector.params
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_consensus_runs_over_a_real_process_pool() -> None:
     """A fake `map_fn` cannot catch pickling failures, unpicklable graph attributes, or a wrong re-import on spawn."""
@@ -190,6 +194,7 @@ def test_consensus_runs_over_a_real_process_pool() -> None:
     assert report['n_runs'] == 2
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_the_pool_and_sequential_paths_agree() -> None:
     """`SLURM_CPUS_PER_TASK` sets the pool's size but does not change the cover."""
@@ -207,6 +212,7 @@ def test_the_pool_and_sequential_paths_agree() -> None:
     assert one['detected_n_communities'] == four['detected_n_communities']
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_consensus_recovers_planted_structure_through_the_harness() -> None:
     """Consensus keeps a cover that OSLOM already recovers, on a planted graph where the base runs agree."""
@@ -223,6 +229,7 @@ def test_consensus_recovers_planted_structure_through_the_harness() -> None:
     assert row['gt_omega_mean'] > 0.9, f"consensus damaged the cover: {row['gt_omega_mean']}"
 
 
+@pytest.mark.oslom
 @needs_binary
 def test_consensus_echoes_its_parameters_so_the_stream_is_recoverable() -> None:
     benchmark = _planted(n_nodes=200)
@@ -242,6 +249,7 @@ def test_consensus_echoes_its_parameters_so_the_stream_is_recoverable() -> None:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.oslom
 @needs_binary
 @pytest.mark.parametrize('arm', ['none', 'reinforced', 'uniform'])
 def test_every_werw_arm_runs(arm: str) -> None:
@@ -371,6 +379,7 @@ def test_the_undirected_flag_lets_the_co_association_graph_reach_oslom_undir() -
     assert fake.call_args.kwargs['binary'] is None
 
 
+@pytest.mark.oslom
 @pytest.mark.skipif(not (DEFAULT_BINARY.exists() and UNDIRECTED_BINARY.exists()),
                     reason='needs oslom_dir and oslom_undir (scripts/build_oslom.sh)')
 def test_a_rerun_stream_iterates_on_the_co_association_graph_with_oslom_undir() -> None:

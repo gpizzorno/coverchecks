@@ -32,6 +32,7 @@ def test_the_summary_is_the_range_of_counts_per_level() -> None:
     ]
 
 
+@pytest.mark.oslom
 @pytest.mark.skipif(not DEFAULT_BINARY.exists(), reason='OSLOM binary not built')
 def test_a_run_records_every_level_and_resumes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                               capsys: pytest.CaptureFixture[str]) -> None:

@@ -21,6 +21,7 @@ def test_the_emitter_reads_every_realisation() -> None:
         assert len(sources.weight_channels()) == 16
 
 
+@pytest.mark.deposit
 def test_the_emitter_reads_k1s_recorded_values() -> None:
     """The planted index carries the suite indexes' own fields, value for value, on every realization.
 

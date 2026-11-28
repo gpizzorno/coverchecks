@@ -82,6 +82,7 @@ def test_a_community_too_large_to_enumerate_is_scored() -> None:
     assert together > 1e9
 
 
+@pytest.mark.network
 @pytest.mark.skipif(not (ROOT / 'data' / 'enron').exists(), reason='the Enron graph is not downloaded here')
 def test_the_recorded_exact_values_of_the_first_calibration_are_reproduced() -> None:
     """The moments give, bit for bit, the values enumeration recorded for twelve Enron OSLOM pairs.
@@ -174,7 +175,6 @@ def test_the_harness_computes_stability_exactly_above_the_budget(monkeypatch: py
     assert exact['omega_min'] == enumerated['omega_min']
 
 
-@pytest.mark.skipif(not (ROOT / 'runs' / 'omega_exact_large.json').exists(), reason='the exact large cells are not scored')
 def test_the_exact_large_cells_agree_with_the_estimates_they_replace() -> None:
     """The estimator is unbiased to about 0.001, so an exact value far from its estimate is a scoring error.
 

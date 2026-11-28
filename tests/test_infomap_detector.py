@@ -8,8 +8,8 @@ partition as the wrapper, module for module.
 from __future__ import annotations
 
 import shlex
-import shutil
 import subprocess
+import sysconfig
 from pathlib import Path
 from typing import Any
 
@@ -21,9 +21,8 @@ from coverchecks.datasets import load_dataset, load_ground_truth
 from coverchecks.methods.infomap_detector import infomap_options, infomap_partition
 
 DATASET = 'lfr:lfr_mu30_on300_om2'
-needs_data = pytest.mark.skipif(not Path('data/lfr-benchmarks/lfr_mu30_on300_om2.json.gz').exists(),
-                                reason='LFR benchmarks not built -- run scripts/build_lfr.py')
-needs_cli = pytest.mark.skipif(shutil.which('infomap') is None, reason='the infomap package installs no program here')
+# the authors' program, where the pinned package installs it beside this interpreter
+PROGRAM = Path(sysconfig.get_path('scripts')) / 'infomap'
 
 
 def _modules(cover: dict[int, list]) -> set[frozenset]:
@@ -42,7 +41,7 @@ def _by_binary(graph: nx.Graph | nx.DiGraph, tmp_path: Path, *, markov_time: flo
     net.write_text('\n'.join(lines) + '\n')
     options = infomap_options(directed=graph.is_directed(), markov_time=markov_time, num_trials=num_trials,
                               seed=seed, **walk)
-    subprocess.run(['infomap', str(net), str(tmp_path), '--clu', *shlex.split(options)], check=True)
+    subprocess.run([str(PROGRAM), str(net), str(tmp_path), '--clu', *shlex.split(options)], check=True)
     modules: dict[int, set] = {}
     for line in (tmp_path / 'graph.clu').read_text().splitlines():
         if line.startswith('#') or not line.strip():
@@ -52,7 +51,6 @@ def _by_binary(graph: nx.Graph | nx.DiGraph, tmp_path: Path, *, markov_time: flo
     return {frozenset(members) for members in modules.values()}
 
 
-@needs_cli
 @pytest.mark.parametrize(('markov_time', 'num_trials', 'seed'), [(1.0, 1, 42), (0.5, 10, 43), (2.0, 3, 44)])
 def test_the_wrapper_reproduces_the_authors_program(tmp_path, markov_time, num_trials, seed) -> None:
     directed = nx.DiGraph(nx.gnp_random_graph(60, 0.08, seed=3, directed=True))
@@ -64,8 +62,6 @@ def test_the_wrapper_reproduces_the_authors_program(tmp_path, markov_time, num_t
         assert ours == _by_binary(graph, work, markov_time=markov_time, num_trials=num_trials, seed=seed), name
 
 
-@needs_cli
-@needs_data
 def test_the_wrapper_reproduces_the_authors_program_on_a_planted_graph(tmp_path) -> None:
     graph = load_dataset(DATASET, 'data')
     for markov_time, seed in ((1.0, 42), (0.8, 45)):
@@ -79,7 +75,6 @@ def test_the_wrapper_reproduces_the_authors_program_on_a_planted_graph(tmp_path)
 PUBLISHED_WALK: dict[str, Any] = {'to_nodes': True, 'recorded_teleportation': True}
 
 
-@needs_cli
 @pytest.mark.parametrize('walk', [PUBLISHED_WALK, {'to_nodes': True}], ids=['nodes-recorded', 'nodes'])
 @pytest.mark.parametrize(('markov_time', 'num_trials', 'seed'), [(1.0, 1, 42), (0.5, 10, 43), (2.0, 3, 44)])
 def test_the_wrapper_reproduces_the_authors_program_teleporting_to_nodes(tmp_path, walk, markov_time, num_trials,
@@ -91,8 +86,6 @@ def test_the_wrapper_reproduces_the_authors_program_teleporting_to_nodes(tmp_pat
     assert ours == _by_binary(graph, tmp_path, markov_time=markov_time, num_trials=num_trials, seed=seed, **walk)
 
 
-@needs_cli
-@needs_data
 def test_the_published_walk_reproduces_the_authors_program_on_a_planted_graph(tmp_path) -> None:
     graph = load_dataset(DATASET, 'data')
     for markov_time, seed in ((1.0, 42), (0.8, 45)):
@@ -102,7 +95,6 @@ def test_the_published_walk_reproduces_the_authors_program_on_a_planted_graph(tm
         assert ours == _by_binary(graph, work, markov_time=markov_time, num_trials=10, seed=seed, **PUBLISHED_WALK)
 
 
-@needs_data
 def test_the_walk_is_a_setting_the_harness_passes_on() -> None:
     """A config's `to_nodes` and `recorded_teleportation` change what runs, and their absence is the default walk."""
     graph = load_dataset(DATASET, 'data')
@@ -136,7 +128,6 @@ def test_a_repeat_at_the_same_seed_is_identical_and_settings_are_checked() -> No
         infomap_partition(graph, seed=1, markov_time=0)
 
 
-@needs_data
 def test_the_harness_runs_infomap_and_scores_it() -> None:
     graph = load_dataset(DATASET, 'data')
     truth = load_ground_truth(DATASET, 'data')

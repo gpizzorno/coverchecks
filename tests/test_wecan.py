@@ -275,6 +275,7 @@ def test_node_ids_sent_to_r_are_one_based(monkeypatch: pytest.MonkeyPatch) -> No
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.wecan
 @needs_r
 def test_planted_blocks_produce_a_cover_of_the_original_node_labels() -> None:
     graph = nx.relabel_nodes(_weighted_blocks(), lambda n: f'node-{n}')
@@ -287,6 +288,7 @@ def test_planted_blocks_produce_a_cover_of_the_original_node_labels() -> None:
     assert all(isinstance(node, str) for node in returned)
 
 
+@pytest.mark.wecan
 @needs_r
 def test_min_community_size_is_enforced_end_to_end() -> None:
     graph = _weighted_blocks()

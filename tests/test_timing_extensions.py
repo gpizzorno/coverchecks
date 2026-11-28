@@ -40,6 +40,7 @@ def script_logs(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return folder
 
 
+@pytest.mark.deposit
 def test_every_timing_row_is_attributed_to_the_node_its_log_names(script_logs: Path) -> None:
     """The host record is reproducible from the jobs' logs, row for row."""
     recorded = json.loads((ROOT / 'runs' / 'timing_hosts.json').read_text())['cells']

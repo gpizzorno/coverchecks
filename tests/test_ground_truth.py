@@ -8,7 +8,7 @@ from pathlib import Path
 import networkx as nx
 import pytest
 
-from coverchecks.datasets import load_ground_truth
+from coverchecks.datasets import EMAIL_EU_LABELS, load_ground_truth
 from coverchecks.scoring import _score_against_reference, score_parameter_set
 
 
@@ -214,6 +214,7 @@ def test_datasets_without_ground_truth_return_none() -> None:
         assert load_ground_truth(name, 'data') is None, name
 
 
+@pytest.mark.network
 @pytest.mark.skipif(not (Path('data') / 'email-eu-core').exists(), reason='email-Eu-core is not downloaded here')
 def test_email_eu_core_departments_are_restricted_to_the_graph() -> None:
     """SNAP labels 1,005 nodes and the edge list holds 986, and the reference cover keeps only the 986.
@@ -230,6 +231,18 @@ def test_email_eu_core_departments_are_restricted_to_the_graph() -> None:
     assert len(truth) == 42
     assert members == set(load_dataset('email-eu-core', 'data').nodes())
     assert all(community for community in truth.values())
+
+
+def test_the_email_eu_core_reference_cover_keeps_only_the_nodes_of_the_edge_list(tmp_path: Path) -> None:
+    """A node with no arc but a loop is not in the graph, and a department left with no member is dropped."""
+    folder = tmp_path / 'email-eu-core'
+    folder.mkdir()
+    (folder / 'email-Eu-core.txt').write_text('# a comment\n0 1\n1 2\n2 0\n3 3\n')
+    (folder / EMAIL_EU_LABELS).write_text('0 5\n1 5\n2 7\n3 7\n4 9\n')
+    assert load_ground_truth('email-eu-core', tmp_path) == {5: [0, 1], 7: [2]}
+    (folder / EMAIL_EU_LABELS).unlink()
+    with pytest.raises(FileNotFoundError, match='no reference cover'):
+        load_ground_truth('email-eu-core', tmp_path)
 
 
 def test_missing_subsample_raises_with_a_build_hint(tmp_path) -> None:

@@ -27,8 +27,6 @@ def _committed(name: str, **match: object) -> dict:
 @pytest.fixture(scope='module')
 def planted() -> tuple[nx.Graph | nx.DiGraph, dict | None]:
     name = f'lfr:{STEM}'
-    if not (DATA / 'lfr-benchmarks' / f'{STEM}.json.gz').exists():
-        pytest.skip('planted suite not present')  # ty: ignore[too-many-positional-arguments]
     return load_dataset(name, data_dir=DATA), load_ground_truth(name, data_dir=DATA)
 
 

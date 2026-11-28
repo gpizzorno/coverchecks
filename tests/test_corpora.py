@@ -100,7 +100,7 @@ def test_the_corpora_table_reports_every_corpus() -> None:
     assert re.search(r'\\corpus\{wiki-topcats\} & [^&]*& 25 &', bodies['comparison'])
 
 
-@pytest.mark.parametrize('pool', ['base', 'replicates'])
+@pytest.mark.parametrize('pool', ['base', pytest.param('replicates', marks=pytest.mark.deposit)])
 def test_the_planted_suites_are_deposited_with_their_covers(pool: str) -> None:
     """Every deposited planted graph holds its edge list and its planted cover.
 

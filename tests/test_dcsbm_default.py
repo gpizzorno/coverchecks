@@ -29,8 +29,6 @@ def _sweep_rows() -> dict[str, list[dict[str, str]]]:
 @pytest.mark.parametrize('name', SUITES)
 def test_the_default_is_the_model_with_the_shorter_description(name: str) -> None:
     path = RUNS / name
-    if not path.exists():
-        pytest.skip(f'{name} not under runs/')  # ty: ignore[too-many-positional-arguments]
     sweeps = _sweep_rows()
     rows = [row for row in json.loads(path.read_text())['rows'] if row['method'] == 'DC-SBM']
     assert rows, f'{name} has no DC-SBM rows'
@@ -44,8 +42,6 @@ def test_the_default_is_the_model_with_the_shorter_description(name: str) -> Non
 
 def test_the_nested_model_is_shorter_on_every_graph_of_50000_nodes() -> None:
     path = RUNS / 'method_comparison_lfr50k_replicated.json'
-    if not path.exists():
-        pytest.skip('lfr50k comparison not under runs/')  # ty: ignore[too-many-positional-arguments]
     rows = [row for row in json.loads(path.read_text())['rows'] if row['method'] == 'DC-SBM']
     assert len(rows) == 72
     assert all(row['default_setting'] == {'model': 'nested'} for row in rows)

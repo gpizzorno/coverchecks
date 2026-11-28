@@ -36,8 +36,6 @@ from coverchecks.methods.dcsbm import (
 
 DATASET = 'lfr:lfr_mu30_on300_om2'
 ROOT = Path(__file__).parent.parent
-needs_data = pytest.mark.skipif(not (ROOT / 'data/lfr-benchmarks/lfr_mu30_on300_om2.json.gz').exists(),
-                                reason='LFR benchmarks not built -- run scripts/build_lfr.py')
 
 
 def _graph_tool() -> bool:
@@ -103,6 +101,7 @@ def _small_directed() -> nx.DiGraph:
     return graph
 
 
+@pytest.mark.graph_tool
 @needs_graph_tool
 @pytest.mark.parametrize('model', MODELS)
 def test_the_wrapper_reproduces_graph_tools_own_fit(tmp_path, model) -> None:
@@ -113,8 +112,8 @@ def test_the_wrapper_reproduces_graph_tools_own_fit(tmp_path, model) -> None:
         assert cover.notes['dcsbm_dl'] == pytest.approx(dl, rel=1e-12)
 
 
+@pytest.mark.graph_tool
 @needs_graph_tool
-@needs_data
 @pytest.mark.parametrize('model', MODELS)
 def test_the_wrapper_reproduces_graph_tools_own_fit_on_a_planted_graph(tmp_path, model) -> None:
     graph = load_dataset(DATASET, 'data')
@@ -124,6 +123,7 @@ def test_the_wrapper_reproduces_graph_tools_own_fit_on_a_planted_graph(tmp_path,
     assert cover.notes['dcsbm_dl'] == pytest.approx(dl, rel=1e-12)
 
 
+@pytest.mark.graph_tool
 @needs_graph_tool
 def test_every_node_is_placed_once_even_without_arcs() -> None:
     graph = nx.DiGraph([(0, 1), (1, 2), (2, 0), (3, 4)])
@@ -134,6 +134,7 @@ def test_every_node_is_placed_once_even_without_arcs() -> None:
     assert dcsbm_partition(nx.DiGraph(), model='flat', seed=1) == {}
 
 
+@pytest.mark.graph_tool
 @needs_graph_tool
 def test_a_seed_repeats_exactly() -> None:
     graph = nx.DiGraph(nx.gnp_random_graph(80, 0.06, seed=11, directed=True))
@@ -143,8 +144,8 @@ def test_a_seed_repeats_exactly() -> None:
         assert first.notes['dcsbm_dl'] == second.notes['dcsbm_dl']
 
 
+@pytest.mark.graph_tool
 @needs_graph_tool
-@needs_data
 def test_another_seed_gives_another_fit_on_a_planted_graph() -> None:
     graph = load_dataset(DATASET, 'data')
     assert _groups(dcsbm_partition(graph, model='flat', seed=42)) != _groups(
@@ -171,6 +172,7 @@ def test_a_missing_interpreter_is_reported(tmp_path, monkeypatch) -> None:
     assert str(tmp_path / 'absent') in str(raised.value)
 
 
+@pytest.mark.graph_tool
 @needs_graph_tool
 def test_another_graph_tool_version_is_refused(monkeypatch) -> None:
     monkeypatch.setattr(dcsbm, 'GRAPH_TOOL_VERSION', '0.0')
@@ -178,8 +180,8 @@ def test_another_graph_tool_version_is_refused(monkeypatch) -> None:
         dcsbm_partition(nx.DiGraph([(0, 1), (1, 2)]), model='flat', seed=1)
 
 
+@pytest.mark.graph_tool
 @needs_graph_tool
-@needs_data
 def test_the_harness_runs_the_dcsbm_and_records_its_description_length() -> None:
     graph = load_dataset(DATASET, 'data')
     truth = load_ground_truth(DATASET, 'data')

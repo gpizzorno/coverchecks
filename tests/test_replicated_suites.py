@@ -152,6 +152,7 @@ def test_the_selected_cover_is_the_one_the_score_is_read_at() -> None:
 # --- the recorded shape fallback -----------------------------------------------------------------------------
 
 
+@pytest.mark.deposit
 def test_the_recorded_shape_is_the_shape_of_the_covers() -> None:
     """Where a sweep's covers are absent its own shape columns are read, and they agree with the covers' shape."""
     directory = ROOT / 'runs' / 'wbat_oslom_r01_wlfr_mu60_on300_om2'

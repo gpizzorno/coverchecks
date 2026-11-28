@@ -13,9 +13,6 @@ import pytest
 
 from coverchecks.report import sources
 
-pytestmark = pytest.mark.skipif(not (sources.RUNS / sources.EQ_LADDERS).exists(),
-                                reason='runs/eq_ladders.json has not been produced')
-
 
 def _records(family: str) -> list[dict]:
     return sources._eq_rows(family)  # noqa: SLF001

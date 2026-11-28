@@ -144,8 +144,6 @@ def test_the_projection_refuses_what_it_does_not_define() -> None:
         project(nx.DiGraph([(1, 2, {'weight': 2.0})]), {'projection': 'undirected'})
 
 
-@pytest.mark.skipif(not (DATA / 'lfr-benchmarks' / 'lfr_mu30_on300_om2.json.gz').exists(),
-                    reason='LFR benchmarks not built -- run scripts/build_lfr.py')
 def test_a_planted_graph_loads_projected_through_the_options() -> None:
     directed = load_dataset('lfr:lfr_mu30_on300_om2', DATA)
     undirected = load_dataset('lfr:lfr_mu30_on300_om2', DATA, {'projection': 'undirected'})

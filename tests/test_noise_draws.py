@@ -120,8 +120,6 @@ def test_one_draw_a_level_gives_a_count_that_depends_on_the_draw() -> None:
 def test_the_package_reproduces_a_deposited_level() -> None:
     """On one graph of the committed suite, the public draws scored by Q_ov reproduce the deposited draws."""
     path = ROOT / 'data' / 'lfr-benchmarks' / 'lfr_mu30_on100_om2.json.gz'
-    if not path.exists():
-        pytest.skip('the planted suite is not here')  # ty: ignore[too-many-positional-arguments]
     from coverchecks.benchmarks.lfr import load_lfr  # noqa: PLC0415
     from coverchecks.metrics.overlapping_modularity import modularity_ov  # noqa: PLC0415
 

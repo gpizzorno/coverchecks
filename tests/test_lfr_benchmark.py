@@ -263,8 +263,7 @@ def test_the_deposited_weighted_suite_describes_itself_correctly() -> None:
     from pathlib import Path  # noqa: PLC0415
 
     paths = sorted(Path('data/lfr-benchmarks').glob('wlfr_*.json.gz'))
-    if not paths:
-        pytest.skip('weighted suite not present')  # ty: ignore[too-many-positional-arguments]
+    assert paths
 
     for path in paths:
         with gzip.open(path, 'rt', encoding='utf-8') as handle:

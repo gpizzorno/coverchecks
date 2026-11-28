@@ -261,6 +261,7 @@ def test_the_shared_article_readings_describe_the_same_subsamples_on_both_forms(
     assert {sources.BASELINE, 'OSLOM', 'link communities'} <= set(shared['methods'])
 
 
+@pytest.mark.deposit
 def test_the_producer_reads_the_shared_articles_on_both_forms_of_the_graphs() -> None:
     """`shared_article_readings` is the producer of both blocks, and the projected one pools `C40_SWEEPS`."""
     spec = importlib.util.spec_from_file_location(

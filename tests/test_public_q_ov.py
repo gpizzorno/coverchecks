@@ -7,12 +7,7 @@ partition graph (criteria paper, Section 3.2).
 
 from __future__ import annotations
 
-import pytest
-
 from coverchecks.report import sources
-
-pytestmark = pytest.mark.skipif(not (sources.RUNS / sources.PUBLIC_Q_OV).exists(),
-                                reason='runs/public_q_ov.json has not been produced')
 
 
 def test_the_checked_version_is_the_pinned_one() -> None:
@@ -47,11 +42,6 @@ def test_networkx_and_igraph_score_partitions_only() -> None:
     assert check.igraph_partition_only
 
 
-_latest = pytest.mark.skipif(not (sources.RUNS / sources.PUBLIC_Q_OV_LATEST).exists(),
-                             reason='runs/public_q_ov_latest.json has not been produced (scripts/make_latest_env.sh)')
-
-
-@_latest
 def test_graph_tool_scores_a_cover_as_the_partition_by_shared_memberships() -> None:
     """The graph-tool package accepts a cover and scores it as the partition by shared memberships."""
     check = sources.public_q_ov(sources.PUBLIC_Q_OV_LATEST)
@@ -61,7 +51,6 @@ def test_graph_tool_scores_a_cover_as_the_partition_by_shared_memberships() -> N
     assert check.graph_tool_largest_difference < 1e-12
 
 
-@_latest
 def test_every_finding_is_identical_at_the_latest_releases() -> None:
     pinned, latest = sources.public_q_ov(), sources.public_q_ov(sources.PUBLIC_Q_OV_LATEST)
     assert dict(latest.versions)['networkx'] != dict(pinned.versions)['networkx'], 'a later release was checked'
