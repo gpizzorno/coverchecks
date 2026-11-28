@@ -69,6 +69,18 @@ include = ["coverchecks*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# these tests need a method to be built, the deposit's archives, or a real network downloaded,
+# they run only when selected
+addopts = '--strict-markers -m "not (oslom or coda or graph_tool or wecan or linkcomm or deposit or network)"'
+markers = [
+  "oslom: needs OSLOM's binaries (bash scripts/build_oslom.sh)",
+  "coda: needs CoDA's drivers (bash scripts/build_coda.sh)",
+  "graph_tool: needs the graph-tool environment (bash scripts/build_graph_tool_env.sh)",
+  "wecan: needs R with WECAN (bash scripts/build_wecan_rlib.sh)",
+  "linkcomm: needs R with linkcomm (bash scripts/build_linkcomm_rlib.sh)",
+  "deposit: needs the deposit's archives restored or its logs (README.md)",
+  "network: needs a real network downloaded (data/README.md)",
+]
 
 [tool.ruff]
 line-length = 120
