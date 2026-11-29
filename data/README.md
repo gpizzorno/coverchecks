@@ -28,7 +28,13 @@ Each graph is one `.json.gz` file that holds its directed edge list—with weigh
 | `wadv*`, `wenr*` | Real-weight suite: weights drawn from `weight-samples/` | 128 |
 | `scale_` | the runtime comparison's size ladder, 1,000 to 50,000 nodes | 6 |
 
-Every planted accuracy the papers report is pooled over ten realizations, except on the weights-only suite (five), at 10,000 nodes (five), and at 50,000 nodes (three). The realizations after the first (`r01_` to `r09_`) are in the deposit's `lfr-benchmarks.tar.gz` and `sbm-benchmarks.tar.gz`, which unpack beside the first, and the larger suites are in its `lfr-large.tar.gz`.
+Every planted accuracy the papers report is pooled over ten realizations, except on the weights-only suite (five), at 10,000 nodes (five), and at 50,000 nodes (three). The realizations after the first (`r01_` to `r09_`) are in the deposit's `lfr-benchmarks.tar.gz` and `sbm-benchmarks.tar.gz`, which unpack beside the first, and the larger suites are in its `lfr-large.tar.gz`. The following command fetches the three archives, checks them against the deposit's checksums, and unpacks them in place. A file already present is kept if it matches the deposit's copy.
+
+```sh
+python scripts/fetch_suites.py           # 0.68 GB, or name one archive; --list shows what is present
+```
+
+[`deposit_suites.sha256`](deposit_suites.sha256) records the SHA-256 checksum of every file in the three archives, so a restored folder can also be checked with `cd data && shasum -a 256 -c --ignore-missing deposit_suites.sha256`.
 
 `weight-samples/` holds the multiset of edge weights of three real graphs, *Advogato* and the internal and unrestricted *Enron* networks, from which the real-weight suite draws (`scripts/build_weight_samples.py`). It holds counts of weight values only, and no node or address.
 
