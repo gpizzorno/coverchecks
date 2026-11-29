@@ -14,6 +14,7 @@ This index lists every file in `scripts/` with the first line of its docstring o
 | `build_sbm.py` | Generate the second planted family, a directed, degree-corrected block model with overlap. **Producer.** |
 | `build_weight_samples.py` | Extract the edge-weight multisets of the real corpora, for planted suites with realistic weights. |
 | `build_wikitopcats.py` | Build the wiki-topcats subsamples. |
+| `fetch_suites.py` | Fetch the planted suites from the deposit on Zenodo into `data/`. |
 | `record_wikitopcats_screen.py` | Replay the wiki-topcats subsample screen and record what it drew, kept, and discarded. **Producer.** |
 | `repair_weighted_lfr_params.py` | Correct the recorded weight parameters of the stored weighted suite. |
 
