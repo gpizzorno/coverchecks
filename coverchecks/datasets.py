@@ -188,6 +188,12 @@ def load_wikitopcats_subsample(data_dir: str | Path, stem: str) -> nx.DiGraph:
 
 # the deposit that holds every realization of the planted suites
 DEPOSIT_DOI = 'https://doi.org/10.5281/zenodo.24541807'
+# message explaining why a missing realization matters
+_POOLED = (
+    'The repository carries the first realization of the 1,000-node suites, and the rest are in the deposit. Every '
+    'planted accuracy the papers report is pooled over all of them, so a score on the first alone is not the '
+    "papers' number."
+)
 
 
 def _sbm_path(data_dir: str | Path, stem: str) -> Path:
@@ -198,9 +204,9 @@ def _sbm_path(data_dir: str | Path, stem: str) -> Path:
     if not path.exists():
         available = sorted(p.stem.removesuffix('.json') for p in (Path(data_dir) / SBM_DIR).glob('*.json.gz'))
         msg = (
-            f'{path} not found. The graphs the papers report are in the deposit ({DEPOSIT_DOI}): restore '
-            f'{SBM_DIR}.tar.gz into {data_dir}/. Regenerated, a graph is identical only under the same library '
-            f'versions:\n'
+            f'{path} not found. {_POOLED} Fetch them from the deposit ({DEPOSIT_DOI}) with\n'
+            f'  python scripts/fetch_suites.py {SBM_DIR} --data-dir {data_dir}\n'
+            'Regenerated, a graph is identical only under the same library versions:\n'
             f'  python scripts/build_sbm.py --data-dir {data_dir}\n'
             f'Available: {", ".join(available) or "<none>"}'
         )
@@ -218,9 +224,9 @@ def _lfr_path(data_dir: str | Path, stem: str, directory: str | None = None) -> 
         available = sorted(p.stem.removesuffix('.json') for p in (Path(data_dir) / directory).glob('*.json.gz'))
         large = ' --large' if directory == LFR_LARGE_DIR else ''
         msg = (
-            f'{path} not found. The graphs the papers report are in the deposit ({DEPOSIT_DOI}): restore '
-            f'{directory}.tar.gz into {data_dir}/. Regenerated, a graph is identical only under the same library '
-            f'versions:\n'
+            f'{path} not found. {_POOLED} Fetch them from the deposit ({DEPOSIT_DOI}) with\n'
+            f'  python scripts/fetch_suites.py {directory} --data-dir {data_dir}\n'
+            'Regenerated, a graph is identical only under the same library versions:\n'
             f'  python scripts/build_lfr.py --data-dir {data_dir}{large}\n'
             f'Available: {", ".join(available) or "<none>"}'
         )
