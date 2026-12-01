@@ -2,15 +2,16 @@
 
 **Code and Results for Two Papers on Overlapping Community Detection**
 
-[![Tests](https://github.com/gpizzorno/coverchecks/actions/workflows/checks.yml/badge.svg)](https://github.com/gpizzorno/coverchecks/actions/workflows/checks.yml)
+[![Checks](https://github.com/gpizzorno/coverchecks/actions/workflows/checks.yml/badge.svg)](https://github.com/gpizzorno/coverchecks/actions/workflows/checks.yml)
 [![Code](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
 [![Data](https://img.shields.io/badge/Data-CC%20BY%204.0-blue.svg)](DATA-LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24541807.svg)](https://doi.org/10.5281/zenodo.24541807)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.39161-b31b1b.svg)](https://arxiv.org/abs/2611.39161)
 
 This repository is a companion to the following papers:
 
-- *Quality, Stability, and Selection: Testing the Criteria Used to Evaluate Overlapping Community Detection*
+- *Quality, Stability, and Selection: Testing the Criteria Used to Evaluate Overlapping Community Detection* ([arXiv:2611.39161](https://arxiv.org/abs/2611.39161))
 - *Covers and Partitions: Overlapping Community Detection on Directed Graphs*
 
 The `coverchecks` package holds the detection methods, the measures, the harness that ran the parameter sweeps, and the code that writes every table and figure in the papers.
@@ -224,10 +225,14 @@ Cite the papers for their findings, this repository for the code, and the deposi
 
 ```bibtex
 @misc{pizzorno_quality_stability_selection,
-  author = {Pizzorno, Gabriel H.},
-  title  = {Quality, Stability, and Selection: Testing the Criteria Used to
-            Evaluate Overlapping Community Detection},
-  year   = {2026}
+  author        = {Pizzorno, Gabriel H.},
+  title         = {Quality, Stability, and Selection: Testing the Criteria Used to
+                   Evaluate Overlapping Community Detection},
+  year          = {2026},
+  eprint        = {2611.39161},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SI},
+  doi           = {10.48550/arXiv.2611.39161}
 }
 
 @misc{pizzorno_covers_and_partitions,
