@@ -1,0 +1,46 @@
+{
+  "upload_type": "software",
+  "title": "coverchecks: Code and Results for Two Papers on Overlapping Community Detection",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Pizzorno, Gabriel H.",
+      "affiliation": "Harvard University",
+      "orcid": "0000-0003-1013-9324"
+    }
+  ],
+  "description": "<p>Code and results for two papers on overlapping community detection: <em>Quality, Stability, and Selection: Testing the Criteria Used to Evaluate Overlapping Community Detection</em> (arXiv:2611.39161) and <em>Covers and Partitions: Overlapping Community Detection on Directed Graphs</em> (arXiv:2612.01791).</p><p>The coverchecks package holds the detection methods, the measures, the harness that ran the parameter sweeps, and the code that writes every table and figure in the papers. The 46 tables and nine figures of the two papers are rebuilt from the run records in runs/ and checked byte for byte. The covers retained for every scored run, all ten realizations of the planted suites, and the scheduler logs are in the deposit on Zenodo, 10.5281/zenodo.24541807.</p><p>The code is under the MIT licence (LICENSE). Everything else made by the project, the planted suites, weight samples, and run records included, is under CC BY 4.0 (DATA-LICENSE).</p>",
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "overlapping community detection",
+    "directed networks",
+    "community detection evaluation",
+    "quality measures",
+    "stability",
+    "benchmark graphs",
+    "LFR benchmark",
+    "stochastic block model",
+    "OSLOM",
+    "Omega index",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2611.39161",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.01791",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24541807",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ]
+}
