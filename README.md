@@ -7,6 +7,7 @@
 [![Data](https://img.shields.io/badge/Data-CC%20BY%204.0-blue.svg)](DATA-LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24541807.svg)](https://doi.org/10.5281/zenodo.24541807)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24752226.svg)](https://doi.org/10.5281/zenodo.24752226)
 [![arXiv](https://img.shields.io/badge/arXiv-2611.39161-b31b1b.svg)](https://arxiv.org/abs/2611.39161)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.01791-b31b1b.svg)](https://arxiv.org/abs/2612.01791)
 
@@ -252,7 +253,8 @@ Cite the papers for their findings, this repository for the code, and the deposi
   title  = {coverchecks: Code and Results for Two Papers on Overlapping
             Community Detection},
   year   = {2026},
-  url    = {https://github.com/gpizzorno/coverchecks}
+  url    = {https://github.com/gpizzorno/coverchecks},
+  doi    = {10.5281/zenodo.24752226}
 }
 
 @dataset{pizzorno_coverchecks_deposit,
