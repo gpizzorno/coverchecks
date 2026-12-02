@@ -8,11 +8,12 @@
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24541807.svg)](https://doi.org/10.5281/zenodo.24541807)
 [![arXiv](https://img.shields.io/badge/arXiv-2611.39161-b31b1b.svg)](https://arxiv.org/abs/2611.39161)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.01791-b31b1b.svg)](https://arxiv.org/abs/2612.01791)
 
 This repository is a companion to the following papers:
 
 - *Quality, Stability, and Selection: Testing the Criteria Used to Evaluate Overlapping Community Detection* ([arXiv:2611.39161](https://arxiv.org/abs/2611.39161))
-- *Covers and Partitions: Overlapping Community Detection on Directed Graphs*
+- *Covers and Partitions: Overlapping Community Detection on Directed Graphs* ([arXiv:2612.01791](https://arxiv.org/abs/2612.01791))
 
 The `coverchecks` package holds the detection methods, the measures, the harness that ran the parameter sweeps, and the code that writes every table and figure in the papers.
 
@@ -236,10 +237,22 @@ Cite the papers for their findings, this repository for the code, and the deposi
 }
 
 @misc{pizzorno_covers_and_partitions,
+  author        = {Pizzorno, Gabriel H.},
+  title         = {Covers and Partitions: Overlapping Community Detection on
+                   Directed Graphs},
+  year          = {2026},
+  eprint        = {2612.01791},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SI},
+  doi           = {10.48550/arXiv.2612.01791}
+}
+
+@software{pizzorno_coverchecks,
   author = {Pizzorno, Gabriel H.},
-  title  = {Covers and Partitions: Overlapping Community Detection on
-            Directed Graphs},
-  year   = {2026}
+  title  = {coverchecks: Code and Results for Two Papers on Overlapping
+            Community Detection},
+  year   = {2026},
+  url    = {https://github.com/gpizzorno/coverchecks}
 }
 
 @dataset{pizzorno_coverchecks_deposit,
