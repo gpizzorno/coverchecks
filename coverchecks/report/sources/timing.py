@@ -52,8 +52,6 @@ CODA_TIMING_FILES = (
     'c24/timing_coda.json',
     *(f'c24/timing_coda_{rung}.json' for rung in ('100k', '200k', '500k', 'k10', 'k30', 'k60')),
 )
-FAMILY_TIMING_LADDERS = (*FAMILY_TIMING_LADDERS, CODA_TIMING_FILES[0])
-FAMILY_TIMING_FILES = (*FAMILY_TIMING_FILES, *CODA_TIMING_FILES[1:])
 FAMILY_TIMING_CALIBRATION_FILES = tuple(f'c20cal/timing_cpmd_k60_s{seed}.json' for seed in (42, 43, 44))
 TIMING_LADDER_DEGREE = 15
 TIMING_DEGREES = {'scale_k10_': 10, 'scale_k30_': 30, 'scale_k60_': 60}
@@ -67,26 +65,29 @@ SELECTED_TIMING_FILES = (
 )
 
 for _name in TIMING_LARGE_FILES:
-    PRODUCERS.setdefault(_name, 'bash configs/realdata/SUBMIT_timing_ladder.sh   (one job per file)')
+    PRODUCERS[_name] = 'bash configs/realdata/SUBMIT_timing_ladder.sh   (one job per file)'
 
 for _name in TIMING_CALIBRATION_FILES:
-    PRODUCERS.setdefault(_name, 'bash configs/realdata/SUBMIT_timing_calibration.sh   (one job per file)')
+    PRODUCERS[_name] = 'bash configs/realdata/SUBMIT_timing_calibration.sh   (one job per file)'
 
 for _name in (*FAMILY_TIMING_LADDERS, *FAMILY_TIMING_FILES):
-    PRODUCERS.setdefault(_name, 'bash configs/realdata/SUBMIT_timing_families.sh   (one job per file)')
+    PRODUCERS[_name] = 'bash configs/realdata/SUBMIT_timing_families.sh   (one job per file)'
 
 for _name in CODA_TIMING_FILES:
-    PRODUCERS.setdefault(_name, 'bash configs/realdata/SUBMIT_timing_coda.sh   (one job per file)')
+    PRODUCERS[_name] = 'bash configs/realdata/SUBMIT_timing_coda.sh   (one job per file)'
 
-for _name in FAMILY_TIMING_CALIBRATION_FILES:
-    PRODUCERS.setdefault(
-        _name,
-        'sbatch -p shared -t 3-00:00 --mem-per-cpu=60G ... eval_timing.py --sizes 10000 '
-        '--methods CPMd   (one job per seed)',
+# CoDA's files join the families' after both are registered, each under the script that writes it
+FAMILY_TIMING_LADDERS = (*FAMILY_TIMING_LADDERS, CODA_TIMING_FILES[0])
+FAMILY_TIMING_FILES = (*FAMILY_TIMING_FILES, *CODA_TIMING_FILES[1:])
+
+for _seed, _name in zip((42, 43, 44), FAMILY_TIMING_CALIBRATION_FILES, strict=True):
+    PRODUCERS[_name] = (
+        'sbatch -p shared -t 3-00:00 --mem-per-cpu=80G scripts/slurm/script.sbatch scripts/eval_timing.py --large '
+        f'--prefix scale_k60_ --sizes 10000 --methods CPMd --seeds {_seed} --timeout 255600 --resume --out runs/{_name}'
     )
 
 for _name in SELECTED_TIMING_FILES:
-    PRODUCERS.setdefault(_name, 'bash configs/realdata/SUBMIT_timing_selected.sh   (one job per file)')
+    PRODUCERS[_name] = 'bash configs/realdata/SUBMIT_timing_selected.sh   (one job per file)'
 
 
 @dataclass(frozen=True)
