@@ -13,10 +13,44 @@ from pathlib import Path
 from statistics import fmean
 from typing import Any
 
+from research_helpers.results import MissingResultError, Results
+
 RUNS = Path('runs')
 DATA = Path('data')
 DBLP_SUITE = 'dblp_k60_seed*.json.gz'  # the DBLP validation suite
 DBLP_DIR = 'dblp-k60x10d'  # the directory of the ten DBLP subsamples
+
+
+class _Producers(dict[str, str]):
+    """The command producing each result file, which refuses a file registered twice.
+
+    A second command for the same file would otherwise replace the first, or be dropped by ``setdefault``, without a
+    word, and a missing result would then be reported with the wrong command.
+    """
+
+    def __setitem__(self, key: str, value: str) -> None:
+        """Register ``value`` as the command producing ``key``.
+
+        Raises:
+            ValueError: if ``key`` is already registered.
+
+        """
+        if key in self:
+            msg = f'{key!r} is already registered, produced by {self[key]!r}'
+            raise ValueError(msg)
+        super().__setitem__(key, value)
+
+    def update(self, *args: Any, **kwargs: str) -> None:
+        """Register each command in turn, refusing a file already registered."""
+        for key, value in dict(*args, **kwargs).items():
+            self[key] = value
+
+    def setdefault(self, key: str, default: str) -> str:
+        """Register the command like assignment, refusing a file already registered."""
+        self[key] = default
+        return default
+
+
 PRODUCERS: dict[str, str] = {
     'corpora.json': 'python scripts/build_corpora.py',
     'timing.json': ('sbatch scripts/slurm/script.sbatch scripts/eval_timing.py --out runs/timing.json'),
@@ -120,6 +154,8 @@ PRODUCERS: dict[str, str] = {
     'stability_accuracy_om3.json': 'python scripts/analyse_stability_accuracy.py --suite lfr-om3',
     'stability_accuracy_sbm.json': 'python scripts/analyse_stability_accuracy.py --suite sbm',
 }
+# every registration from here on goes through the guard against a file registered twice
+PRODUCERS = _Producers(PRODUCERS)
 REPLICATED_COVER_RESULTS: dict[str, str] = {
     **{f'partition_ceiling{s}.json': f'partition_ceiling{s}_replicated.json' for s in ('', '_om3', '_sbm')},
     'overlap_recovery.json': 'overlap_recovery_replicated.json',
@@ -244,10 +280,6 @@ OSLOM_DEFAULT = (0.1, 0.5)
 SETTINGS = ('RUNS', 'DATA', 'MIXING', '_FIRST_REALISATION')
 
 
-class MissingResultError(FileNotFoundError):
-    """Raised when a result that a reader depends on has not been produced."""
-
-
 @contextmanager
 def first_realisation() -> Generator[None, None, None]:
     """Read the cover-based results of each family's first realization alone inside the block."""
@@ -276,12 +308,16 @@ def run(name: str) -> Any:
     """
     if not _FIRST_REALISATION:
         name = REPLICATED_COVER_RESULTS.get(name, name)
-    path = RUNS / name
-    if not path.exists():
-        how = PRODUCERS.get(name, 'no producer is registered for it in coverchecks.report.sources.PRODUCERS')
-        msg = f'{path} not found. To produce it:\n    {how}'
-        raise MissingResultError(msg)
-    return json.loads(path.read_text())
+    # a registry of this one file, in the run folder as it is now, which a test may have pointed at a fixture
+    command = PRODUCERS.get(name)
+    if command is not None:
+        return Results(RUNS, {name: command}).read(name)
+    try:
+        return Results(RUNS).read(name)
+    except MissingResultError as error:
+        # the package's message points to Results.register, and this project registers in PRODUCERS
+        msg = f'{RUNS / name} not found, and no producer is registered for it in coverchecks.report.sources.PRODUCERS'
+        raise MissingResultError(msg, path=error.path) from None
 
 
 def _gzipped_json(path: Path) -> Any:

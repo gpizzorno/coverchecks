@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import pytest
+from research_helpers.results import Results
 
 from coverchecks.report import sources
 from coverchecks.report.comparison import comparison
@@ -42,12 +43,28 @@ def test_the_registry_is_consistent_in_both_directions() -> None:
     assert len(read) > 20, 'the accessors no longer match this pattern; fix the pattern, not the test'
     assert not read - set(sources.PRODUCERS), 'read by name with no producer'
 
+    # every command split into words, and every script it names found from the root, a bare name included
+    results = Results('runs', sources.PRODUCERS)
+    assert len(results.scripts()) > 20, 'the commands no longer name scripts'
+    assert not results.missing_scripts(Path(__file__).resolve().parents[1]), 'producer script is absent'
+
 
 def test_no_producer_command_is_abbreviated() -> None:
     """An elided command reads as one a reader can run, but cannot be run as written."""
     assert not [name for name, command in sources.PRODUCERS.items() if '...' in command or '\u2026' in command]
 
 
+def test_a_result_file_is_registered_once() -> None:
+    """A second command for a registered file is refused, rather than replacing the first or being dropped."""
+    name = next(iter(sources.PRODUCERS))
+    for register in (
+        lambda: sources.PRODUCERS.__setitem__(name, 'python scripts/other.py'),
+        lambda: sources.PRODUCERS.setdefault(name, 'python scripts/other.py'),
+        lambda: sources.PRODUCERS.update({name: 'python scripts/other.py'}),
+    ):
+        with pytest.raises(ValueError, match='already registered'):
+            register()
+    assert sources.PRODUCERS[name] != 'python scripts/other.py'
 
 
 # --- what the emitters produce ---------------------------------------------------------------
