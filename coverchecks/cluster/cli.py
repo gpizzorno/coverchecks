@@ -92,7 +92,7 @@ class CoverSweep(Sweep):
         """Create the command line, with its covers in `covers/` and its parameters first in `results.csv`."""
         super().__init__(evaluate, manifest_class=Manifest, artefacts_dir=COVERS_DIR, leading=PARAM_COLUMNS)
 
-    def plan_config(self, config: Path | str, run_dir: Path | str, n_tasks: int | None = None) -> Manifest:  # ty: ignore[incompatible-method-override]
+    def plan_config(self, config: Path | str, run_dir: Path | str, n_tasks: int | None = None) -> Manifest:
         """Expand a config's grid, write its manifest into `run_dir`, and return the manifest.
 
         Arguments:

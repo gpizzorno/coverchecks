@@ -142,7 +142,7 @@ def test_the_queue_runs_every_slice_once_and_pending_finds_what_is_left(
     out = campaign / 'queues' / 'toy'
     assert main(['queue', '--list', str(campaign / 'PLAN.tsv'), '--out', str(out),
                  '--per-task', '3']) == 0
-    assert 'sbatch --array=1-2 <your queue script>' in capsys.readouterr().out
+    assert 'sbatch --array=1-2 scripts/slurm/queue.sbatch' in capsys.readouterr().out
     queue = campaign / 'queues' / 'toy.01.units'
 
     # element 1 runs three of the four slices, and the fourth is left for a resumed queue
@@ -165,11 +165,6 @@ def test_the_queue_runs_every_slice_once_and_pending_finds_what_is_left(
         assert frame['combination_id'].is_unique
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=FileNotFoundError,
-    reason="research_helpers.sweep's collect over several sweeps stops at one with no parts directory",
-)
 def test_collecting_many_sweeps_lists_one_that_never_ran(
     campaign: Path, capsys: pytest.CaptureFixture[str],
 ) -> None:

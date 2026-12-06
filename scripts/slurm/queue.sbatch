@@ -40,7 +40,7 @@
 #   python -m coverchecks.cluster queue --list ... \
 #--out queues/<name>_r1 --per-task 20 --pending
 #
-# Set SWEEP_NO_RESUME=1 to recompute combinations already recorded.
+# Set COVERCHECKS_NO_RESUME=1 to recompute combinations already recorded.
 # ---------------------------------------------------------------------------
 
 set -euo pipefail

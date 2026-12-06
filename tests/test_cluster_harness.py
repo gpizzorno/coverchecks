@@ -224,10 +224,6 @@ def test_no_resume_recomputes_but_collect_deduplicates(run_dir: Path, graph: nx.
     assert len(collect_results(run_dir, write=False)) == 2, 'collect failed to de-duplicate'
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="research_helpers.sweep.run_slice reports '0 to run' but no warning for a slice resumed into nothing",
-)
 def test_a_resumed_no_op_says_so_loudly(
     run_dir: Path, graph: nx.DiGraph, capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -243,7 +239,7 @@ def test_a_resumed_no_op_says_so_loudly(
     out = capsys.readouterr().out
     assert '0 to run' in out
     assert 'nothing to do' in out
-    assert 'COVERCHECKS_NO_RESUME' in out, 'the warning must name the way out'
+    assert '--no-resume' in out, 'the warning must name the way out'
 
 
 def test_no_op_warning_is_absent_when_work_was_done(

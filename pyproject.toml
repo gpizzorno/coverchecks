@@ -24,7 +24,7 @@ dependencies = [
   "pandas==3.0.5",
   "PyYAML==6.0.3",
   # drives the emitters and the identifier of every deposited cover
-  "research-helpers==1.6.0",
+  "research-helpers==1.6.1",
   "scikit-learn==1.9.0",
   "scipy==1.18.1",
   # imported by `research_helpers.figures`, which renders every figure
@@ -60,6 +60,9 @@ dpi = 300
 
 [tool.research-helpers.sweep]
 contention-factor = 1.8
+# the job templates named in the sbatch lines printed by plan, status, and queue
+sweep-script = "scripts/slurm/sweep.sbatch"
+queue-script = "scripts/slurm/queue.sbatch"
 
 [tool.research-helpers.latex]
 text-math = true

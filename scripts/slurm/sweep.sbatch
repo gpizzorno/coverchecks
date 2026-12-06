@@ -21,23 +21,23 @@
 # SLURM stops parsing them at the first non-comment line.
 #
 # Submit with the array range that 'plan' printed:
-#   sbatch --array=1-500 sweep.sbatch runs/my-sweep
+#   sbatch --array=1-500 scripts/slurm/sweep.sbatch runs/advogato_consensus_tau50_s0
 #
 # Override resources at submit time without editing this file:
-#   sbatch --array=1-500 -t 0-08:00 --mem-per-cpu=16G sweep.sbatch runs/my-sweep
+#   sbatch --array=1-500 -t 0-08:00 --mem-per-cpu=16G scripts/slurm/sweep.sbatch runs/advogato_consensus_tau50_s0
 #
 # Re-run only the tasks that failed. Slices stay identical to the original
 # submission, because the slice width comes from the manifest and not from the
 # size of this array:
-#   sbatch --array=17,42,103-107 sweep.sbatch runs/my-sweep
+#   sbatch --array=17,42,103-107 scripts/slurm/sweep.sbatch runs/advogato_consensus_tau50_s0
 #
 # 'status' prints that range, already collapsed into --array syntax:
-#   python -m my_project.sweep status --run-dir runs/my-sweep
+#   python -m coverchecks.cluster status --run-dir runs/advogato_consensus_tau50_s0
 #
-# Set SWEEP_NO_RESUME=1 to recompute combinations already recorded. After a
+# Set COVERCHECKS_NO_RESUME=1 to recompute combinations already recorded. After a
 # change to the environment or the code, a resumed task that finds everything
 # done exits cleanly having run nothing:
-#   SWEEP_NO_RESUME=1 sbatch --array=1-500 sweep.sbatch runs/my-sweep
+#   COVERCHECKS_NO_RESUME=1 sbatch --array=1-500 scripts/slurm/sweep.sbatch runs/advogato_consensus_tau50_s0
 # ---------------------------------------------------------------------------
 
 set -euo pipefail
@@ -98,7 +98,7 @@ echo "host=$(hostname) task=${SLURM_ARRAY_TASK_ID:-1}/${SLURM_ARRAY_TASK_COUNT:-
 # MANIFEST—not from SLURM_ARRAY_TASK_COUNT. That is what makes a sparse
 # resubmission work: '--array=17,42' have a task count of 2, and slicing by that
 # would cut the whole grid in two rather than reproduce slices 17 and 42.
-# Set SWEEP_TASKS only to deliberately re-partition.
+# Set COVERCHECKS_TASKS only to deliberately re-partition.
 "$PYTHON" -m coverchecks.cluster run \
   --run-dir "$RUN_DIR" \
   --data-dir "$DATA_DIR" \
