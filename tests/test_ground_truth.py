@@ -167,11 +167,11 @@ def test_accuracy_within_budget_stays_exact(reference: dict, universe: list) -> 
 def test_sampled_stability_keeps_the_exact_columns_and_flags_the_row() -> None:
     """The estimate goes under `omega_*`, since a selector reads `omega_mean` at every setting."""
     from coverchecks.metrics.covers import comms_dict_to_nodes  # noqa: PLC0415
-    from coverchecks.scoring import _stability_summary  # noqa: PLC0415
+    from coverchecks.scoring import stability_summary  # noqa: PLC0415
 
     rng = random.Random(2)
     covers = [comms_dict_to_nodes({c: rng.sample(range(48), 16) for c in range(4)}) for _ in range(3)]
-    sampled = _stability_summary(covers, ['omega', 'onmi_max'])
+    sampled = stability_summary(covers, ['omega', 'onmi_max'])
 
     assert sampled['omega_sampled'] is True
     assert sampled['omega_budget_gib'] == 0.0

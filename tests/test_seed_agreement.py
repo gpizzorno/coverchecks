@@ -15,7 +15,7 @@ from coverchecks.metrics.covers import comms_dict_to_nodes
 from coverchecks.metrics.omega_index import omega_index
 from coverchecks.metrics.overlapping_normalized_mutual_information import overlapping_nmi
 from coverchecks.metrics.stability import pairwise_agreements, pairwise_stability, seed_agreement_interval
-from coverchecks.scoring import _stability_summary
+from coverchecks.scoring import stability_summary
 
 
 def _covers() -> list[dict[int, list[int]]]:
@@ -141,7 +141,7 @@ def test_a_pair_outside_the_seed_range_is_refused() -> None:
 
 def test_the_sweep_summary_adds_columns_without_changing_the_old_ones() -> None:
     covers = _covers()
-    summary = _stability_summary([comms_dict_to_nodes(c) for c in covers], ('omega', 'onmi_max'))
+    summary = stability_summary([comms_dict_to_nodes(c) for c in covers], ('omega', 'onmi_max'))
 
     for name in ('omega', 'onmi_max'):
         low, mean = pairwise_stability(covers, name)

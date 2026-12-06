@@ -166,9 +166,9 @@ def test_the_harness_computes_stability_exactly_above_the_budget(monkeypatch: py
     from coverchecks.metrics.covers import comms_dict_to_nodes  # noqa: PLC0415
 
     as_nodes = [comms_dict_to_nodes(c) for c in _three_covers()]
-    enumerated = scoring._stability_summary(as_nodes, ('omega',))  # noqa: SLF001
+    enumerated = scoring.stability_summary(as_nodes, ('omega',))
     monkeypatch.setattr(scoring, 'OMEGA_BUDGET_GIB', 0.0)
-    exact = scoring._stability_summary(as_nodes, ('omega',))  # noqa: SLF001
+    exact = scoring.stability_summary(as_nodes, ('omega',))
     assert exact['omega_method'] == 'moments'
     assert 'omega_sampled' not in exact
     assert exact['omega_mean'] == enumerated['omega_mean']

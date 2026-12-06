@@ -32,7 +32,7 @@ from coverchecks.metrics.stability import pairwise_agreements, pairwise_stabilit
 from coverchecks.metrics.weighted_overlapping_modularity import modularity_dwo
 from coverchecks.weights import has_weights, weight_view
 
-# stability metrics computed by `_stability_summary`
+# stability metrics computed by `stability_summary`
 STABILITY_METRICS = ('omega', 'onmi', 'onmi_max', 'ari')
 
 # default stability metrics
@@ -190,7 +190,7 @@ def _sampled_omega_stability(covers: list[dict[Any, list[Any]]], pairs: int, est
     }
 
 
-def _stability_summary(
+def stability_summary(
     communities_list: list[dict[Any, list[int]]],
     stability_metrics: Sequence[str],
 ) -> dict[str, float]:
@@ -455,7 +455,7 @@ def score_parameter_set(  # noqa: PLR0913, PLR0915
             gt_onmis.append(scored['onmi'])
             gt_scored.append(scored)
 
-    stability = _stability_summary(communities_list, stability_metrics)
+    stability = stability_summary(communities_list, stability_metrics)
 
     # structural statistics of the first seed's cover
     representative_communities = communities_list[0]

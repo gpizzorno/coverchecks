@@ -28,13 +28,13 @@ from coverchecks.scoring import (
     STABILITY_METRICS,
     _score_against_reference,
     _shape_summary,
-    _stability_summary,
     _summarize,
     cover_measures,
     detection_view,
     flatten_arms,
     reference_sampling_note,
     score_parameter_set,
+    stability_summary,
     summarize_measures,
 )
 from coverchecks.werw import weighted_by_werw
@@ -443,7 +443,7 @@ def run_parameter_set(  # noqa: PLR0913
             gt_onmis.append(scored['onmi'])
             gt_scored.append(scored)
 
-    stability = _stability_summary(communities_list, stability_metrics)
+    stability = stability_summary(communities_list, stability_metrics)
     stats = cluster_stats(graph, nodes_to_comms_dict(communities_list[0]))
     accuracy = (
         {
