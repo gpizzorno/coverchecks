@@ -78,14 +78,25 @@ PRODUCERS[PUBLIC_Q_OV_LATEST] = (
     '.venv-latest/bin/python scripts/check_public_q_ov.py --out runs/public_q_ov_latest.json'
 )
 
-_flags = {'lfr': '', 'sbm': '--family sbm ', 'dblp': '--family dblp ', 'dblp-partition': '--family dblp '}
-for _ladder_family, _flag in _flags.items():
+# the arguments writing each ladder: an LFR or SBM ladder reads its suite's index, and a DBLP ladder a folder of
+# subsamples, the five published or the ten distinct, with overlapping or partition references
+_LADDER_ARGUMENTS: dict[str, str] = {
+    'c9/qv_lfr_index.json': '--index index.json',
+    **{f'c9/qv_lfr_r{r:02d}_index.json': f'--index r{r:02d}_index.json' for r in range(1, 10)},
+    'c9/qv_sbm_sbm_index.json': '--family sbm --index sbm_index.json',
+    **{f'c9/qv_sbm_r{r:02d}_sbm_index.json': f'--family sbm --index r{r:02d}_sbm_index.json' for r in range(1, 10)},
+    'c9/qv_dblp_k60.json': '--family dblp --subsample-dir data/dblp-subsamples --expect 5',
+    'c9/qv_dblp_k60x10.json': '--family dblp --subsample-dir data/dblp-k60x10d --expect 10',
+    'c9/qv_dblp_k60_partition.json': '--family dblp --subsample-dir data/dblp-subsamples-partition --expect 5',
+    'c9/qv_dblp_k60x10_partition.json': '--family dblp --subsample-dir data/dblp-k60x10d-partition --expect 10',
+}
+for _ladder_family in ('lfr', 'sbm', 'dblp', 'dblp-partition'):
     for _name in LADDER_FAMILIES[_ladder_family]:
-        PRODUCERS.setdefault(_name, f'python scripts/validate_quality_measures.py {_flag}... --out runs/{_name}')
+        PRODUCERS[_name] = f'python scripts/validate_quality_measures.py {_LADDER_ARGUMENTS[_name]} --out runs/{_name}'
 
 for _ladder_family in ('lfr10k', 'lfr50k'):
     for _name in LADDER_FAMILIES[_ladder_family]:
-        PRODUCERS.setdefault(_name, 'bash configs/realdata/SUBMIT_large_ladders.sh   (one job per realisation)')
+        PRODUCERS[_name] = 'bash configs/realdata/SUBMIT_large_ladders.sh   (one job per realisation)'
 
 
 @dataclass(frozen=True)

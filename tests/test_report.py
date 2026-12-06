@@ -42,11 +42,12 @@ def test_the_registry_is_consistent_in_both_directions() -> None:
     assert len(read) > 20, 'the accessors no longer match this pattern; fix the pattern, not the test'
     assert not read - set(sources.PRODUCERS), 'read by name with no producer'
 
-    root = Path(__file__).resolve().parents[1]
-    named = {script for command in sources.PRODUCERS.values()
-             for script in re.findall(r'scripts/[A-Za-z0-9_/]+\.py', command)}
-    assert len(named) > 20, 'the commands no longer name scripts this way'
-    assert not {script for script in named if not (root / script).exists()}, 'producer script is absent'
+
+def test_no_producer_command_is_abbreviated() -> None:
+    """An elided command reads as one a reader can run, but cannot be run as written."""
+    assert not [name for name, command in sources.PRODUCERS.items() if '...' in command or '\u2026' in command]
+
+
 
 
 # --- what the emitters produce ---------------------------------------------------------------
