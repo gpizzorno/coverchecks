@@ -5,16 +5,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from research_helpers.build import FIGURES, Registry
-from research_helpers.figures import apply_style
+from research_helpers.figures import apply_style, subplots
 
 from coverchecks.report import sources
 
 if TYPE_CHECKING:
     from matplotlib.artist import Artist
 
-from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png, _subplots
+from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png
 
 criteria_figures = Registry(FIGURES)
+
+# each figure sets its maths in the style sheet's Computer Modern (maths_font=False), as the published figures do
 
 # the marker used for each dataset on the stability panel
 DATASET_MARKERS = {'Enron (internal)': 'o', 'Enron (full)': 's', 'Advogato': '^'}
@@ -27,9 +29,9 @@ def stability_debris() -> bytes:
 
     arms = sources.diagnostic_arms()
     # half width (`\floatcolumn`)
-    apply_style(width='column')
+    apply_style(width='column', maths_font=False)
 
-    figure, ax = _subplots()
+    figure, ax = subplots()
     corpora = list(dict.fromkeys(arm.corpus for arm in arms))
     missing = {arm.corpus for arm in arms} - set(DATASET_MARKERS)
     if missing:
@@ -160,10 +162,10 @@ STABILITY_METHODS = ('OSLOM', 'SLPA')
 @criteria_figures.register('fig:stability-regime')
 def stability_regime() -> bytes:
     """Plot accuracy, stability, and the share of very small communities by mixing parameter."""
-    apply_style(width='text')
+    apply_style(width='text', maths_font=False)
     suites = list(sources.STABILITY_SUITES)
     assert set(suites) == set(REGIME_TITLES), 'every planted family needs a title'
-    figure, axes = _subplots(1, len(suites), sharey=True, figsize=(7.0, 2.6))
+    figure, axes = subplots(1, len(suites), sharey=True, figsize=(7.0, 2.6))
     for ax, suite in zip(axes, suites, strict=True):
         for method in STABILITY_METHODS:
             colour = METHOD_COLOURS[method]

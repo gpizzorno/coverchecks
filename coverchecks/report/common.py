@@ -3,11 +3,7 @@
 from __future__ import annotations
 
 import functools
-import io
 import re
-import struct
-import warnings
-import zlib
 from typing import TYPE_CHECKING, Any, cast
 
 from research_helpers.build import Kind, Registry
@@ -602,53 +598,7 @@ def _accuracy(value: float) -> str:
 def _png(figure, rect: tuple[float, float, float, float] | None = None) -> bytes:
     """Render a figure to PNG bytes, uncropped, at exactly the width the print profile sized it for."""
     figure.tight_layout(pad=0.4, rect=rect)
-    return _encode_png(render(figure, tight=False))
-
-
-def _subplots(*args: Any, figsize: tuple[float, float] | None = None, **kwargs: Any) -> tuple[Any, Any]:
-    """Return a figure and its axes.
-
-    A GUI backend resizes a figure to whole screen pixels when pyplot opens a canvas for it, so a figure made through
-    pyplot depends on the session that drew it. This one renders through Agg in every session.
-    """
-    from matplotlib.figure import Figure  # noqa: PLC0415
-
-    figure = Figure(figsize=figsize)
-    return figure, figure.subplots(*args, **kwargs)
-
-
-def _png_chunk(kind: bytes, data: bytes) -> bytes:
-    return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
-
-
-def _encode_png(rendered: bytes) -> bytes:
-    """Re-encode a rendered PNG so that its bytes depend only on its pixels and its resolution.
-
-    Pillow compresses with the zlib its wheel bundles, which is zlib-ng on some platforms and zlib on others, and the
-    two write different bytes for the same pixels. This writes unfiltered eight-bit RGBA rows, compressed by the
-    standard library's zlib at level 9, in four chunks: the header, the resolution, the data, and the end.
-    """
-    import numpy as np  # noqa: PLC0415
-    from PIL import Image  # noqa: PLC0415
-
-    if 'ng' in zlib.ZLIB_RUNTIME_VERSION:
-        warnings.warn(
-            f'zlib {zlib.ZLIB_RUNTIME_VERSION} compresses differently from zlib, so the figures written here '
-            'match the committed ones in pixels but not in bytes',
-            stacklevel=2,
-        )
-    image = Image.open(io.BytesIO(rendered))
-    per_metre = round(image.info['dpi'][0] / 0.0254)
-    pixels = np.asarray(image.convert('RGBA'))
-    height, width, _ = pixels.shape
-    rows = np.hstack([np.zeros((height, 1), np.uint8), pixels.reshape(height, width * 4)])
-    return (
-        b'\x89PNG\r\n\x1a\n'
-        + _png_chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 6, 0, 0, 0))
-        + _png_chunk(b'pHYs', struct.pack('>IIB', per_metre, per_metre, 1))
-        + _png_chunk(b'IDAT', zlib.compress(rows.tobytes(), 9))
-        + _png_chunk(b'IEND', b'')
-    )
+    return render(figure, tight=False)
 
 
 # the detectable mixing parameter for the planted suite

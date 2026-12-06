@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from research_helpers.build import FIGURES, Registry
-from research_helpers.figures import apply_style
+from research_helpers.figures import apply_style, subplots
 
 from coverchecks.report import sources
-from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png, _subplots
+from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png
 
 comparison_figures = Registry(FIGURES)
+
+# each figure sets its maths in the style sheet's Computer Modern (maths_font=False), as the published figures do
 
 METHOD_MARKERS = {
     'OSLOM': 'o',
@@ -74,8 +76,8 @@ def _realisation_range(triples: list[tuple[float, float, str]]) -> tuple[list[fl
 def methods_vs_mu() -> bytes:
     """Plot accuracy against the planted cover as the graphs get harder."""
     scores = sources.method_scores(methods=sources.COMPARISON_METHODS)
-    apply_style(width='column')
-    figure, ax = _subplots()
+    apply_style(width='column', maths_font=False)
+    figure, ax = subplots()
 
     # the baseline is drawn first
     order = [sources.BASELINE, *(m for m in METHOD_MARKERS if m != sources.BASELINE)]
@@ -116,8 +118,8 @@ def overlap_margin() -> bytes:
     """Plot OSLOM's margin over the baseline against planted overlap, in the two mixing regimes."""
     scores = sources.method_scores()
     margins = sources.margin_over_baseline(scores, 'OSLOM')
-    apply_style(width='column')
-    figure, ax = _subplots()
+    apply_style(width='column', maths_font=False)
+    figure, ax = subplots()
 
     regimes = (
         (rf'$\mu \leq {DETECTABLE_MU}$', lambda s: s.mixing <= DETECTABLE_MU, 'o', '-', NON_METHOD_DARK),
@@ -150,8 +152,8 @@ def overlap_margin() -> bytes:
 def weight_arm_accuracy() -> bytes:
     """Plot the cost in accuracy of passing weights to the method, paired graph by graph."""
     deltas = sources.weight_arm_deltas()
-    apply_style(width='column')
-    figure, ax = _subplots()
+    apply_style(width='column', maths_font=False)
+    figure, ax = subplots()
 
     overlaps = sorted({d.planted_overlap for d in deltas})
     # every graph realization
@@ -182,8 +184,8 @@ def weight_arm_accuracy() -> bytes:
 def weight_arm_overlap() -> bytes:
     """Plot how much overlap each configuration detects against how much was planted."""
     arms = sources.weight_arms()
-    apply_style(width='column')
-    figure, ax = _subplots()
+    apply_style(width='column', maths_font=False)
+    figure, ax = subplots()
 
     styles = {
         'unweighted': ('o', '-', 'Method run unweighted', NON_METHOD_DARK),
@@ -220,8 +222,8 @@ def recovery_by_cap() -> bytes:
     cells = sources.multiplicity_margins()
     rows = {(r.suite, r.planted): r for r in sources.membership_recovery()}
     caps = sorted({cell.cap for cell in cells})
-    apply_style(width='text')
-    figure, (left, right) = _subplots(1, 2)
+    apply_style(width='text', maths_font=False)
+    figure, (left, right) = subplots(1, 2)
     # the non-method ramp
     shades = dict(zip(caps, NON_METHOD_RAMP, strict=True))
     markers = dict(zip(caps, ('o', 's', '^', 'D'), strict=True))
@@ -278,8 +280,8 @@ def methods_scale() -> bytes:
     """Plot accuracy against mu at 1,000, 10,000, and 50,000 nodes, with one panel per size."""
     methods = (sources.BASELINE, 'OSLOM', 'ego-splitting', 'CoDA')
     suites = (('lfr-om2', '1,000 nodes'), ('lfr10k', '10,000 nodes'), ('lfr50k', '50,000 nodes'))
-    apply_style(width='text')
-    figure, axes = _subplots(1, len(suites), sharey=True)
+    apply_style(width='text', maths_font=False)
+    figure, axes = subplots(1, len(suites), sharey=True)
     colors = _method_colors()
     for ax, (suite, title) in zip(axes, suites, strict=True):
         scores = sources.method_scores(suite, methods=methods)
@@ -318,8 +320,8 @@ def timing() -> bytes:
     density = sources.timing_density()
     degrees = list(sources.TIMING_DEGREES.values())
     _small, big = sources.TIMING_DENSITY_SIZES
-    apply_style(width='text')
-    figure, (left, right) = _subplots(1, 2)
+    apply_style(width='text', maths_font=False)
+    figure, (left, right) = subplots(1, 2)
     colors = _method_colors()
     plotted: list[float] = []
     lower_bounds: list[float] = []

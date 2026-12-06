@@ -20,7 +20,10 @@ from research_helpers.sweep import expand_grid as _expand_grid
 from coverchecks.scoring import DEFAULT_STABILITY_METRICS
 
 __all__ = [
+    'COVERS_DIR',
+    'COVERS_KEY',
     'MANIFEST_NAME',
+    'PARAM_COLUMNS',
     'TUPLE_PARAMS',
     'Manifest',
     'combination_id',
@@ -30,6 +33,24 @@ __all__ = [
 
 # parameters restored from lists to tuples on reading
 TUPLE_PARAMS = ('target_size_range',)
+
+# the run directory's subdirectory holding every seed's cover, one file per combination
+COVERS_DIR = 'covers'
+# the key of the covers in a result, written to `COVERS_DIR` rather than to the results row
+COVERS_KEY = 'communities_list'
+
+# columns that identify the configuration, put first in `results.csv`
+PARAM_COLUMNS = [
+    'combination_id',
+    'graph_label',
+    'threshold',
+    'max_iterations',
+    'min_community_size',
+    'max_community_size',
+    'target_size_range',
+    'use_dlpa_weights',
+    'n_seeds',
+]
 
 
 def expand_grid(grid: dict[str, list[Any]], graph_label: str) -> list[dict[str, Any]]:
@@ -76,6 +97,11 @@ class Manifest:
     def n_combinations(self) -> int:
         """Total number of parameter combinations in the sweep."""
         return len(self.combinations)
+
+    @property
+    def artefact_key(self) -> str | None:
+        """Return the key of the result written beside the row: the covers, if the sweep keeps them."""
+        return COVERS_KEY if self.keep_covers else None
 
     def save(self, run_dir: Path) -> Path:
         """Write the manifest into ``run_dir``."""

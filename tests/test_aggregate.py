@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+from research_helpers.sweep import PARTS_DIR
 
 from coverchecks.cluster.aggregate import (
     aggregate_runs,
@@ -14,7 +15,6 @@ from coverchecks.cluster.aggregate import (
     paired_dlpa_comparison,
 )
 from coverchecks.cluster.grid import Manifest
-from coverchecks.cluster.runner import PARTS_DIR
 
 GRID = {
     'threshold': [0.1, 0.3],

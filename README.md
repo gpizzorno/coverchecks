@@ -209,7 +209,7 @@ The repository separates results from what is rendered from them. [`runs/`](runs
 | [`cover_store`](coverchecks/cover_store.py) | The lookup of a sweep's covers, in its run folder or in the deposit's archives. |
 | [`benchmarks`](coverchecks/benchmarks/) | The planted generators (`lfr`, `sbm`, `lfr_undirected`, `ring`), the *wiki-topcats* and *DBLP* subsamples, and the weight samples. |
 | [`datasets`](coverchecks/datasets.py) | The registry of named datasets, with every graph that a sweep, script, or test loads by name and how to obtain any that is missing. |
-| [`cluster`](coverchecks/cluster/) | The sweep harness (`python -m coverchecks.cluster`): grids, method dispatch, the job runner, queues, and collection. |
+| [`cluster`](coverchecks/cluster/) | The sweep harness (`python -m coverchecks.cluster`): grids, method dispatch, and aggregation, run through the sweep orchestration of research-helpers (the job runner, queues, and collection). |
 | [`report`](coverchecks/report/) | The tables and figures: [`sources`](coverchecks/report/sources/), the only code that opens a result file; [`criteria`](coverchecks/report/criteria/) and [`comparison`](coverchecks/report/comparison/), each paper's tables and figures; and [`common`](coverchecks/report/common.py), shared code between the two. |
 
 [`coverchecks/methods/wecan_run.R`](coverchecks/methods/wecan_run.R) is the R side of `wecan`, documented in [`docs/wecan_setup.md`](docs/wecan_setup.md). Table layout, figure styling, and the sweep harness's machinery come from [`research-helpers`](https://github.com/gpizzorno/research-helpers).

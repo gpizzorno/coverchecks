@@ -94,7 +94,7 @@ def test_the_plan_list_names_every_sweep_the_plan_script_does(tmp_path) -> None:
     written = generator.build('planted-all', [ROW], tmp_path)
     generator.write_plans(written, tmp_path)
 
-    from coverchecks.cluster.queue import read_plan_list  # noqa: PLC0415
+    from research_helpers.sweep import read_plan_list  # noqa: PLC0415
 
     listed = read_plan_list(tmp_path / 'PLAN.tsv')
     scripted = [line.split()[-3:] for line in (tmp_path / 'PLAN.sh').read_text().splitlines()

@@ -7,9 +7,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from research_helpers.sweep import confidence_interval
+from research_helpers.sweep import collect_results, confidence_interval
 
-from coverchecks.cluster.collect import collect_results
+from coverchecks.cluster.grid import PARAM_COLUMNS, Manifest
 
 # columns used to identify a configuration
 GROUPING_COLUMNS = [
@@ -38,6 +38,11 @@ DEFAULT_METRICS = [
 ]
 
 
+def _results(run_dir: str | Path) -> pd.DataFrame:
+    """Return a run's results, one row per combination, without writing them."""
+    return collect_results(run_dir, write=False, leading=PARAM_COLUMNS, manifest_class=Manifest)
+
+
 def aggregate_runs(
     run_dirs: Sequence[str | Path],
     metrics: list[str] | None = None,
@@ -62,7 +67,7 @@ def aggregate_runs(
 
     frames = []
     for run_dir in run_dirs:
-        frame = collect_results(run_dir, write=False)
+        frame = _results(run_dir)
         if frame.empty:
             print(f'warning: no results in {run_dir}, skipping')
             continue
@@ -157,7 +162,7 @@ def paired_dlpa_comparison(
     """
     frames = []
     for run_dir in run_dirs:
-        frame = collect_results(run_dir, write=False)
+        frame = _results(run_dir)
         if not frame.empty:
             frame['run_dir'] = str(run_dir)
             frames.append(frame)

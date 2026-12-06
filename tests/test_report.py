@@ -91,13 +91,13 @@ def test_a_figure_is_written_from_its_pixels_alone() -> None:
     import matplotlib.pyplot as plt  # noqa: PLC0415
     import numpy as np  # noqa: PLC0415
     from PIL import Image  # noqa: PLC0415
-    from research_helpers.figures import apply_style, render  # noqa: PLC0415
+    from research_helpers.figures import apply_style, render, subplots  # noqa: PLC0415
 
-    from coverchecks.report.common import _png, _subplots  # noqa: PLC0415
+    from coverchecks.report.common import _png  # noqa: PLC0415
 
     held = plt.get_fignums()
     apply_style(width='column')
-    figure, ax = _subplots()
+    figure, ax = subplots()
     ax.plot([0, 1, 2], [0, 1, 0], marker='o')
     written = _png(figure)
     drawn = np.asarray(Image.open(io.BytesIO(render(figure, tight=False))).convert('RGBA'))
@@ -116,7 +116,7 @@ def test_a_figure_is_written_from_its_pixels_alone() -> None:
 
 
 def test_no_figure_is_drawn_through_pyplot() -> None:
-    """A GUI backend resizes a pyplot figure to whole screen pixels, so every emitter draws on `_subplots`."""
+    """A GUI backend resizes a pyplot figure to whole screen pixels, so every emitter draws on `figures.subplots`."""
     import inspect  # noqa: PLC0415
 
     for registry in (criteria_figures, comparison_figures):
