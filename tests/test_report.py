@@ -40,7 +40,7 @@ def test_the_registry_is_consistent_in_both_directions() -> None:
     pattern = r"run\('([A-Za-z0-9_.\-/]+)'\)"
     package = sorted(Path(sources.__file__).parent.glob('*.py'))
     read = set(re.findall(pattern, ''.join(path.read_text() for path in package)))
-    assert len(read) > 20, 'the accessors no longer match this pattern; fix the pattern, not the test'
+    assert len(read) > 20, 'the accessors no longer match this pattern. Fix the pattern, not the test'
     assert not read - set(sources.PRODUCERS), 'read by name with no producer'
 
     # every command split into words, and every script it names found from the root, a bare name included

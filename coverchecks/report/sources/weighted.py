@@ -43,7 +43,7 @@ def weight_arm_deltas() -> list[WeightArm]:
     """Return the `-uw` configuration minus the `-w` configuration, paired on the graph.
 
     Returns:
-        One :class:`WeightArm` per graph, whose `gt_omega` and `overlap_pct` are the differences.
+        One :class:`WeightArm` per graph, with the differences as its `gt_omega` and `overlap_pct`.
 
     Raises:
         ValueError: if a graph is missing one of the two configurations.
@@ -78,7 +78,7 @@ class WeightMapGraph:
     method: str
     stem: str
     realisation: int
-    # the requested mixing parameter, None on the weights-only suite, whose topology is rewired
+    # the requested mixing parameter, None on the weights-only suite, with its topology rewired
     mu: float | None
     weight_mu: float
     # 'power law' or 'two-level', and the planted community sizes, '30-100' (LFR's) or '150-300'
@@ -111,7 +111,7 @@ def weight_map_graphs(
 
     Arguments:
         suite: 'map' or 'weight-only'.
-        method: 'OSLOM' or 'Leiden', for which `depth` is ignored.
+        method: 'OSLOM' or 'Leiden', with `depth` ignored for 'Leiden'.
         depth: OSLOM's search depth, '10/50' or '3/3'.
         measure: 'accuracy' (Omega), 'accuracy_nmi', or 'accuracy_f1', against the planted cover.
         protocol: ``'oracle'`` (each configuration's best setting) or ``'default'`` (OSLOM's documented default
@@ -184,7 +184,7 @@ class WeightMapCell:
     unweighted: float
     weighted: float
     gain: float
-    # graphs on which the weighted configuration is strictly the more accurate
+    # graphs with the weighted configuration strictly the more accurate
     weighted_better: int
 
     @property

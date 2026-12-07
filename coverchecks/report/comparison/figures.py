@@ -10,7 +10,7 @@ from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png
 
 comparison_figures = Registry(FIGURES)
 
-# each figure sets its maths in the style sheet's Computer Modern (maths_font=False), as the published figures do
+# each figure sets its maths in the style sheet's Computer Modern (maths_font=False), like the published figures
 
 METHOD_MARKERS = {
     'OSLOM': 'o',
@@ -61,7 +61,7 @@ def _realisation_range(triples: list[tuple[float, float, str]]) -> tuple[list[fl
     """Return the lowest and highest realization mean at each first element, ascending.
 
     Arguments:
-        triples: (x, value, stem) tuples, where the stem names the realization.
+        triples: (x, value, stem) tuples, with the stem naming the realization.
 
     """
     grouped: dict[float, dict[int, list[float]]] = {}
@@ -182,7 +182,7 @@ def weight_arm_accuracy() -> bytes:
 
 @comparison_figures.register('fig:weight-arm-overlap')
 def weight_arm_overlap() -> bytes:
-    """Plot how much overlap each configuration detects against how much was planted."""
+    """Plot the overlap detected by each configuration against the overlap planted."""
     arms = sources.weight_arms()
     apply_style(width='column', maths_font=False)
     figure, ax = subplots()

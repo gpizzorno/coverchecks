@@ -56,7 +56,7 @@ def damping() -> list[Damping]:
     """Read the damping comparison, one row per partition graph.
 
     Returns:
-        Rows in the order the graphs were measured.
+        Rows in the graphs' order of measurement.
 
     Raises:
         MissingResultError: if the comparison has not been produced.
@@ -77,7 +77,7 @@ def damping() -> list[Damping]:
 
 @dataclass(frozen=True)
 class MembershipRecovery:
-    """The memberships a method gives the nodes that carry a planted number of memberships."""
+    """The memberships given by a method to the nodes that carry a planted number of memberships."""
 
     suite: str
     # the planted memberships of the nodes in this group
@@ -129,7 +129,7 @@ def membership_recovery(method: str = 'OSLOM', scope: str = 'detectable') -> lis
 
     Arguments:
         method: the method to report, beside the partition baseline.
-        scope: a key of :data:`RECOVERY_SCOPES`, the graphs the means are taken over.
+        scope: a key of :data:`RECOVERY_SCOPES`, the graphs averaged over.
 
     Returns:
         Rows ordered by suite then planted membership count.
@@ -175,7 +175,7 @@ class IndexDebris:
     nmi_last: float
     # the mean share of very small communities at the last rung, in percent
     debris_pct: float
-    # graphs on which Omega falls while NMI_max rises, out of `graphs`
+    # graphs with Omega falling while NMI_max rises, out of `graphs`
     opposite: int
     graphs: int
 
@@ -269,7 +269,7 @@ class OmegaByMoments:
 
     # the configurations scored by moments, by the file each was written to
     arms: dict[str, float]
-    # enumerated configurations and seed pairs, re-scored by moments, and how many came out identical
+    # enumerated configurations and seed pairs, re-scored by moments, and the number coming out identical
     checked_arms: int
     checked_pairs: int
     identical: int

@@ -10,7 +10,7 @@ Everything that could differ between two rows is held fixed and recorded:
 
 * one call at a time, never a pool
 * one thread, set before any library is imported and recorded on every row
-* one setting per method, the centre of the grid that method was swept over for the method comparison
+* one setting per method, the centre of the grid swept for that method in the method comparison
 * the same graphs for every method, loaded from disk rather than regenerated
 
 """
@@ -85,7 +85,7 @@ def _call(method: str, graph: nx.DiGraph, seed: int, timeout: int) -> dict[int, 
     Arguments:
         method: Key of :data:`SETTINGS`.
         graph: The benchmark graph, already loaded.
-        seed: Seed for the stochastic methods; ignored by the deterministic ones.
+        seed: Seed for the stochastic methods. Ignored by the deterministic ones.
         timeout: Passed to OSLOM, which enforces its own on the subprocess.
 
     Returns:
@@ -154,11 +154,11 @@ def _stem(n_nodes: int, prefix: str) -> str:
 
 
 def _done(rows: list[dict[str, Any]], timeout: int) -> set[tuple[str, int, int]]:
-    """Return the `(method, n_nodes, seed)` cells `--resume` should skip.
+    """Return the `(method, n_nodes, seed)` cells for `--resume` to skip.
 
     Arguments:
         rows: the rows already in the output file.
-        timeout: the ceiling this run will use.
+        timeout: the ceiling of this run.
 
     Returns:
         The `(method, n_nodes, seed)` cells to skip.
@@ -198,8 +198,8 @@ def main() -> int:
     parser.add_argument(
         '--large',
         action='store_true',
-        help='load the rungs from data/lfr-large (lfr-large:<stem>), where the '
-        '100,000-500,000-node and density rungs live',
+        help='load the rungs from data/lfr-large (lfr-large:<stem>), the home of the '
+        '100,000-500,000-node and density rungs',
     )
     parser.add_argument(
         '--resume',
@@ -211,17 +211,17 @@ def main() -> int:
         type=json.loads,
         default=None,
         help='a JSON object merged over the setting of every method timed, e.g. '
-        '\'{"local": "leiden", "resolution": 150, "min_community_size": 10}\'; each row records the '
+        '\'{"local": "leiden", "resolution": 150, "min_community_size": 10}\'. Each row records the '
         'setting it ran at. For timing a method where the matched protocol selects it, '
-        'not the documented default the tables report',
+        'not the documented default reported by the tables',
     )
     args = parser.parse_args()
 
     unknown = set(args.methods) - set(SETTINGS)
     if unknown:
-        parser.error(f'unknown methods: {sorted(unknown)}; choose from {sorted(SETTINGS)}')
+        parser.error(f'unknown methods: {sorted(unknown)}. Choose from {sorted(SETTINGS)}')
     if args.settings:
-        # one file per override (`--out`): `--resume` keys a cell by method, size and seed, not by setting
+        # one file per override (`--out`): `--resume` keys a cell by method, size, and seed, not by setting
         for method in args.methods:
             SETTINGS[method] = {**SETTINGS[method], **args.settings}
 

@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
 __all__ = ['CoverSweep', 'SliceContext', 'evaluate', 'main']
 
-# the directory holding the datasets, unless --data-dir names another
+# the directory holding the datasets, unless --data-dir points to another
 DATA_DIR = 'data'
 # the array width of a config setting no `max_tasks`
 MAX_TASKS = 1000
@@ -96,7 +96,7 @@ class CoverSweep(Sweep):
         """Expand a config's grid, write its manifest into `run_dir`, and return the manifest.
 
         Arguments:
-            config: the sweep config, naming the dataset, the method, and the grid.
+            config: the sweep config, stating the dataset, the method, and the grid.
             run_dir: directory to hold the manifest, parts, and results.
             n_tasks: array width, overriding the config's `max_tasks`.
 
@@ -142,7 +142,7 @@ class CoverSweep(Sweep):
         # loaded wherever it exists
         ground_truth = load_ground_truth(sweep.dataset, data_dir, sweep.dataset_options)
         if ground_truth is None:
-            print('Ground truth: none for this dataset; accuracy columns will be absent', flush=True)
+            print('Ground truth: none for this dataset. Accuracy columns will be absent', flush=True)
         else:
             members = sum(len(nodes) for nodes in ground_truth.values())
             print(f'Ground truth: {len(ground_truth)} communities, {members} memberships', flush=True)
@@ -167,14 +167,14 @@ class CoverSweep(Sweep):
             nargs='+',
             dest='where',
             action=_MethodFilter,
-            help='only sweeps whose manifest names one of these methods, e.g. oslom',
+            help='only sweeps with a manifest naming one of these methods, e.g. oslom',
         )
         commands['queue'].add_argument(
             '--not-method',
             nargs='+',
             dest='where_not',
             action=_MethodFilter,
-            help='leave out sweeps whose manifest names one of these methods',
+            help='leave out sweeps with a manifest naming one of these methods',
         )
 
     def add_commands(self, commands: Any) -> dict[str, Callable[[argparse.Namespace], int]]:

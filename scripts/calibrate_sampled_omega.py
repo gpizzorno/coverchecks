@@ -72,7 +72,7 @@ def _exact(value_terms: tuple[float, float]) -> float:
 
 
 def _c3_arms(runs: Path) -> list[tuple[str, dict[str, Any]]]:
-    """Return every `runs/c3` row whose stability was estimated, with the file it is in."""
+    """Return every `runs/c3` row with an estimated stability, and the file holding it."""
     found = []
     for path in sorted((runs / 'c3').glob('*.json')):
         rows = json.loads(path.read_text())
@@ -85,7 +85,7 @@ def _c3_arms(runs: Path) -> list[tuple[str, dict[str, Any]]]:
 
 
 def _c3_covers(row: dict[str, Any]) -> tuple[list[int], list[dict[Any, list[Any]]]]:
-    """Return the seeds and the arm's covers in seed order, from the directory the row names."""
+    """Return the seeds and the arm's covers in seed order, from the directory recorded in the row."""
     directory = Path(row['covers_dir'])
     files = sorted(directory.glob('*.json'), key=lambda p: int(p.stem.rsplit('_s', 1)[1]))
     return [int(p.stem.rsplit('_s', 1)[1]) for p in files], [load_cover(p) for p in files]
@@ -97,7 +97,7 @@ def c3_exact(task: tuple[str, dict[str, Any]]) -> dict[str, Any]:
     seeds, covers = _c3_covers(row)
     recorded_seeds = {s for pair in row['agreement_pairs'] for s in pair['seeds']}
     if recorded_seeds != set(seeds) or len(row['agreement_pairs']) != len(seeds) * (len(seeds) - 1) // 2:
-        msg = f'{name}: the covers on disk ({len(seeds)} seeds) are not the ones the row was scored on'
+        msg = f'{name}: the covers on disk ({len(seeds)} seeds) are not the ones used to score the row'
         raise ValueError(msg)
     nodes = node_universe(*covers)
     # the exact path's universe (`pairwise_agreements`: every cover's nodes) and the sampled path's (each pair's)
@@ -183,10 +183,10 @@ def run_c3(runs: Path, draws: int, workers: int, out: Path) -> None:
     out.write_text(json.dumps(payload, indent=1) + '\n')
     errors = [p['recorded'] - p['exact'] for arm in exact for p in arm['pairs']]
     print(
-        f'{len(exact)} arms, {len(errors)} seed pairs scored exactly; recorded estimates: mean error '
+        f'{len(exact)} arms, {len(errors)} seed pairs scored exactly. Recorded estimates: mean error '
         f'{sum(errors) / len(errors):+.5f}, largest {max(map(abs, errors)):.5f}',
     )
-    print(f'{payload["covered"]} of {payload["intervals"]} fresh intervals cover the exact value; wrote {out}')
+    print(f'{payload["covered"]} of {payload["intervals"]} fresh intervals cover the exact value. Wrote {out}')
 
 
 def main() -> int:
@@ -234,7 +234,7 @@ def main() -> int:
         'intervals': len(estimates),
     }
     args.out.write_text(json.dumps(payload, indent=1) + '\n')
-    print(f'{payload["covered"]} of {payload["intervals"]} intervals cover the exact value; wrote {args.out}')
+    print(f'{payload["covered"]} of {payload["intervals"]} intervals cover the exact value. Wrote {args.out}')
     return 0
 
 

@@ -47,7 +47,7 @@ def _graph_tool() -> bool:
 
 
 needs_graph_tool = pytest.mark.skipif(not _graph_tool(),
-                                      reason='no graph-tool environment -- bash scripts/build_graph_tool_env.sh')
+                                      reason='no graph-tool environment—bash scripts/build_graph_tool_env.sh')
 
 # the reference fit, the same model at the same seed, built and read by code other than the wrapper's
 _REFERENCE = """

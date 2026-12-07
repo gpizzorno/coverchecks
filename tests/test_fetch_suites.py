@@ -113,7 +113,7 @@ def _fetch(deposit: dict[str, Path], *, force: bool = False, api: str | None = N
 
 
 def test_a_partial_pool_is_completed_and_a_complete_one_is_not_fetched(deposit: dict[str, Path]) -> None:
-    """The first run places the two missing files; the second asks nothing of the record."""
+    """The first run places the two missing files. The second asks nothing of the record."""
     assert _fetch(deposit) == 0
     folder = deposit['data'] / 'sbm-benchmarks'
     assert (folder / 'r01_sbm_a.json.gz').read_bytes() == b'second realization'

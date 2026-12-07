@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the conda environment graph-tool runs in, for the DC-SBM control.
+# Build graph-tool's Conda environment, for the DC-SBM control.
 #
 #   bash scripts/build_graph_tool_env.sh                  # into ~/.conda/envs/coverchecks-graph-tool
 #   COVERCHECKS_GRAPH_TOOL_ENV=<prefix> bash scripts/build_graph_tool_env.sh

@@ -11,7 +11,7 @@ graphs scored with Danon et al.'s NMI: its only extremely significant NMI gain i
 * graphs: `coverchecks.benchmarks.lfr_undirected`, N = 1000, (gamma, beta) in {(2,1), (2,2), (3,1), (3,2)},
   <k> in {15, 20, 25}, mu 0.1-0.6 (their configuration, p. 24); k_max 50 and community sizes 10-50
   (S) or 20-100 (B) from Lancichinetti and Fortunato (2009, p. 056117-6), since De Meo et al. give
-  neither; ten realisations per cell (theirs is not stated);
+  neither; ten realizations per cell (theirs is not stated);
 * weights: WERW-Kpath with kappa = 20 (p. 24), walks started at vertices "chosen uniformly at random"
   (Algorithm 2), rho = |E| (they set rho "= O(|E|)"); the reinforced walk they publish (`werw`) and the
   uniform reading tested separately (`werw_u`);
@@ -19,10 +19,10 @@ graphs scored with Danon et al.'s NMI: its only extremely significant NMI gain i
   unweighted (`-uw`), so a gain over `none` measures the flag as well as the weights. WERW's own
   contribution is therefore its gain over `constant`, not over `none`;
 * detection: OSLOM at its defaults, ten runs (seeds) per graph and arm, as their "10 runs of each
-  algorithm"; the same seeds in every arm, so each realisation gives ten paired differences;
-* scoring: Danon et al.'s NMI exactly as their Eq. 11 defines it (`nmi_danon`), the same with OSLOM's
-  unassigned nodes counted as singletons (`nmi_danon_homeless`), and the project's own Omega, F1 and
-  NMI_max; significance as theirs, a t-test at p < 0.001 over the ten runs (df = 9, paired here).
+  algorithm"; the same seeds in every arm, so each realization gives ten paired differences;
+* scoring: Danon et al.'s NMI exactly as defined by their Eq. 11 (`nmi_danon`), the same with OSLOM's
+  unassigned nodes counted as singletons (`nmi_danon_homeless`), and the project's own Omega, F1, and
+  NMI_max; significance as theirs, a t-test at p < 0.001 over the ten runs (df = 9, paired in this script).
 
 Binary: the graphs are undirected, and `coverchecks.methods.oslom` runs them with `oslom_undir`, each edge once. Through
 `oslom_dir`, as two arcs per edge, `-uw` invents overlap, so every gain would be measured against a broken
@@ -60,7 +60,7 @@ SIGNIFICANCE = 0.001
 
 
 def graph_seed(realisation: int) -> int:
-    """Return a realisation's graph seed: 42 for realisation 0, 1000 + r for replicate r, as in every planted suite."""
+    """Return a realization's graph seed: 42 for realization 0, 1000 + r for replicate r, as in every planted suite."""
     return 42 if realisation == 0 else 1000 + realisation
 
 
@@ -85,7 +85,7 @@ def _weight_contrast(graph: Any, truth: dict[int, list[Any]]) -> float:
 
 
 def _arm_graph(graph: Any, arm: str, seed: int) -> tuple[Any, str | None]:
-    """Return the graph OSLOM reads in an arm, and the weight attribute it reads (None: `-uw`)."""
+    """Return the graph read by OSLOM in an arm, and the weight attribute it reads (None: `-uw`)."""
     if arm == 'none':
         return graph, None
     if arm == 'constant':
@@ -112,7 +112,7 @@ def run_graph(  # noqa: PLR0913
     timeout: int,
     record: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Generate one graph and run every arm over every seed, or only the arms `record` lacks."""
+    """Generate one graph and run every arm over every seed, or only the arms missing from `record`."""
     low, high = SIZES[cell['sizes']]
     seed = graph_seed(realisation)
     benchmark = generate_lfr_undirected(
@@ -183,7 +183,7 @@ COMPARISONS: tuple[tuple[str, str], ...] = (
 
 
 def summarise(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Summarise per mu and arm: mean NMI over realisations and seeds, and how many graphs gain significantly."""
+    """Summarize per mu and arm: mean NMI over realizations and seeds, and the count of graphs gaining significantly."""
     summary: dict[str, Any] = {}
     for mu in sorted({r['mu'] for r in records}):
         rows = [r for r in records if r['mu'] == mu]
@@ -220,7 +220,7 @@ def _gains(record: dict[str, Any]) -> dict[str, float]:
 
 
 def main() -> int:
-    """Add any arm a recorded graph lacks, run the graphs not yet recorded, then write the summary."""
+    """Add any arm missing from a recorded graph, run the graphs not yet recorded, then write the summary."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--gamma', type=float, required=True)
     parser.add_argument('--beta', type=float, required=True)
@@ -245,7 +245,7 @@ def main() -> int:
     if written:
         parser.error(
             f'{args.out} was written with {", ".join(sorted(written))}, and this run uses '
-            f'{binary}; write it to a new --out',
+            f'{binary}. Write it to a new --out',
         )
     args.out.parent.mkdir(parents=True, exist_ok=True)
 
@@ -254,7 +254,7 @@ def main() -> int:
         args.out.write_text(json.dumps(payload, indent=1) + '\n')
         print(
             f'mu {record["mu"]} r{record["realisation"]}: {note}'
-            f'realised mu {record["stats"]["realised_mu"]:.3f}, NMI gain {_gains(record)}',
+            f'realized mu {record["stats"]["realised_mu"]:.3f}, NMI gain {_gains(record)}',
             flush=True,
         )
 

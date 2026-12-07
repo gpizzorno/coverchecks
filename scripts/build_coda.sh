@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build CoDA, SNAP's library through this project's driver, into `coda/` in the tools folder, where
-# `coverchecks/methods/coda.py` looks for it.
+# Build CoDA, SNAP's library through this project's driver, into `coda/` in the tools folder, the location
+# searched by `coverchecks/methods/coda.py`.
 #
 #   bash scripts/build_coda.sh                 # gcc from Homebrew on macOS, g++ elsewhere
 #   CXX=g++ bash scripts/build_coda.sh         # any GCC with OpenMP, e.g. the cluster's system g++

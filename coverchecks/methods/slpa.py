@@ -68,7 +68,7 @@ def slpa(  # noqa: C901, PLR0913
 ) -> dict[int, list[Any]]:
     """Run Speaker-Listener Label Propagation (Xie, Szymanski & Liu 2011) on a directed or undirected graph.
 
-    Each iteration appends to every node's memory the label its speakers utter most. After `max_iterations`
+    Each iteration appends to every node's memory the label uttered most by its speakers. After `max_iterations`
     the labels holding at least `threshold` of a node's memory become its communities, so at most
     `floor(1/threshold)` are kept. The size constraints act only after propagation.
 
@@ -77,7 +77,7 @@ def slpa(  # noqa: C901, PLR0913
             `'weight'` edge attribute, where present, weights the votes unless `use_dlpa_weights` is set, so an
             unweighted run strips it first.
         max_iterations: Iterations of propagation, each adding one label to every node's memory.
-        threshold: Minimum share of a node's memory a label needs to be kept. A node whose labels all fall below
+        threshold: Minimum share of a node's memory a label needs to be kept. A node with all its labels below
             it keeps its most frequent one.
         min_community_size: Minimum community size, or None to skip post-processing.
         max_community_size: Maximum community size, or None to skip post-processing.
@@ -91,7 +91,7 @@ def slpa(  # noqa: C901, PLR0913
         random_seed: Seed for a local RNG. The global `random` and `numpy.random` states are untouched.
 
     Returns:
-        Community ID -> list of node IDs. With the size constraints, a node that no community with room neighbours
+        Community ID -> list of node IDs. With the size constraints, a node neighboured by no community with room
         is left uncovered. The constraints iterate sets of nodes, so with non-integer node IDs the cover reproduces
         from `random_seed` only under a fixed `PYTHONHASHSEED`.
 
@@ -179,7 +179,7 @@ def split_cover_into_components(
 
     Arguments:
         cover: Community ID -> list of node IDs.
-        graph: The graph the cover describes.
+        graph: The graph described by the cover.
 
     Returns:
         Community ID -> list of node IDs, every community inducing a connected subgraph.
@@ -201,10 +201,10 @@ def split_cover_into_components(
 
 
 def drop_nested_communities(cover: dict[int, list[Any]]) -> dict[int, list[Any]]:
-    """Remove every community whose members are a subset of another's.
+    """Remove every community with members forming a subset of another's.
 
     Nesting is tested against single communities, not unions. Of exact duplicates, the one
-    whose ID sorts first under `repr` survives.
+    with the ID sorting first under `repr` survives.
 
     Arguments:
         cover: Community ID -> list of node IDs.
@@ -311,7 +311,7 @@ def _post_process_size_constraints(  # noqa: C901, PLR0912
                     break
 
             # no community has room, so a singleton
-            # which the size filter below may remove
+            # possibly removed by the size filter below
             if not placed:
                 new_communities[node] = [next_comm_id]
                 split_communities[next_comm_id] = [node]
@@ -324,7 +324,7 @@ def _post_process_size_constraints(  # noqa: C901, PLR0912
         comm_id: members for comm_id, members in final_communities.items() if len(members) >= min_size
     }
 
-    # the nodes the filter left without a community
+    # the nodes left without a community by the filter
     removed_nodes = set()
     for node in graph.nodes():
         if node not in new_communities or all(comm_id not in filtered_communities for comm_id in new_communities[node]):

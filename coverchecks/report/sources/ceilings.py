@@ -44,10 +44,10 @@ class CeilingGraph:
     stem: str
     mu: float
     planted_overlap: float
-    # by index, the best score over the collapse rules, a lower bound on what any partition can score
+    # by index, the best score over the collapse rules, a lower bound on the best score of any partition
     ceiling: dict[str, float]
     rules: dict[str, dict[str, float]]
-    # the mean over seeds at the setting the matched protocol selects on the uncollapsed covers
+    # the mean over seeds at the setting selected by the matched protocol on the uncollapsed covers
     oslom: dict[str, float]
     # the same covers collapsed by arc majority
     collapsed: dict[str, float]

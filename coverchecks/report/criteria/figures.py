@@ -16,7 +16,7 @@ from coverchecks.report.common import DETECTABLE_MU, METHOD_COLOURS, _png
 
 criteria_figures = Registry(FIGURES)
 
-# each figure sets its maths in the style sheet's Computer Modern (maths_font=False), as the published figures do
+# each figure sets its maths in the style sheet's Computer Modern (maths_font=False), like the published figures
 
 # the marker used for each dataset on the stability panel
 DATASET_MARKERS = {'Enron (internal)': 'o', 'Enron (full)': 's', 'Advogato': '^'}
@@ -74,7 +74,7 @@ def stability_debris() -> bytes:
                 alpha=0.8,
                 zorder=1,
             )
-        # hollow marks a configuration whose Omega was estimated
+        # hollow marks a configuration with its Omega estimated
         # by sampling node pairs rather than enumerated
         if arm.omega_sampled:
             ax.scatter(
@@ -155,7 +155,7 @@ REGIME_TITLES = {'lfr-om2': 'Main suite', 'lfr-om3': 'Three-membership suite', '
 # the line styles for each quantity in the regime figure
 REGIME_STYLES = {'accuracy': '-', 'stability': '--', 'very small': ':'}
 
-# the methods whose stability is shown in the regime figure
+# the methods with their stability shown in the regime figure
 STABILITY_METHODS = ('OSLOM', 'SLPA')
 
 

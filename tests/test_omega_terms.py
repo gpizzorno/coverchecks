@@ -56,4 +56,4 @@ def test_the_planted_cover_statistics_are_reproduced() -> None:
     assert (round(100 * cells[0.0]['internal_share']), round(100 * cells[50.0]['internal_share'])) == (49, 35)
     assert round(100 * cells[0.0]['second_shared_per_community']) == 0
     assert round(100 * cells[50.0]['second_shared_per_community']) == 17
-    assert all(round(100 * c['community_share']) == 5 for c in cells.values()), '5 per cent of the graph'
+    assert all(round(100 * c['community_share']) == 5 for c in cells.values()), '5 percent of the graph'

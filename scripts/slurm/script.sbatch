@@ -8,11 +8,9 @@
 #SBATCH --error=logs/script_%j.err
 #SBATCH --open-mode=append
 #SBATCH --no-requeue
-# --no-requeue: when a node stops responding, a re-queue can start a second copy
-# of a task while the first is still running. Both then append to the same
-# part file from two nodes, which on network storage leaves NUL bytes and
-# spliced lines. A failed task is resubmitted instead, and resumes from its 
-# last recorded combination.
+# --no-requeue: when a node stops answering, a re-queue can start a second copy
+# of the job while the first is still running, and both then write the same
+# output from two nodes. A failed job is resubmitted instead.
 
 # ---------------------------------------------------------------------------
 # Run one script as a single job.
@@ -23,10 +21,11 @@
 # SLURM stops parsing them at the first non-comment line.
 #
 # Submit, passing the script and its arguments:
-#   sbatch job.sbatch scripts/evaluate.py --preset full --out runs/full.json
+#   sbatch scripts/slurm/script.sbatch scripts/eval_diagnostics.py --preset enron --out runs/enron_diagnostics.json
 #
 # Override resources at submit time without editing this file:
-#   sbatch -t 0-12:00 --mem-per-cpu=32G job.sbatch scripts/evaluate.py --out runs/full.json
+#   sbatch -t 0-04:00 --mem-per-cpu=32G scripts/slurm/script.sbatch scripts/eval_diagnostics.py --preset enron \
+#       --oslom-runs 3 --permute-weights 42 --out runs/enron_diagnostics_permuted.json
 #
 # ---------------------------------------------------------------------------
 

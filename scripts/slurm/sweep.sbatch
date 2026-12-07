@@ -61,14 +61,14 @@ PYTHON="${CONDA_PREFIX:?conda activate failed: CONDA_PREFIX unset}/bin/python"
 
 if [[ ! -x "$PYTHON" ]]; then
   echo "FATAL: no interpreter at $PYTHON (on $(hostname))." >&2
-  echo "  Two causes look identical here -- check in this order:" >&2
+  echo "  Two causes look identical here—check in this order:" >&2
   echo "  1. INHERITED ENVIRONMENT. sbatch --export=ALL copies the submitting shell's" >&2
   echo "     CONDA_* vars into the job, so CONDA_PREFIX can point at an env this node" >&2
   echo "     never activated. Verify by running the same check interactively:" >&2
   echo "       salloc -p test -t 0-00:10 -c 1 --mem 4G" >&2
   echo "       source \"\$(conda info --base)/etc/profile.d/conda.sh\" && conda activate coverchecks" >&2
   echo "       ls \"\$CONDA_PREFIX/bin/python\"" >&2
-  echo "     If that works, the env is FINE and the problem is inheritance -- resubmit" >&2
+  echo "     If that works, the env is FINE and the problem is inheritance—resubmit" >&2
   echo "     with --export=NONE, or keep using this absolute-path activation." >&2
   echo "  2. Only if the interactive check ALSO fails, the env is genuinely incomplete:" >&2
   echo "       mamba env remove -y -n coverchecks && mamba create -y -n coverchecks python=3.12" >&2

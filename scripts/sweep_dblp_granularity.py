@@ -44,11 +44,11 @@ def recompute_nulls(records: list[dict[str, Any]], subsample_dir: Path, qv: Any)
 
     Arguments:
         records: the recorded sweep, modified in place.
-        subsample_dir: where the rebuilt subsamples are.
+        subsample_dir: the directory holding the rebuilt subsamples.
         qv: the loaded validation module.
 
     Returns:
-        How many records were refused.
+        The number of records refused.
 
     """
     by_stem = {record['stem']: record for record in records}
@@ -70,7 +70,7 @@ def recompute_nulls(records: list[dict[str, Any]], subsample_dir: Path, qv: Any)
         }
         if any(record.get(field) != rebuilt[field] for field in GRAPH_IDENTITY):
             differs = [f for f in GRAPH_IDENTITY if record.get(f) != rebuilt[f]]
-            print(f'  ⛔ refused  {stem} — rebuilt graph differs in {", ".join(differs)}')
+            print(f'  refused  {stem}—rebuilt graph differs in {", ".join(differs)}')
             refused += 1
             continue
         was = record['nulls']['null_ratio']
@@ -78,7 +78,7 @@ def recompute_nulls(records: list[dict[str, Any]], subsample_dir: Path, qv: Any)
         now = record['nulls']['null_ratio']
         print(f'  {stem:<28} null_ratio {was:.3e} -> {now:.3e}  ({now / was:.2f}x)')
     for stem in by_stem:
-        print(f'  ⛔ missing   {stem} — no rebuilt subsample, left unchanged')
+        print(f'  missing   {stem}—no rebuilt subsample, left unchanged')
         refused += 1
     return refused
 
@@ -96,7 +96,7 @@ def main() -> int:
         '--nulls-only',
         action='store_true',
         help='recompute only the null terms of an existing --out, leaving the '
-        'ladders and scores untouched; refuses any record whose graph does '
+        'ladders and scores untouched. Refuses any record with a graph that does '
         'not rebuild identically',
     )
     parser.add_argument(
@@ -113,8 +113,8 @@ def main() -> int:
     if args.subsample_dir == Path('data/dblp-subsamples') and not args.skip_build:
         # `data/dblp-subsamples` holds the k60 control suite
         msg = (
-            'refusing to build into data/dblp-subsamples, which holds the k60 control suite; '
-            'pass a scratch --subsample-dir, or --skip-build to reuse what is there'
+            'refusing to build into data/dblp-subsamples, which holds the k60 control suite. '
+            'Pass a scratch --subsample-dir, or --skip-build to reuse the subsamples already there'
         )
         raise SystemExit(msg)
 
@@ -138,7 +138,7 @@ def main() -> int:
             args.out.write_text(json.dumps(records, indent=1))
             print(f'\nRewrote the null terms of {len(records)} records in {args.out}')
         else:
-            print(f'\n {refused} record(s) refused; nothing written')
+            print(f'\n {refused} record(s) refused. Nothing written')
         return 1 if refused else 0
 
     records = []

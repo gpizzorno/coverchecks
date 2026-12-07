@@ -30,7 +30,7 @@ from coverchecks.weights import permute_weights, strip_weights  # noqa: F401
 DEBRIS_SIZE = 5
 # the size floor of a substantive community
 SIZE_FLOOR = 20
-# how many of the highest-degree nodes report placements
+# the number of highest-degree nodes reporting placements
 HUBS_REPORTED = 10
 
 # memory per co-occurring pair, in bytes, of the `omega_index` counter
@@ -78,7 +78,7 @@ GIANT_SHARE = 0.5
 
 
 def resolution(cover: Mapping[Any, Sequence[Any]], n_nodes: int) -> dict[str, float]:
-    """Return how much of the graph a cover resolves into substantive communities.
+    """Return the extent to which a cover resolves the graph into substantive communities.
 
     The three quantities are low both for very small communities and for one giant community:
 
@@ -138,7 +138,7 @@ def battery_shape(graph: nx.Graph | nx.DiGraph, cover: Mapping[Any, Sequence[Any
 
 
 def hub_placement(graph: nx.Graph | nx.DiGraph, cover: Mapping[Any, Sequence[Any]]) -> dict[str, Any]:
-    """Report where the highest-degree nodes are placed."""
+    """Report the placements of the highest-degree nodes."""
     node_to_comms = comms_dict_to_nodes(cover)
     sizes = {label: len(members) for label, members in cover.items()}
     # ranked by distinct neighbours, so a reciprocated pair counts only once
@@ -165,7 +165,7 @@ def omega_cost_gib(covers: Sequence[Mapping[Any, Sequence[Any]]]) -> tuple[int, 
     """Return the worst cover's co-occurring pair count and the cost of a single Omega call, in GiB.
 
     Arguments:
-        covers: the covers a stability figure would be computed over.
+        covers: the covers to compute a stability figure over.
 
     Returns:
         The largest per-cover pair count, and the estimated peak memory in GiB.
@@ -205,7 +205,7 @@ def _agreement_record(
     Arguments:
         pairs_by_metric: metric name -> ``(i, j, value)`` over the same covers, i and j indexing
             `seeds`.
-        seeds: the seed each cover was detected at, in cover order.
+        seeds: the seed used to detect each cover, in cover order.
 
     Returns:
         The summary keys for every metric, and ``agreement_pairs``, one entry per pair of seeds.
@@ -249,7 +249,7 @@ def stability_or_reason(
         covers: one cover per seed.
         budget_gib: estimated peak, in GiB, above which Omega is not enumerated.
         omega_samples: pairs drawn per pair of covers when Omega is estimated.
-        seeds: the seed each cover came from, by default its position.
+        seeds: the seed that produced each cover, by default its position.
 
     Returns:
         Either the stability keys, or `stability_skipped` with the numbers behind the decision.
@@ -344,7 +344,7 @@ def seed_quality(
     }
 
 
-# the setting each gridless method runs at through `detect_cover`
+# the setting used by each gridless method through `detect_cover`
 REALDATA_DEFAULTS: dict[str, dict[str, Any]] = {
     'ego_splitting': {'local': 'components', 'min_community_size': 3, 'resolution': 1.0},
     'cd_dawn': {'rho0': 0.3, 'theta0': 0.4},
@@ -371,8 +371,8 @@ def detect_cover(  # noqa: PLR0913
     `oslom_runs` sets OSLOM's `-r` and `-hr` together, None keeping its own 10/50, and
     `oslom_higher_runs` sets `-hr` apart from `-r`. `slpa_grouping` and `slpa_drop_nested` select
     SLPA's published post-processing rules. `ego_splitting` and `cd_dawn` run at
-    :data:`REALDATA_DEFAULTS` overlaid with `method_settings`, and ignore `threshold`, which OSLOM
-    and SLPA need.
+    :data:`REALDATA_DEFAULTS` overlaid with `method_settings`, and ignore `threshold`, needed by OSLOM
+    and SLPA.
     """
     if method == 'oslom':
         extra: dict[str, Any] = oslom_depth(oslom_runs, oslom_higher_runs)
@@ -401,7 +401,7 @@ def detect_cover(  # noqa: PLR0913
             graph, rho0=settings['rho0'], theta0=settings['theta0'], weight='weight' if weighted else None, seed=seed
         )
     if method != 'slpa':
-        msg = f'unknown method {method!r}; choose from oslom, slpa, ego_splitting, cd_dawn'
+        msg = f'unknown method {method!r}. Choose from oslom, slpa, ego_splitting, cd_dawn'
         raise ValueError(msg)
     # size post-processing is off
     return slpa(
@@ -443,11 +443,11 @@ def run_arm(  # noqa: PLR0913
     passed as `score_graph` even for the unweighted configuration, so that both configurations are scored on one graph.
 
     Arguments:
-        graph: the graph the method sees, weighted or stripped, per the configuration.
+        graph: the graph seen by the method, weighted or stripped, per the configuration.
         name: the dataset name, recorded on the row.
         method: one of :data:`METHODS`.
         threshold: the method's threshold, or None for the gridless methods.
-        weighted: which weight configuration this is.
+        weighted: the weight configuration.
         seeds: one cover is detected per seed.
         oslom_runs: OSLOM's `-r`/`-hr`, or None for its own 10/50.
         oslom_higher_runs: OSLOM's `-hr` apart from `-r`.
@@ -553,8 +553,8 @@ def save_cover(directory: Path, cover: Mapping[Any, Sequence[Any]], **meta: Any)
     Communities are written as a list of member lists.
 
     Arguments:
-        directory: where to write, created if absent.
-        cover: community -> members, as the methods return it.
+        directory: the directory written to, created if absent.
+        cover: community -> members, in the form returned by the methods.
         **meta: identifying fields, of which `graph`, `method`, `arm`, `threshold`, and `seed` name the file.
 
     Returns:
@@ -590,7 +590,8 @@ def load_sweep_covers(path: Path, nodes: Iterable[Any]) -> list[dict[Any, list[A
         nodes: the graph's nodes (or the reference cover's, where every node is in it).
 
     Returns:
-        One cover per seed, in the file's order, as :func:`coverchecks.metrics.covers.nodes_to_comms_dict` builds it.
+        One cover per seed, in the file's order, in the form built by
+        :func:`coverchecks.metrics.covers.nodes_to_comms_dict`.
 
     Raises:
         ValueError: if two nodes print alike, or a stored id is not one of `nodes`.
@@ -643,7 +644,7 @@ def parse_arms(values: list[str] | None) -> list[tuple[bool, str]]:
     chosen = []
     for value in values:
         if value not in ALL_ARMS:
-            msg = f'unknown arm {value!r}; choose from {", ".join(ALL_ARMS)}'
+            msg = f'unknown arm {value!r}. Choose from {", ".join(ALL_ARMS)}'
             raise ValueError(msg)
         weight, method = value.split(':')
         chosen.append((weight == 'weighted', method))
@@ -670,6 +671,6 @@ def load_existing(path: Path) -> list[dict[str, Any]]:
     try:
         rows = json.loads(path.read_text())
     except json.JSONDecodeError:
-        print(f'warning: {path} is not readable JSON; starting fresh', flush=True)
+        print(f'warning: {path} is not readable JSON. Starting fresh', flush=True)
         return []
     return rows if isinstance(rows, list) else []

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gather the real-data configurations in `runs/c3/` into the record files.
+"""Gather the real-data configurations in the deposit's `runs/c3/` into the record files.
 
 python scripts/merge_real_weight_arms.py      # runs/c3_{advogato,enron,enron_full}.json, runs/c3_controls.json
 
@@ -24,7 +24,7 @@ from coverchecks.diagnostics import describe_cover, hub_placement, load_cover
 
 RUNS = Path('runs')
 SOURCE = RUNS / 'c3'
-# exact Omega for the arms whose runs sampled it (`scripts/score_weight_arms_omega_exact.py`)
+# exact Omega for the arms with a sampled Omega in their runs (`scripts/score_weight_arms_omega_exact.py`)
 EXACT_OMEGA = RUNS / 'c3_omega_exact.json'
 OMEGA_SUMMARY = ('omega_mean', 'omega_min', 'omega_max', 'omega_se', 'omega_boot_low', 'omega_boot_high')
 # the runs' dataset stem -> the output name and the corpus
@@ -39,11 +39,11 @@ DEPTHS = {'r3h3': '3/3', 'r10h50': '10/50'}
 VIEWS = ('real', 'constant', 'perm1', 'perm2', 'perm3', 'perm4', 'perm5')
 SEEDS = tuple(range(42, 62))
 INDICES = ('omega', 'onmi_max')
-# quality measures every seed was scored on
+# quality measures used to score every seed
 MEASURES = {'q_ov': 'ov_modularity', 'q_dwo_w': 'dwo_modularity_w', 'q_dwo_unit': 'dwo_modularity'}
 # bootstrap draws
 DRAWS = 5000
-# shape columns the runs stored rounded, how far a mean may sit from the exact mean
+# shape columns stored rounded by the runs, the distance a mean may sit from the exact mean
 SHAPE_TOLERANCE = {
     'k': 5e-4,
     'k_above_floor': 5e-4,
@@ -64,7 +64,7 @@ def _row(stem: str, method: str, arm: str, view: str, depth: str | None) -> dict
     path = SOURCE / _name(stem, method, arm, view, depth)
     rows = json.loads(path.read_text())
     if len(rows) != 1:
-        msg = f'{path} holds {len(rows)} rows; the runs write one arm per file'
+        msg = f'{path} holds {len(rows)} rows. The runs write one arm per file'
         raise ValueError(msg)
     row = rows[0]
     seeds = {seed for pair in row['agreement_pairs'] for seed in pair['seeds']}
@@ -78,12 +78,12 @@ _EXACT: dict[str, dict[str, Any]] = {}
 
 
 def exact_omega(name: str, row: dict[str, Any]) -> dict[str, Any]:
-    """Complete a row whose Omega the run sampled with the exact values; others pass unchanged."""
+    """Complete a row with an Omega sampled by the run, using the exact values. Others pass unchanged."""
     if 'omega_mean' in row:
         return row
     if not _EXACT:
         if not EXACT_OMEGA.exists():
-            msg = f'{name} carries a sampled Omega only; run scripts/score_weight_arms_omega_exact.py first'
+            msg = f'{name} carries a sampled Omega only. Run scripts/score_weight_arms_omega_exact.py first'
             raise FileNotFoundError(msg)
         _EXACT.update({arm['file']: arm for arm in json.loads(EXACT_OMEGA.read_text())['arms']})
     exact = _EXACT.get(name)
@@ -102,7 +102,7 @@ _GRAPHS: dict[str, Any] = {}
 
 
 def _graph(row: dict[str, Any]) -> Any:
-    """Load the graph an arm ran on, once per graph and options."""
+    """Load the graph used by an arm, once per graph and options."""
     key = json.dumps([row['graph'], row.get('options') or {}], sort_keys=True)
     if key not in _GRAPHS:
         _GRAPHS[key] = load_dataset(row['graph'], Path('data'), row.get('options') or {})
@@ -148,7 +148,7 @@ def _rescore(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def _matrix(row: dict[str, Any], index: str) -> list[list[float]]:
-    """Seed-by-seed agreement under one index (Omega exact on every arm; see :func:`exact_omega`)."""
+    """Seed-by-seed agreement under one index (Omega exact on every arm, by :func:`exact_omega`)."""
     position = {seed: i for i, seed in enumerate(SEEDS)}
     matrix = [[1.0] * len(SEEDS) for _ in SEEDS]
     for pair in row['agreement_pairs']:
@@ -179,7 +179,7 @@ def paired_mean_difference(first: list[float], second: list[float], seed: int = 
 
 
 def _summary(row: dict[str, Any], baseline: dict[str, Any]) -> dict[str, Any]:
-    """Summarise one arm's shape, agreement and quality, and its paired difference from `baseline` unless it is it."""
+    """Summarize one arm's shape, agreement, and quality, and its paired difference from `baseline` unless it is it."""
     seeds = row['per_seed_quality']
     summary = {
         'n_seeds': row['n_seeds'],

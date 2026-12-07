@@ -134,7 +134,7 @@ def test_the_choice_moves_membership_and_no_sign() -> None:
     assert changed
     assert [e for e in changed if e.changes != ('graphs',)] == [], 'only the graph counts move'
     assert {e.subset for e in changed if e.result == 'tab:methods'} == {
-        s for s, _ in sources.SUBSETS if 'le' in s}, 'only the mu <= 0.5 subsets move; the band does not'
+        s for s, _ in sources.SUBSETS if 'le' in s}, 'only the mu <= 0.5 subsets move. The band does not'
 
 
 def test_the_winners_margin_under_the_realised_reading() -> None:

@@ -94,7 +94,7 @@ def _subsample(name: str) -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    """Run the three arms on every subsample and write one row per subsample, arm and threshold."""
+    """Run the three arms on every subsample and write one row per subsample, arm, and threshold."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, default=ROOT / 'runs' / 'slpa_cdlib.json')
     parser.add_argument('--workers', type=int, default=5)

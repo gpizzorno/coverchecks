@@ -2,7 +2,7 @@
 """Decompose OSLOM's margin over the partition baseline by each node's planted membership count.
 
 python scripts/eval_margin_decomposition.py --out runs/margin_decomposition.json
-python scripts/eval_margin_decomposition.py --replicated    # ten realisations, caps 2-5
+python scripts/eval_margin_decomposition.py --replicated    # ten realizations, caps 2-5
 
 """
 
@@ -41,7 +41,7 @@ def _masks(cover: dict[Any, list[Any]], index: dict[Any, int]) -> np.ndarray:
 
 
 def _agreement(detected: dict[Any, list[Any]], truth: dict[Any, list[Any]], index: dict[Any, int]) -> np.ndarray:
-    """Per-node share of pairs where detected and planted agree on the number shared."""
+    """Per-node share of pairs with detected and planted agreeing on the number shared."""
     detected_shared = (a := _masks(detected, index)) @ a.T
     planted_shared = (b := _masks(truth, index)) @ b.T
     agree = detected_shared == planted_shared
@@ -50,7 +50,7 @@ def _agreement(detected: dict[Any, list[Any]], truth: dict[Any, list[Any]], inde
 
 
 def _memberships(cover: dict[Any, list[Any]], index: dict[Any, int]) -> np.ndarray:
-    """How many communities the cover places each node in. Zero for a node it never placed."""
+    """Return the number of communities the cover places each node in. Zero for a node it never placed."""
     held = np.zeros(len(index), dtype=np.int16)
     for members in cover.values():
         for node in members:
@@ -61,7 +61,7 @@ def _memberships(cover: dict[Any, list[Any]], index: dict[Any, int]) -> np.ndarr
 
 
 def _best_oslom(run_dir: Path) -> dict[str, str] | None:
-    """Return the OSLOM combination the matched protocol selects on this graph."""
+    """Return the OSLOM combination selected by the matched protocol on this graph."""
     results = run_dir / 'results.csv'
     if not results.exists():
         return None
@@ -69,7 +69,7 @@ def _best_oslom(run_dir: Path) -> dict[str, str] | None:
     return max(rows, key=lambda r: float(r['gt_omega_mean'])) if rows else None
 
 
-# ``(label, compare_methods suite)`` for the ten-realisation reading: both methods from their sweeps, the
+# ``(label, compare_methods suite)`` for the ten-realization reading: both methods from their sweeps, the
 # partition baseline at five seeds (`pbase_*`, `pall_*`)
 REPLICATED = (
     ('om2', 'lfr-om2-replicated'),
@@ -94,7 +94,7 @@ def _compare_methods() -> Any:
 
 
 def _seed_covers(run_dirs: tuple[Path, ...], nodes: list[Any]) -> list[dict[int, list[int]]] | None:
-    """Return every seed's cover at the setting the matched protocol selects over the graph's sweeps, community -> nodes."""
+    """Return every seed's cover at the matched protocol's selection over the graph's sweeps, community -> nodes."""
     if not all((d / 'results.csv').exists() for d in run_dirs):
         return None
     best, run_dir = _compare_methods().selected_row(run_dirs)
@@ -103,7 +103,7 @@ def _seed_covers(run_dirs: tuple[Path, ...], nodes: list[Any]) -> list[dict[int,
 
 
 def _decompose_sweeps(label: str, suite: str, runs: Path) -> list[dict[str, Any]]:
-    """As :func:`_decompose`, every realisation, each method's selected covers averaged over its seeds."""
+    """As :func:`_decompose`, every realization, each method's selected covers averaged over its seeds."""
     cm = _compare_methods()
     sweeps = cm.SUITES[suite]['sweep']
     dirs = {method: cm.by_graph(runs, sweeps[method]) for method in ('OSLOM', 'Leiden')}
@@ -227,7 +227,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--runs-dir', type=Path, default=Path('runs'))
     parser.add_argument('--out', type=Path, default=None)
-    parser.add_argument('--replicated', action='store_true', help='every realisation, both methods from their sweeps')
+    parser.add_argument('--replicated', action='store_true', help='every realization, both methods from their sweeps')
     args = parser.parse_args()
 
     rows: list[dict[str, Any]] = []
@@ -239,7 +239,7 @@ def main() -> int:
     args.out = args.out or args.runs_dir / 'margin_decomposition.json'
     for label, prefix, leiden_file, leiden_covers in [] if args.replicated else ARMS:
         if not (args.runs_dir / leiden_file).exists():
-            msg = f'{args.runs_dir / leiden_file} not found; run scripts/eval_baselines.py with --keep-covers first'
+            msg = f'{args.runs_dir / leiden_file} not found. Run scripts/eval_baselines.py with --keep-covers first'
             raise FileNotFoundError(msg)
         print(f'--- {label} ---')
         rows.extend(_decompose(label, prefix, leiden_file, leiden_covers, args.runs_dir))

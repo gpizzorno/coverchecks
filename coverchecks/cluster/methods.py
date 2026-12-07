@@ -64,10 +64,10 @@ def _oslom_detector(
         raise ValueError(msg)
     if arm != 'none' and 'weights' in params:
         # WERW writes its own weights
-        msg = 'werw pre-weighting and a weights mode are separate arms; set one'
+        msg = 'werw pre-weighting and a weights mode are separate arms. Set one'
         raise ValueError(msg)
 
-    # `weights` (`none`, `real`, `permuted`, or `constant`, with `weights_seed`) selects what OSLOM may read
+    # `weights` (`none`, `real`, `permuted`, or `constant`, with `weights_seed`) selects the weights available to OSLOM
     # without it, the older configs' `weight` key is honoured
     work, weight = detection_view(graph, params)
     if arm != 'none':
@@ -101,7 +101,7 @@ def _oslom_detector(
 class _OslomStreamDetector:
     """OSLOM as a consensus base method.
 
-    Exposed as callable that can be pickled. With `weighted`, weights are read only from
+    Exposed as a callable that can be pickled. With `weighted`, weights are read only from
     a graph carrying :data:`coverchecks.consensus.CONSENSUS_GRAPH`, never from the input graph.
     """
 
@@ -134,7 +134,7 @@ class _OslomStreamDetector:
 
 # override the per-call OSLOM limit in seconds
 TIMEOUT_ENV = 'COVERCHECKS_OSLOM_TIMEOUT'
-# directory where each consensus stream retains its examined ensembles
+# directory holding each consensus stream's examined ensembles
 # and convergence report
 RETAIN_ENV = 'COVERCHECKS_CONSENSUS_RETAIN'
 # the limit in seconds
@@ -331,7 +331,7 @@ def _dcsbm_detector(
     """
     work, weight = detection_view(graph, _weights_mode(params))
     if weight is not None:
-        msg = f'the DC-SBM control is fitted unweighted; this combination asks for weights {params.get("weights")!r}'
+        msg = f'the DC-SBM control is fitted unweighted. This combination asks for weights {params.get("weights")!r}'
         raise ValueError(msg)
     if 'model' not in params:
         msg = 'the DC-SBM needs a model: flat or nested'
@@ -393,7 +393,7 @@ def run_parameter_set(  # noqa: PLR0913
             ground_truth=ground_truth,
         )
     if method not in DETECTORS:
-        msg = f'unknown method {method!r}; valid: {sorted([*DETECTORS, "slpa"])}'
+        msg = f'unknown method {method!r}. Valid: {sorted([*DETECTORS, "slpa"])}'
         raise ValueError(msg)
     detector = DETECTORS[method]
 
@@ -408,7 +408,7 @@ def run_parameter_set(  # noqa: PLR0913
     gt_scored: list[dict[str, Any]] = []
     shape_runs: list[dict[str, float]] = []
     per_seed_measures: list[dict[str, float]] = []
-    # numeric `notes` a method attaches to its cover
+    # numeric `notes` attached by a method to its cover
     # one value per seed (e.g. CoDA's K)
     notes: dict[str, list[float]] = {}
 

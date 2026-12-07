@@ -94,7 +94,7 @@ _COUNT_WORDS = ('no', 'one', 'two', 'three', 'four', 'five', 'six')
 SURVEY_MIXING = 0.3
 # survey's overlap levels, in percent of nodes
 SURVEY_OVERLAPS: tuple[float, ...] = (10.0, 50.0)
-# the four methods the survey also ran
+# the four methods also run by the survey
 SURVEY_SHARED: tuple[str, ...] = ('OSLOM', 'SLPA', 'CPMd', 'link communities')
 SURVEY_INDICES: tuple[tuple[str, str], ...] = (('omega', 'omega'), ('onmi', 'own'))
 
@@ -118,7 +118,7 @@ def realised_mixing(suite: str, mu: float) -> tuple[float, float]:
 
 
 def limiting_edges(suite: str) -> dict[str, dict[str, dict[str, tuple[str, float]]]]:
-    """Return, by method and graph, each parameter whose selected value lay at an edge that limited the method."""
+    """Return, by method and graph, each parameter with its selected value at an edge that limited the method."""
     found: dict[str, dict[str, dict[str, tuple[str, float]]]] = defaultdict(dict)
     for row in run({**COMPARISON_SUITES, **CAP_SUITES, **SPARSE_SUITES, **SCALE_SUITES}[suite])['rows']:
         edges = {
@@ -139,7 +139,7 @@ def at_no_edge(suite: str, *methods: str) -> set[str]:
 
 
 def realisation_of(stem: str) -> int:
-    """Return the realization a planted stem belongs to, or 0 for an unprefixed stem."""
+    """Return the realization of a planted stem, or 0 for an unprefixed stem."""
     match = re.match(r'r(\d\d)_', stem)
     return int(match.group(1)) if match else 0
 
@@ -175,7 +175,7 @@ class Comparison:
     score: float
     baseline: float
     margin: float
-    # graphs the method wins, out of those where the two do not score identically
+    # graphs won by the method, out of those not scored identically by the two
     wins: int
     compared: int
     p_value: float
@@ -198,7 +198,7 @@ def compare_subsets(  # noqa: PLR0913
     Arguments:
         method: the method to difference against the baseline.
         index: one of :data:`ACCURACY_INDICES`.
-        selection: read `index` at the setting Omega selects, or at its own best.
+        selection: read `index` at the setting selected by Omega, or at its own best.
         suite: a key of :data:`COMPARISON_SUITES`.
         protocol: one of :data:`SELECTION_PROTOCOLS`.
         against: the method differenced against, :data:`BASELINE` unless two overlapping methods are compared.
@@ -254,7 +254,7 @@ def parameter_set_differences(
     """Return a method's paired Omega differences from `against` on one subset, by parameter set.
 
     A parameter set is a requested mixing parameter and a planted-overlap level, and its graphs are its realizations.
-    The differences are those :func:`compare_subsets` averages, in the same order of graphs.
+    The differences are those averaged by :func:`compare_subsets`, in the same order of graphs.
     """
     keep = dict(SUBSETS)[subset]
     scores = method_scores(suite, methods=(method, against))
@@ -271,7 +271,7 @@ def parameter_set_differences(
 
 
 def points_positive(differences: dict[tuple[float, float], list[float]]) -> tuple[int, int]:
-    """Count the parameter sets whose mean difference over their realizations is positive."""
+    """Count the parameter sets with a positive mean difference over their realizations."""
     return sum(fmean(values) > 0 for values in differences.values()), len(differences)
 
 
@@ -309,7 +309,7 @@ class GridEdge:
 
 
 def grid_edges(suite: str) -> list[GridEdge]:
-    """Return every (method, parameter, edge) at which the matched protocol's selection sits on some graph."""
+    """Return every (method, parameter, edge) holding the matched protocol's selection on some graph."""
     rows = run({**COMPARISON_SUITES, **CAP_SUITES, **SPARSE_SUITES, **SCALE_SUITES}[suite])['rows']
     found: dict[tuple[str, str, str], list[tuple[float, float]]] = defaultdict(list)
     for row in rows:
@@ -343,10 +343,10 @@ def methods_ranked(
 
     Arguments:
         subset: a name from :data:`SUBSETS`.
-        index: the accuracy index, as :func:`compare_subsets` takes it.
-        selection: where that index is read, as :func:`compare_subsets` takes it.
+        index: the accuracy index, in the form taken by :func:`compare_subsets`.
+        selection: the setting for reading that index, in the form taken by :func:`compare_subsets`.
         suite: a key of :data:`COMPARISON_SUITES`.
-        methods: the methods to rank, as :func:`method_scores` takes them.
+        methods: the methods to rank, in the form taken by :func:`method_scores`.
 
     Returns:
         One :class:`Comparison` per method, descending by score.
@@ -357,7 +357,7 @@ def methods_ranked(
     """
     names = [name for name, _ in SUBSETS]
     if subset not in names:
-        msg = f'unknown subset {subset!r}; choose from {", ".join(names)}'
+        msg = f'unknown subset {subset!r}. Choose from {", ".join(names)}'
         raise ValueError(msg)
     ranked = sorted({s.method for s in method_scores(suite, methods=methods)} - {BASELINE})
     rows = [
@@ -381,7 +381,7 @@ class ProjectionPair:
     undirected: float
     # the mean paired difference, undirected minus directed
     difference: float
-    # graphs on which the projection scored higher, out of those where the two did not score identically
+    # graphs scored higher on the projection, out of those not scored identically by the two
     higher: int
     compared: int
     p_value: float
@@ -472,7 +472,7 @@ class CodaGrid:
 
 
 def coda_grid() -> CodaGrid:
-    """Read CoDA's grid from every `pcoda_` sweep's manifest, and refuse a sweep whose grid or seed count differs.
+    """Read CoDA's grid from every `pcoda_` sweep's manifest, and refuse a sweep differing in grid or seed count.
 
     Raises:
         MissingResultError: if no sweep has been pulled.
@@ -481,7 +481,7 @@ def coda_grid() -> CodaGrid:
     """
     paths = sorted(core.RUNS.glob('pcoda_coda_*/manifest.json'))
     if not paths:
-        msg = f'no CoDA sweeps under {core.RUNS}/pcoda_coda_*; collected by coverchecks.cluster'
+        msg = f'no CoDA sweeps under {core.RUNS}/pcoda_coda_*. Collect them with coverchecks.cluster'
         raise MissingResultError(msg)
     grids = set()
     for path in paths:
@@ -578,7 +578,7 @@ class ScopedMargin:
     # the smallest and largest margin with each graph left out in turn
     loo_low: float
     loo_high: float
-    # the graphs whose removal alone changes the margin's sign
+    # the graphs that change the margin's sign when removed alone
     pivots: tuple[str, ...]
 
     @property
@@ -601,7 +601,7 @@ def scoped_margins(suite: str = 'lfr-om2') -> list[ScopedMargin]:
         One row per (method, scope), methods in name order, scopes in declared order.
 
     Raises:
-        ValueError: if a method lacks a graph the baseline was scored on.
+        ValueError: if a method lacks a graph scored for the baseline.
 
     """
     scores = method_scores(suite)
@@ -642,10 +642,10 @@ def scoped_margins(suite: str = 'lfr-om2') -> list[ScopedMargin]:
 
 
 def below_partitioner_count(suite: str = 'lfr-om2', scope: str = 'overlapping') -> str:
-    """Return, in words, how many methods have a negative margin on a scope."""
+    """Return, in words, the number of methods with a negative margin on a scope."""
     rows = [r for r in scoped_margins(suite) if r.scope == scope]
     if not rows:
-        msg = f'unknown scope {scope!r}; choose from {", ".join(name for name, _ in COMPARISON_SCOPES)}'
+        msg = f'unknown scope {scope!r}. Choose from {", ".join(name for name, _ in COMPARISON_SCOPES)}'
         raise ValueError(msg)
     fragile = [r.method for r in rows if not r.sign_stable]
     if fragile:

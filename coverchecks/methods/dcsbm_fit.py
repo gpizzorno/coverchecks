@@ -39,11 +39,11 @@ def fit(request: dict[str, Any]) -> dict[str, Any]:
 
     version = gt.__version__.split()[0]
     if version != request['graph_tool']:
-        msg = f'graph-tool {version} here; the DC-SBM control is pinned to graph-tool {request["graph_tool"]}'
+        msg = f'graph-tool {version} here. The DC-SBM control is pinned to graph-tool {request["graph_tool"]}'
         raise VersionMismatchError(msg)
     model, seed = request['model'], int(request['seed'])
     if model not in ('flat', 'nested'):
-        msg = f'unknown DC-SBM model {model!r}; choose flat or nested'
+        msg = f'unknown DC-SBM model {model!r}. Choose flat or nested'
         raise ValueError(msg)
 
     gt.openmp_set_num_threads(1)

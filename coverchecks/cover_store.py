@@ -46,7 +46,7 @@ def _from_deposit_only() -> bool:
 def archive_index(root: Path) -> dict[str, Path]:
     """Map each run directory named in a covers list under `root` to its archive.
 
-    A list pairs with the `.tar.zst` of the same name. A list without one is passed over.
+    A list pairs with the `.tar.zst` of the same name. Without one, a list is passed over.
 
     Raises:
         ValueError: if two archives claim one run directory.
@@ -95,7 +95,7 @@ def prefetch(run_dirs: Iterable[Path | str]) -> None:
     """Make every listed sweep's covers readable, extracting those without loose copies in one pass per archive.
 
     Raises:
-        MissingCoversError: if a sweep has no loose covers and no archive names it, or its archive holds none.
+        MissingCoversError: if a sweep has no loose covers and no archive includes it, or its archive holds none.
 
     """
     wanted = {
@@ -111,7 +111,7 @@ def prefetch(run_dirs: Iterable[Path | str]) -> None:
     if absent:
         msg = (
             f'{len(absent)} sweeps have no loose covers and are in no archive under {root} '
-            f'(first: {absent[0]}); set {DEPOSIT_ENV} or pull them'
+            f'(first: {absent[0]}). Set {DEPOSIT_ENV} or pull them'
         )
         raise MissingCoversError(msg)
     by_archive: dict[Path, set[str]] = defaultdict(set)
@@ -138,7 +138,7 @@ def _extract(archive: Path, names: set[str], cache_root: Path) -> None:
                 raise ValueError(msg)
             target = cache_root / info.name
             target.parent.mkdir(parents=True, exist_ok=True)
-            # written besides and renamed
+            # written beside the target and renamed
             partial = target.with_name(f'{target.name}.{os.getpid()}.partial')
             with cast('IO[bytes]', tar.extractfile(info)) as source, partial.open('wb') as sink:
                 shutil.copyfileobj(source, sink)
@@ -148,7 +148,7 @@ def _extract(archive: Path, names: set[str], cache_root: Path) -> None:
         msg = f'zstd failed reading {archive}'
         raise OSError(msg)
     if names - found:
-        msg = f'{archive.name} holds no covers for {sorted(names - found)[0]}, though its list names it'
+        msg = f'{archive.name} holds no covers for {sorted(names - found)[0]}, though its list includes it'
         raise MissingCoversError(msg)
     for name in found:
         (cache_root / name / _COMPLETE).touch()
@@ -166,7 +166,7 @@ def covers_dir(run_dir: Path | str) -> Path:
 
 
 def cover_file(run_dir: Path | str, combination_id: str) -> Path:
-    """Return the path of one combination's covers (the file the harness wrote as `covers/<combination_id>.json`).
+    """Return the path of one combination's covers (the file written by the harness as `covers/<combination_id>.json`).
 
     Raises:
         MissingCoversError: if the sweep's covers are nowhere, or hold no file for the combination.

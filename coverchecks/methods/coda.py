@@ -21,7 +21,7 @@ DEFAULT_BINARY = Path(os.environ.get('CODA_BINARY') or tools_dir() / 'coda' / 'c
 STOCK_BINARY = Path(os.environ.get('CODA_STOCK_BINARY') or tools_dir() / 'coda' / 'coda_stock')
 # the stock driver's `-c:` default
 DEFAULT_K = 100
-# the K values the stock driver will try for held-out selection
+# the K values tried by the stock driver for held-out selection
 STOCK_SELECTION_KS = (5, 6, 8, 10, 13, 17, 22, 29, 39, 52, 100)
 # `TCoda::GetCmtyVV`'s minimum community size
 MIN_COMMUNITY_SIZE = 3
@@ -52,7 +52,7 @@ class CodaWrongPlatformError(RuntimeError):
 
 
 class CodaCover(dict):
-    """A cover, ``{community id: [node, ...]}``, that also records the K the fit used, as ``notes['coda_k']``.
+    """A cover, ``{community id: [node, ...]}``, that also records the K used by the fit, as ``notes['coda_k']``.
 
     The harness writes the note onto the result row (`coverchecks.cluster.methods.run_parameter_set`).
     """
@@ -86,7 +86,7 @@ def write_edgelist(graph: nx.Graph | nx.DiGraph, path: Path) -> list[Any]:
 
 
 def read_output(path: Path) -> tuple[int, list[tuple[set[str], set[str]]]]:
-    """Return the K the driver fitted and, per community, its out-members and in-members (as written)."""
+    """Return the K fitted by the driver and, per community, its out-members and in-members (as written)."""
     lines = path.read_text().splitlines()
     if not lines or not lines[0].startswith('#K\t'):
         msg = f'{path} does not start with the driver\'s "#K" line'
@@ -139,7 +139,7 @@ def coda(  # noqa: PLR0913
         graph: The graph, read unweighted.
         k: The number of communities, or None to select it from `select`.
         seed: The driver's `-s:`, which seeds `TCoda`'s random stream.
-        select: The K that held-out selection tries, with `k` None, run as the stock driver runs it (`-cv:stock`).
+        select: The K tried by held-out selection, with `k` None, run like the stock driver's (`-cv:stock`).
         timeout: Seconds before the subprocess is killed (`subprocess.TimeoutExpired`).
         binary: The driver, if not :data:`DEFAULT_BINARY`.
 

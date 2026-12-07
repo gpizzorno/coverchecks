@@ -24,7 +24,7 @@ RECIPIENT_HEADERS = ('To', 'Cc', 'Bcc')
 
 @dataclass
 class ParseStats:
-    """Counts of what was read and discarded."""
+    """Counts of the items read and discarded."""
 
     files: int = 0
     parsed: int = 0

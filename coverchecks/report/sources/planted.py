@@ -38,7 +38,7 @@ def measure_planted_graphs(data_dir: Path = core.DATA) -> list[dict[str, Any]]:
         for path in sorted((data_dir / directory).glob('*index.json')):
             rows += [{'index': f'{directory}/{path.name}', **row} for row in json.loads(path.read_text())]
     if not rows:
-        msg = f'no planted suite indexes under {data_dir}; build the benchmarks first'
+        msg = f'no planted suite indexes under {data_dir}. Build the benchmarks first'
         raise MissingResultError(msg)
     seen: dict[str, str] = {}
     for row in rows:
@@ -50,7 +50,7 @@ def measure_planted_graphs(data_dir: Path = core.DATA) -> list[dict[str, Any]]:
 
 
 def measure_corpus_weights(data_dir: Path = core.DATA) -> list[dict[str, Any]]:
-    """Measure how far node strength departs from degree on each weighted dataset."""
+    """Measure the departure of node strength from degree on each weighted dataset."""
     from statistics import pstdev  # noqa: PLC0415
 
     from coverchecks.datasets import load_dataset  # noqa: PLC0415
@@ -93,7 +93,7 @@ def wikitopcats_screen() -> dict[str, Any]:
 
 
 def reference_graphs(*, first_five: bool = False) -> list[dict[str, Any]]:
-    """Return the reference-cover subsamples as `build_corpora.py` measured them.
+    """Return the reference-cover subsamples, measured by `build_corpora.py`.
 
     Arguments:
         first_five: return only the first five wiki-topcats subsamples.

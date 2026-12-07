@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record where the DC-SBM puts the planted overlapping nodes, on the main suite.
+"""Record the DC-SBM's blocks for the planted overlapping nodes, on the main suite.
 
 python scripts/eval_dcsbm_overlap_blocks.py          # runs/dcsbm_overlap_blocks.json
 
@@ -19,7 +19,7 @@ from coverchecks.cover_store import cover_file, prefetch
 from coverchecks.diagnostics import load_sweep_covers
 
 ROOT = Path(__file__).resolve().parents[1]
-# the two-membership suite's sweeps, realisation 0 and every replicate, at 1,000 nodes
+# the two-membership suite's sweeps, realization 0 and every replicate, at 1,000 nodes
 SWEEPS = ('pdcs_dcsbm_lfr_mu*_on*_om2', 'pdcs_dcsbm_r[0-9][0-9]_lfr_mu*_on*_om2')
 SUITE = ROOT / 'data' / 'lfr-benchmarks'
 # mixing levels

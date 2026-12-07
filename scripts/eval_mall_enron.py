@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run OSLOM on the Enron graph Mall et al. (2014) used, counting communities at every level.
+"""Run OSLOM on the Enron graph used by Mall et al. (2014), counting communities at every level.
 
 python scripts/eval_mall_enron.py --out runs/mall_enron_r10h50.json
 python scripts/eval_mall_enron.py --oslom-runs 3 --out runs/mall_enron_r3h3.json
@@ -55,7 +55,7 @@ def measure_seed(  # noqa: PLR0913
 
 
 def summarise(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Return, per level, the range of community counts over seeds, the figure Mall et al. report."""
+    """Return, per level, the range of community counts over seeds, the figure reported by Mall et al."""
     by_level: dict[int, list[int]] = {}
     for record in records:
         for level in record['levels']:
@@ -76,7 +76,7 @@ def main() -> int:
         '--oslom-runs',
         type=int,
         default=None,
-        help="OSLOM -r (and -hr unless given); omit for OSLOM's own 10/50",
+        help="OSLOM -r (and -hr unless given). Omit for OSLOM's own 10/50",
     )
     parser.add_argument('--oslom-higher-runs', type=int, default=None)
     parser.add_argument('--timeout', type=int, default=86400, help='per OSLOM call, seconds')
@@ -117,7 +117,7 @@ def main() -> int:
     if payload.get('oslom_binary', 'oslom_dir') != binary:
         parser.error(
             f'{args.out} was written with {payload.get("oslom_binary", "oslom_dir")}, and this '
-            f'run uses {binary}; write it to a new --out',
+            f'run uses {binary}. Write it to a new --out',
         )
     done = {record['seed'] for record in payload['records']}
     covers_dir = args.out.with_name(f'{args.out.stem}_covers') if args.keep_covers else None

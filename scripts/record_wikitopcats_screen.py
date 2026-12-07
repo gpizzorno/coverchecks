@@ -37,7 +37,7 @@ SUBSAMPLE_INDEXES = ('index.json', 'ext_index.json')
 
 
 def recorded(subsample_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Return the selection parameters the subsamples share, and each one's stem, seed and articles."""
+    """Return the selection parameters shared by the subsamples, and each one's stem, seed, and articles."""
     index = [entry for name in SUBSAMPLE_INDEXES for entry in json.loads((subsample_dir / name).read_text())]
     records, params = [], None
     for entry in index:
@@ -125,8 +125,8 @@ def main() -> int:
     }
     args.out.write_text(json.dumps(payload, indent=1) + '\n')
     print(
-        f'{screen["seeds_drawn"]} seeds drawn, {screen["seeds_discarded"]} discarded, {len(records)} kept; '
-        f'at most {max(shared.values())} articles shared by a pair. Wrote {args.out}'
+        f'{screen["seeds_drawn"]} seeds drawn, {screen["seeds_discarded"]} discarded, {len(records)} kept. '
+        f'At most {max(shared.values())} articles shared by a pair. Wrote {args.out}'
     )
     return 0
 

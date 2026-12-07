@@ -41,7 +41,7 @@ def test_every_family_is_corrected_within_itself_and_never_across() -> None:
 
 
 def test_the_registry_holds_the_families_and_tests_the_paper_counts() -> None:
-    """The registry holds 37 families and 945 tests (comparison paper, Section 10.4), the sparse suite among them."""
+    """The registry holds 37 families and 945 tests (comparison paper, Section 10.4), the sparse suite amongst them."""
     families = sources.test_families()
     assert (len(families), sum(len(family) for family in families.values())) == (37, 945)
     assert 'lfr-sparse' in _THOUSAND
@@ -110,7 +110,7 @@ def test_a_reversal_is_a_test_that_only_the_correction_makes_non_significant() -
 def test_a_suite_s_density_is_read_over_every_realisation(suite: str) -> None:
     """Arcs per node, and the realized mixing at each requested value, range over the graphs of all ten realizations."""
     graphs = sources.suite_graphs(suite)
-    assert len(graphs) == 360, 'the 36 designs in ten realisations'
+    assert len(graphs) == 360, 'the 36 designs in ten realizations'
     assert len({(graph.stem, graph.realisation) for graph in graphs}) == len(graphs)
     low, high = sources.arcs_per_node(suite)
     density = [graph.n_edges / graph.n_nodes for graph in graphs]

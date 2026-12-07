@@ -150,7 +150,7 @@ def timings() -> list[Timing]:
             missing = sorted(set(sizes) - set(ladder))
             msg = (
                 f'timing.json has no {method} row at n = {missing}. The cost table compares '
-                'methods at identical sizes on identical graphs; a ragged ladder would put a '
+                'methods at identical sizes on identical graphs. A ragged ladder would put a '
                 'method that was not measured beside ones that were. Re-run '
                 f'{PRODUCERS["timing.json"]}'
             )
@@ -186,13 +186,13 @@ class TimingCell:
     n_edges: int
     # the average degree requested, :data:`TIMING_LADDER_DEGREE` on the size rungs and 10, 30, or 60 on the density ones
     degree: int
-    # edges per node as realized, short of the requested degree
+    # realized edges per node, short of the requested degree
     mean_degree: float
     realised_mu: float
     # the median over seeds
     seconds: float
     seeds: int
-    # the node series every seed ran on
+    # the node series used by every seed
     series: str
     # the jobs that timed the seeds
     jobs: tuple[int, ...]
@@ -211,7 +211,7 @@ def node_series(host: str) -> str:
 
 
 def ladder_series() -> str:
-    """Return the one node series the original ladder ran on.
+    """Return the one node series used by the original ladder.
 
     Raises:
         ValueError: if it ran on two.
@@ -227,7 +227,7 @@ def ladder_series() -> str:
 def timing_cells() -> list[TimingCell]:
     """Return every measurement of the extended timing ladder and of its calibration.
 
-    There is one per method, graph, and node series, so a measurement that the calibration timed again appears twice.
+    There is one per method, graph, and node series, so a measurement timed again by the calibration appears twice.
 
     Raises:
         MissingResultError: if a timing file and the host record disagree about its rows.
@@ -242,7 +242,7 @@ def timing_cells() -> list[TimingCell]:
         if [(r['method'], r['stem'], r['seed']) for r in rows] != [
             (e['method'], e['stem'], e['seed']) for e in entries
         ]:
-            msg = f'{name} and timing_hosts.json disagree; re-run {PRODUCERS["timing_hosts.json"]}'
+            msg = f'{name} and timing_hosts.json disagree. Re-run {PRODUCERS["timing_hosts.json"]}'
             raise MissingResultError(msg)
         for row, entry in zip(rows, entries, strict=True):
             grouped.setdefault((row['method'], row['stem'], name in calibration), []).append((row, entry))
@@ -365,8 +365,8 @@ def timing_calibration() -> list[TimingCalibration]:
 def density_exponents() -> dict[str, dict[int, float]]:
     """Return each method's growth exponent from 10,000 to 50,000 nodes at each requested degree.
 
-    Each exponent compares two measurements timed in one job. A pair whose larger graph reached the time limit on every
-    seed is censored and has no exponent.
+    Each exponent compares two measurements timed in one job. A pair with its larger graph reaching the time limit on
+    every seed is censored and has no exponent.
 
     Raises:
         ValueError: if the two measurements of an exponent did not come from one job.

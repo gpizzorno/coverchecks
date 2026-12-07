@@ -36,24 +36,24 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 SUITE = ROOT / 'data' / 'lfr-benchmarks'
-# the settings the covers are compared at: the published default first, then three others of the pooled grid
+# the settings used to compare the covers: the published default first, then three others of the pooled grid
 IDENTITY_SETTINGS: tuple[tuple[float, float], ...] = ((0.30, 0.40), (0.10, 0.20), (0.20, 0.30), (0.50, 0.50))
 # sequences of merge draws shared by the two for the cover comparison
 IDENTITY_SEQUENCES = (1, 7, 12345)
 SCORE_SEQUENCES = (1, 2, 3, 4, 5)
-# the reimplementation's pooled grid (`scripts/make_battery_configs.py`, `CD_DAWN_POOLED_ARMS`).
+# the reimplementation's pooled grid (`scripts/make_battery_configs.py`, `CD_DAWN_POOLED_ARMS`)
 GRID = tuple((rho0, theta0) for rho0 in (0.1, 0.2, 0.3, 0.4, 0.5) for theta0 in (0.1, 0.2, 0.3, 0.4, 0.5))
-# what the reimplementation is run as in the cover comparison
+# the variants of the reimplementation run in the cover comparison
 VARIANTS = ('published', 'program rule', 'program rule, single precision')
 
 single = np.float32
 
 
 class Sequence:
-    """The generator of `scripts/cd_dawn_rand_shim.cpp`, so the reimplementation draws what the binary draws."""
+    """The generator of `scripts/cd_dawn_rand_shim.cpp`, so the reimplementation makes the binary's draws."""
 
     def __init__(self, seed: int) -> None:
-        """Start the sequence `CDDAWN_SEQ_SEED=seed` gives the binary."""
+        """Start the sequence given to the binary by `CDDAWN_SEQ_SEED=seed`."""
         self.state = seed
 
     def randrange(self, n: int) -> int:
@@ -63,7 +63,7 @@ class Sequence:
 
 
 def _binary_proximity(cache: Any, u: Any, v: Any, real: type = float) -> Any:
-    """Return the proximity as the binary computes it where a direction has no shared intermediary, in `real`."""
+    """Return the proximity computed by the binary where a direction has no shared intermediary, in `real`."""
 
     def side(a: Any, b: Any) -> tuple[bool, Any]:
         shared = set(cache.out[a]) & set(cache.inn[b])
@@ -92,7 +92,7 @@ def _expansion(real: type) -> Any:
 
 
 def _overlap_single(cache: Any, first: set[Any], second: set[Any]) -> Any:
-    """Equation 6 as `coverchecks.methods.cd_dawn._overlap` computes it, with the quotient in single precision."""
+    """Equation 6 computed like `coverchecks.methods.cd_dawn._overlap`, with the quotient in single precision."""
     smaller = min(sum(cache.strength[n] for n in first), sum(cache.strength[n] for n in second))
     if not smaller:
         return single(0)
@@ -207,7 +207,7 @@ def _small_graphs() -> list[tuple[str, nx.DiGraph, bool]]:
 
 
 def _identity(build: Path, name: str, graph: nx.DiGraph, *, weighted: bool) -> list[dict[str, Any]]:
-    """Compare the covers at every setting, sequence and variant. `setting` indexes :data:`IDENTITY_SETTINGS`."""
+    """Compare the covers at every setting, sequence, and variant. `setting` indexes :data:`IDENTITY_SETTINGS`."""
     rows = []
     for setting, (rho0, theta0) in enumerate(IDENTITY_SETTINGS):
         for sequence in IDENTITY_SEQUENCES:
@@ -232,7 +232,7 @@ def _lfr(task: tuple[str, str]) -> dict[str, Any]:
     """One suite graph: the cover comparison, and the binary's scores over the pooled grid."""
     build, stem = Path(task[0]), task[1]
     benchmark = load_lfr(SUITE / f'{stem}.json.gz')
-    # the binary reads integer node ids shifted by one so they're never zero
+    # the binary reads integer node ids shifted by one so they are never zero
     graph = nx.relabel_nodes(benchmark.graph, {node: node + 1 for node in benchmark.graph})
     truth = {label: [node + 1 for node in members] for label, members in benchmark.ground_truth.items()}
     nodes = sorted(graph.nodes())
@@ -286,7 +286,7 @@ def main() -> int:
     build = args.binary_dir.resolve()
     for name in ('cd-dawn', 'cd-dawn-seq'):
         if not (build / name).exists():
-            parser.error(f'{build / name} not found; build it as the module docstring says')
+            parser.error(f'{build / name} not found. Build it following the module docstring')
     stems = sorted(path.name.removesuffix('.json.gz') for path in SUITE.glob('lfr_mu*_on*_om2.json.gz'))[: args.graphs]
     small = [
         row for name, graph, weighted in _small_graphs() for row in _identity(build, name, graph, weighted=weighted)

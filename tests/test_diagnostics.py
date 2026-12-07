@@ -186,7 +186,7 @@ def test_arms_keep_the_order_they_were_asked_for() -> None:
 
 @pytest.mark.parametrize('name', ['weighted:leiden', 'oslom', 'weighted', 'Weighted:slpa', ''])
 def test_an_unknown_arm_is_refused_with_the_valid_names(name: str) -> None:
-    with pytest.raises(ValueError, match='choose from'):
+    with pytest.raises(ValueError, match='Choose from'):
         parse_arms([name])
 
 

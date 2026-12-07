@@ -30,7 +30,7 @@ def elapsed_hours(value: str) -> float:
 
 
 def _script_args(path: Path) -> str | None:
-    """Return a script log's `script=... args=...` header line, which names what the job ran."""
+    """Return a script log's `script=... args=...` header line, which states the job's script and arguments."""
     with path.open(errors='replace') as handle:
         for line in handle:
             if line.startswith('script='):
@@ -47,7 +47,7 @@ def _reconcile_script_arrays(
 
     Returns:
         The elements still without a row, array id -> tasks reconciled, and the raw job ids of the reconciled
-        logs, which the id-range check must not read: a task's raw id can exceed every id the table records.
+        logs, to be kept out of the id-range check: a task's raw id can exceed every id recorded in the table.
 
     """
     tasks: dict[str, int] = defaultdict(int)
@@ -111,7 +111,7 @@ def main() -> int:
     header = lines[0].split('|')
     expected = ['JobID', 'JobName', 'ReqMem', 'MaxRSS', 'NCPUS', 'Elapsed', 'State']
     if header != expected:
-        msg = f'unexpected columns {header}; the totals below assume {expected}'
+        msg = f'unexpected columns {header}. The totals below assume {expected}'
         raise SystemExit(msg)
 
     by_name: dict[str, float] = defaultdict(float)
@@ -125,7 +125,7 @@ def main() -> int:
         if '.' in job_id:  # a step (.batch, .extern): its elapsed repeats the allocation's
             continue
         if job_id in seen:  # a chunked sacct pull without its dedupe step would double-count
-            msg = f'duplicate allocation row for job {job_id}; keep one allocation row per job'
+            msg = f'duplicate allocation row for job {job_id}. Keep one allocation row per job'
             raise SystemExit(msg)
         seen.add(job_id)
         # the id range asks whether the table spans the logs, so it reads every allocation row, excluded ones too
@@ -169,7 +169,7 @@ def main() -> int:
 
 
 def _print_summary(payload: dict, logged: int) -> None:
-    """Print the total, its coverage and what was left out."""
+    """Print the total, its coverage, and the work left out."""
     excluded = payload['excluded']
     print(
         f'{payload["jobs"]} allocations, {payload["core_hours_total"]:,.0f} core-hours '
@@ -178,12 +178,12 @@ def _print_summary(payload: dict, logged: int) -> None:
     table_range, logs_range = payload['table_job_id_range'], payload['logs_job_id_range']
     logs_span = f'{logs_range[0]}-{logs_range[1]}' if logs_range else 'none outside the reconciled arrays'
     print(
-        f'table ids {table_range[0]}-{table_range[1]}; logs {logs_span}; coverage_complete={payload["coverage_complete"]}',
+        f'table ids {table_range[0]}-{table_range[1]}, logs {logs_span}, coverage_complete={payload["coverage_complete"]}',
     )
     if reconciled := payload['script_arrays_reconciled']:
         print(f'{sum(reconciled.values())} script-array tasks matched to their raw-id logs in {len(reconciled)} arrays')
     print(
-        f'{logged} logged elements, {len(payload["logged_elements_missing"])} without a row; '
+        f'{logged} logged elements, {len(payload["logged_elements_missing"])} without a row. '
         f'{sum(excluded["core_hours_by_name"].values()):,.0f} core-hours of other work left out '
         f'({len(excluded["core_hours_by_name"])} job names)',
     )

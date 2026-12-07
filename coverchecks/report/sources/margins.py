@@ -35,7 +35,7 @@ class IndexMarginCell:
     index: str
     planted_overlap: float
     graphs: int
-    # paired graph by graph, at the setting Omega selects
+    # paired graph by graph, at the setting selected by Omega
     margin: float
     # standard deviation of the paired per-graph margins
     margin_sd: float
@@ -123,7 +123,7 @@ def index_margin_shapes() -> list[IndexMarginShape]:
 class MeasureGap:
     """A band of detected overlap, with the two agreement indices computed on the same covers."""
 
-    # how much multiple membership the partition index is asked to discard
+    # the amount of multiple membership the partition index is asked to discard
     band: str
     cells: int
     overlap_pct: float

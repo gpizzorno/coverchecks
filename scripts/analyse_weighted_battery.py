@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consolidate the reference-free diagnostics on the weighted suite, where accuracy is known.
+"""Consolidate the reference-free diagnostics on the weighted suite, of known accuracy.
 
 python scripts/analyse_weighted_battery.py --workers 8      # runs/weighted_battery.json
 python scripts/analyse_weighted_battery.py --extension     # runs/weighted_battery_extended.json
@@ -22,7 +22,7 @@ from coverchecks.diagnostics import resolution
 from coverchecks.metrics.covers import nodes_to_comms_dict
 
 RUNS = Path('runs')
-# the arms compared, as the sweeps record `weights`
+# the arms compared, by their `weights` value in the sweeps
 ARMS = ('none', 'real')
 # per method: the sweep prefix and the columns that identify a setting within a depth
 METHODS: dict[str, tuple[str, tuple[str, ...]]] = {
@@ -84,7 +84,7 @@ def sweep(directory: Path, method: str, extension: bool = False) -> list[dict[st
             if covers is None:
                 msg = f'{directory.name}: the cover of {row["combination_id"]} is missing: every OSLOM cover of both arms is kept'
                 raise FileNotFoundError(msg)
-            # The harness writes each seed's cover node -> communities.
+            # the harness writes each seed's cover node -> communities
             seeds = [nodes_to_comms_dict(seed) for seed in json.loads(covers.read_text())]
             if len(seeds) != int(row['n_seeds']):
                 msg = f'{covers} holds {len(seeds)} covers for {row["n_seeds"]} seeds'
@@ -140,7 +140,7 @@ def main() -> int:
             msg = f'{len(missing)} {method} sweeps are not collected, e.g. {missing[0]}'
             raise SystemExit(msg)
         jobs += [(d, method) for d in directories]
-    # Covers are read from the archives wherever a sweep's loose `covers/` folder is missing.
+    # covers are read from the archives wherever a sweep's loose `covers/` folder is missing
     prefetch(d for d, _ in jobs if not (d / 'covers').is_dir())
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         cells = [
@@ -158,7 +158,7 @@ def main() -> int:
             separators=(',', ':'),
         ),
     )
-    print(f'{counts} paired cells over {graphs} graph realisations -> {out}')
+    print(f'{counts} paired cells over {graphs} graph realizations -> {out}')
     return 0
 
 

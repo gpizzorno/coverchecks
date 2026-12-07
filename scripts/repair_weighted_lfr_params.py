@@ -21,10 +21,10 @@ SUITE = Path('data/lfr-benchmarks')
 PATTERN = 'wlfr_*.json.gz'
 INDEX = 'windex.json'
 
-# how far the weight_mu implied by a file's measured contrast may sit from the default
+# the distance the weight_mu implied by a file's measured contrast may sit from the default
 IMPLIED_TOLERANCE = 0.03
 
-# the fields the repair adds or corrects
+# the fields added or corrected by the repair
 WEIGHT_FIELDS = ('weight_mu', 'realised_weight_mu', 'weight_contrast')
 
 
@@ -58,7 +58,7 @@ def repair(path: Path, *, dry_run: bool) -> dict[str, Any]:
     if abs(implied - _DEFAULT_WEIGHT_MU) > IMPLIED_TOLERANCE:
         msg = (
             f'{path.name}: contrast {contrast:.3f} implies weight_mu {implied:.3f}, not the '
-            f'default {_DEFAULT_WEIGHT_MU}; refusing to record the default'
+            f'default {_DEFAULT_WEIGHT_MU}. Refusing to record the default'
         )
         raise ValueError(msg)
 
@@ -109,7 +109,7 @@ def repair_index(index: Path, rows: list[dict[str, Any]], *, dry_run: bool) -> N
 
 
 def main() -> int:
-    """Repair every stored weighted graph and the suite index, or report what would change."""
+    """Repair every stored weighted graph and the suite index, or report the changes that would be made."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--suite', type=Path, default=SUITE)
     parser.add_argument('--dry-run', action='store_true', help='report, write nothing')

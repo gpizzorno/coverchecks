@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Score seed-to-seed ARI under several collapse rules, beside Omega, on the retained covers.
+"""Score seed-to-seed ARI under four collapse rules, beside Omega, on the retained covers.
 
 python scripts/eval_collapse_rules.py --workers 10          # runs/collapse_rules.json
-python scripts/eval_collapse_rules.py --workers 10 --replicated    # ten realisations
+python scripts/eval_collapse_rules.py --workers 10 --replicated    # ten realizations
 
 """
 
@@ -43,7 +43,7 @@ COMPARE = _load('compare_methods')
 
 
 def labels(node_to_comms: dict[Any, list[Any]], nodes: list[Any], choose: Any) -> list[Any]:
-    """Return one label per graph node: the community `choose` keeps, or the node itself if it is unplaced."""
+    """Return one label per graph node: the community kept by `choose`, or the node itself if it is unplaced."""
     out = []
     for node in nodes:
         communities = node_to_comms.get(node) or []
@@ -117,7 +117,7 @@ def main() -> int:
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--out', type=Path, default=None)
-    parser.add_argument('--replicated', action='store_true', help='every realisation of the suite')
+    parser.add_argument('--replicated', action='store_true', help='every realization of the suite')
     args = parser.parse_args()
     args.out = args.out or Path('runs') / (
         'collapse_rules_replicated.json' if args.replicated else 'collapse_rules.json'

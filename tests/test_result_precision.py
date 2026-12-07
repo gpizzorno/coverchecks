@@ -82,7 +82,7 @@ def test_a_legacy_file_reproduced_at_full_precision_leaves_the_list() -> None:
         share = _rounded_share(path) if path.exists() else None
         if share is not None and share <= ROUNDED_SHARE:
             stale.append(name)
-    assert not stale, f'no longer rounded; remove from ROUNDED_LEGACY: {stale}'
+    assert not stale, f'no longer rounded. Remove from ROUNDED_LEGACY: {stale}'
 
 
 def test_the_exempt_producers_round_nothing() -> None:

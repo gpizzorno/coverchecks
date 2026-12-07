@@ -19,7 +19,7 @@ from coverchecks.metrics.average_best_match_f1 import average_f1
 from coverchecks.metrics.omega_index import omega_index
 from coverchecks.metrics.overlapping_normalized_mutual_information import overlapping_nmi
 
-# the weighted suite's grid, as `runs/wlfr_wecan.json` records it
+# the weighted suite's grid, recorded in `runs/wlfr_wecan.json`
 STEMS = [f'wlfr_mu{mu}_on{on}_om2' for mu in (30, 40, 50, 60) for on in (0, 100, 300, 500)]
 
 

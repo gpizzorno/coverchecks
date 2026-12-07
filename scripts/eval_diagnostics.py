@@ -92,7 +92,7 @@ def _load_graph(name: str, data_dir: Path, options: dict, permute_seed: int | No
 
 
 def _depth_label(parser: argparse.ArgumentParser, runs: int | None, higher: int | None) -> str:
-    """Refuse `-hr` without `-r` before any graph is loaded; return the depth as `r/hr`."""
+    """Refuse `-hr` without `-r` before any graph is loaded. Return the depth as `r/hr`."""
     if higher is not None and runs is None:
         parser.error('--oslom-higher-runs needs --oslom-runs, so the depth is stated in full')
     depth = oslom_depth(runs, higher)
@@ -100,7 +100,7 @@ def _depth_label(parser: argparse.ArgumentParser, runs: int | None, higher: int 
 
 
 def _datasets(parser: argparse.ArgumentParser, named: list[str] | None, preset: dict[str, Any]) -> list[str]:
-    """Return the graphs to run: those --dataset names, or the preset's; refuse a run that names none."""
+    """Return the graphs to run: those named by --dataset, or the preset's. Refuse a run that names none."""
     datasets = named or preset['datasets']
     if not datasets:
         parser.error('name the graphs with --dataset, or a --preset that names them')
@@ -114,7 +114,7 @@ def main() -> int:  # noqa: PLR0915
         '--preset',
         choices=sorted(PRESETS),
         default=None,
-        help='named bundle of the settings below; individual flags override it',
+        help='named bundle of the settings below. Individual flags override it',
     )
     parser.add_argument(
         '--dataset',
@@ -142,7 +142,7 @@ def main() -> int:  # noqa: PLR0915
         '--oslom-runs',
         type=int,
         default=None,
-        help="OSLOM -r/-hr together; omit for OSLOM's own 10/50",
+        help="OSLOM -r/-hr together. Omit for OSLOM's own 10/50",
     )
     parser.add_argument(
         '--oslom-higher-runs',
@@ -174,7 +174,7 @@ def main() -> int:  # noqa: PLR0915
         action='store_true',
         help='set every edge weight to 1.0 before running, so a weighted arm runs '
         "the detector's weighted code path on a channel that carries nothing. "
-        'Affects weighted arms only; exclusive with '
+        'Affects weighted arms only. Exclusive with '
         '--permute-weights.',
     )
     parser.add_argument('--timeout', type=int, default=14400, help='per OSLOM call, seconds')
@@ -183,7 +183,7 @@ def main() -> int:  # noqa: PLR0915
         nargs='+',
         default=None,
         metavar='WEIGHT:METHOD',
-        help=f'arms to run; default all four. One of: {", ".join(ALL_ARMS)}',
+        help=f'arms to run. Default all four. One of: {", ".join(ALL_ARMS)}',
     )
     parser.add_argument(
         '--max-omega-gib',
@@ -204,7 +204,7 @@ def main() -> int:  # noqa: PLR0915
     parser.add_argument('--out', type=Path, default=Path('runs/diagnostics.json'))
     args = parser.parse_args()
     if args.constant_weights and args.permute_weights is not None:
-        parser.error('--constant-weights and --permute-weights are separate controls; run each to its own --out')
+        parser.error('--constant-weights and --permute-weights are separate controls. Run each to its own --out')
 
     preset = dict(PRESETS.get(args.preset, DEFAULTS))
     datasets = _datasets(parser, args.dataset, preset)

@@ -36,7 +36,7 @@ def modularity_eq(graph: nx.Graph | nx.DiGraph, cover: Mapping[Any, Sequence[Any
     for community, members in cover.items():
         for node in members:
             member_of[node].add(community)
-    # each edge adds 1/(O_u O_v) to every community its endpoints share
+    # each edge adds 1/(O_u O_v) to every community shared by its endpoints
     internal: Counter[Any] = Counter()
     for u, v in edges:
         shared = member_of.get(u, set()) & member_of.get(v, set())

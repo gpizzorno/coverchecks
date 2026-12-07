@@ -108,7 +108,7 @@ def oslom_low_thresholds() -> tuple[float, ...]:
         for path in core.RUNS.glob(f'{OSLOM_LOW_THRESHOLD_SWEEPS}/manifest.json')
     }
     if len(grids) != 1:
-        msg = f'the manifests of runs/{OSLOM_LOW_THRESHOLD_SWEEPS} give {len(grids)} threshold grids; one is expected'
+        msg = f'the manifests of runs/{OSLOM_LOW_THRESHOLD_SWEEPS} give {len(grids)} threshold grids. One is expected'
         raise MissingResultError(msg)
     [grid] = grids
     return grid
@@ -125,7 +125,7 @@ def transfer_seeds() -> dict[tuple[str, str], int]:
     for key, pattern in _TRANSFER_SWEEPS.items():
         counts = {int(json.loads(path.read_text())['n_seeds']) for path in core.RUNS.glob(f'{pattern}/manifest.json')}
         if len(counts) != 1:
-            msg = f'the manifests of runs/{pattern} give {sorted(counts)} seed counts; one is expected'
+            msg = f'the manifests of runs/{pattern} give {sorted(counts)} seed counts. One is expected'
             raise MissingResultError(msg)
         [seeds[key]] = counts
     return seeds
@@ -183,7 +183,7 @@ def transfer_methods(
     payload = run(TRANSFER_CORPORA[corpus])
     if 'c7_methods' not in payload:
         producer = PRODUCERS.get(TRANSFER_CORPORA[corpus], 'its producer')
-        msg = f'{TRANSFER_CORPORA[corpus]} has no c7_methods block; re-run {producer}'
+        msg = f'{TRANSFER_CORPORA[corpus]} has no c7_methods block. Re-run {producer}'
         raise MissingResultError(msg)
     methods = payload['c7_methods_five' if first_five else 'c7_methods']
     return [
@@ -213,7 +213,7 @@ def transfer_projection(corpus: str = 'wiki-topcats') -> list[Transfer]:
     payload = run(TRANSFER_CORPORA[corpus])
     if 'undirected_methods' not in payload:
         producer = PRODUCERS.get(TRANSFER_CORPORA[corpus], 'its producer')
-        msg = f'{TRANSFER_CORPORA[corpus]} has no undirected_methods block (the rund_ sweeps); re-run {producer}'
+        msg = f'{TRANSFER_CORPORA[corpus]} has no undirected_methods block (the rund_ sweeps). Re-run {producer}'
         raise MissingResultError(msg)
     methods = payload['undirected_methods']
     return [
@@ -364,9 +364,9 @@ def mall_levels(depth: str = '10/50') -> list[MallLevel]:
 
 @dataclass(frozen=True)
 class WikiTopcatsDebris:
-    """The covers the comparison paper's Table 15 re-scores, and four readings of OSLOM's very small communities."""
+    """The covers re-scored by the comparison paper's Table 15, and four readings of OSLOM's very small communities."""
 
-    # subsample -> (threshold, coverage) of the setting Table 15's covers come from, each graph's best `gt_omega_mean`
+    # subsample -> (threshold, coverage) of the setting behind Table 15's covers, each graph's best `gt_omega_mean`
     selected: dict[str, tuple[float, float]]
     # at floor 1 on Table 15's own covers, as a mean over seeds and then subsamples
     table13: float
@@ -385,7 +385,7 @@ def wikitopcats_debris() -> WikiTopcatsDebris:
     payload = run('wikitopcats_comparison.json')
     if 'oslom_debris' not in payload:
         msg = (
-            f'wikitopcats_comparison.json has no oslom_debris block; re-run: {PRODUCERS["wikitopcats_comparison.json"]}'
+            f'wikitopcats_comparison.json has no oslom_debris block. Re-run: {PRODUCERS["wikitopcats_comparison.json"]}'
         )
         raise MissingResultError(msg)
     by_setting: dict[tuple[float, float], list[float]] = defaultdict(list)
@@ -419,7 +419,7 @@ class RealdataConfigCell:
     debris: dict[str, float]
     stability: dict[str, float]
     accuracy: dict[str, float]
-    # graphs on which the more stable configuration is also the more accurate, of those on which both differ
+    # graphs with the more stable configuration also the more accurate, of those on which both differ
     stable_right: int
     compared: int
     # Spearman's rho over both configurations' graphs pooled

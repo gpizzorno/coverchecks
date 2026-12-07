@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install the R package `linkcomm` (Kalinka and Tomancak 2011) into `rlib/` in the tools folder, as the reference that
-# `coverchecks/methods/link_communities.py` is checked against (`tests/test_link_communities.py`).
+# Install the R package `linkcomm` (Kalinka and Tomancak 2011) into `rlib/` in the tools folder, as the reference for
+# checking `coverchecks/methods/link_communities.py` (`tests/test_link_communities.py`).
 #
 #   bash scripts/build_linkcomm_rlib.sh
 #
@@ -23,18 +23,18 @@ VENDOR="$PWD/vendor/linkcomm"
 COMMIT=8ab2ff109ec752f80e4b308fbf84f1a3a1ebf8eb
 SHA=261364f55d99d35ab3332228dde0d3aacb7ce1ac52148613d3e0cf3705bb9f89
 
-command -v Rscript >/dev/null || { echo "Rscript not found; install R first"; exit 1; }
+command -v Rscript >/dev/null || { echo "Rscript not found. Install R first"; exit 1; }
 
 if [ -n "${LINKCOMM_TARBALL:-}" ]; then TGZ=$LINKCOMM_TARBALL
 elif compgen -G "$VENDOR/linkcomm-*.tar.gz" >/dev/null; then TGZ=$(compgen -G "$VENDOR/linkcomm-*.tar.gz" | head -1)
 else
   TGZ=$(mktemp -d)/linkcomm-$COMMIT.tar.gz
-  echo "vendored linkcomm tarball missing; fetching alextkalinka/linkcomm@$COMMIT" >&2
+  echo "vendored linkcomm tarball missing. Fetching alextkalinka/linkcomm@$COMMIT" >&2
   curl -sL -o "$TGZ" "https://codeload.github.com/alextkalinka/linkcomm/tar.gz/$COMMIT"
 fi
 GOT=$(shasum -a 256 "$TGZ" | cut -d' ' -f1)
 if [ "$GOT" != "$SHA" ]; then
-  echo "⚠️  linkcomm tarball SHA256 differs from the recorded one: got $GOT, recorded $SHA" >&2
+  echo "warning: linkcomm tarball SHA256 differs from the recorded one: got $GOT, recorded $SHA" >&2
 fi
 
 WORK=$(mktemp -d)

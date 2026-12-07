@@ -135,7 +135,7 @@ def test_selecting_each_index_on_itself_changes_nothing_the_audit_rests_on() -> 
             rise = column('om2', index, field)
             assert rise == sorted(rise), (index, field, 'the monotone rise of the other two')
             collapse = abs(column('om3', 'omega', field)[-1])
-            assert collapse < 0.01, 'Omega collapses at 50 per cent'
+            assert collapse < 0.01, 'Omega collapses at 50 percent'
             assert column('om3', index, field)[-1] > 10 * collapse, 'positive where Omega collapses'
 
 

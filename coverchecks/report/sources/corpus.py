@@ -61,14 +61,14 @@ class Corpus:
     """A row of the datasets table."""
 
     name: str
-    graphs: int  # how many graphs the family holds, 1 for a single dataset
+    graphs: int  # the number of graphs in the family, 1 for a single dataset
     nodes: int  # median across the family
     edges: int  # median across the family
     directed: bool
     weighted: bool
-    truth: str  # what the reference cover is, or why there is none
-    role: str  # what the criteria paper uses it for
-    # how many realizations of a planted family were generated, with `graphs` counting one
+    truth: str  # the reference cover, or why there is none
+    role: str  # its use in the criteria paper
+    # the number of realizations generated of a planted family, with `graphs` counting one
     realisations: int = 1
 
 
@@ -95,7 +95,7 @@ def _index(path: Path) -> list[dict[str, Any]]:
     """Read a benchmark index file written by the build scripts."""
     if not path.exists():
         msg = (
-            f'{path} not found; restore the planted suites from the deposit, or generate them with '
+            f'{path} not found. Restore the planted suites from the deposit, or generate them with '
             'scripts/build_lfr.py and scripts/build_sbm.py'
         )
         raise MissingResultError(msg)
@@ -111,18 +111,18 @@ class _Family(list[dict[str, Any]]):
 def _suite_family(directory: Path, names: Sequence[str]) -> tuple[_Family, int]:
     """Read one or more suite indexes in every realization, and count the realizations generated of each.
 
-    A family whose indexes were built in different numbers of realizations is refused.
+    A family with indexes built in different numbers of realizations is refused.
     """
     graphs = _Family(graph for name in names for graph in _index(directory / name))
     replicates = {name: sorted(directory.glob(f'r0[1-9]_{name}')) for name in names}
     counts = {1 + len(paths) for paths in replicates.values()}
     if len(counts) != 1:
-        msg = f'{names} were built in different numbers of realisations: {sorted(counts)}'
+        msg = f'{names} were built in different numbers of realizations: {sorted(counts)}'
         raise ValueError(msg)
     graphs.every = [*graphs, *(graph for name in names for path in replicates[name] for graph in _index(path))]
     [realisations] = counts
     if len(graphs.every) != len(graphs) * realisations:
-        msg = f'{names}: {len(graphs.every)} graphs in {realisations} realisations of {len(graphs)}'
+        msg = f'{names}: {len(graphs.every)} graphs in {realisations} realizations of {len(graphs)}'
         raise ValueError(msg)
     return graphs, realisations
 
@@ -190,8 +190,8 @@ def measure_corpora(data_dir: Path = core.DATA) -> list[Corpus]:
     dblp_paths = sorted((data_dir / DBLP_DIR).glob(DBLP_SUITE))
     if not dblp_paths:
         msg = (
-            f'no DBLP subsamples matching {DBLP_SUITE} in {data_dir / DBLP_DIR}; '
-            'run python scripts/build_dblp.py --n 10 --max-communities 60 --out data/dblp-k60x10d'
+            f'no DBLP subsamples matching {DBLP_SUITE} in {data_dir / DBLP_DIR}. '
+            'Run python scripts/build_dblp.py --n 10 --max-communities 60 --out data/dblp-k60x10d'
         )
         raise MissingResultError(msg)
     dblp = [_gzipped_json(p)['stats'] for p in dblp_paths]
@@ -200,7 +200,7 @@ def measure_corpora(data_dir: Path = core.DATA) -> list[Corpus]:
     from coverchecks.datasets import load_dataset  # noqa: PLC0415
 
     enron = load_dataset('enron', data_dir, {'internal_only': True, 'min_weight': 1})
-    # the unrestricted graph, external tail included, as the `enron-full` preset loads it
+    # the unrestricted graph, external tail included, loaded by the `enron-full` preset
     enron_full = load_dataset('enron', data_dir, {'internal_only': False, 'min_weight': 1})
     advogato = load_dataset('advogato', data_dir, {})
     eu_core = load_dataset('email-eu-core', data_dir, {})
@@ -392,14 +392,14 @@ class Arm:
 
 
 def printed_name(corpus: str) -> str:
-    """Return the name a table or figure prints for a dataset key."""
+    """Return the name printed by a table or figure for a dataset key."""
     return PRINTED_NAMES.get(corpus, corpus)
 
 
 def _sampled_omega(name: str) -> dict[tuple[str, str], dict[str, float | None]]:
     """Return the sampled Omega estimates for one diagnostic file, keyed by ``(method, arm)``.
 
-    They are read from the supplement :data:`SAMPLED_OMEGA` names, or from the rows themselves where they carry
+    They are read from the supplement named in :data:`SAMPLED_OMEGA`, or from the rows themselves where they carry
     the estimate inline.
     """
     supplement = SAMPLED_OMEGA.get(name)
@@ -446,7 +446,7 @@ def diagnostic_arms() -> list[Arm]:
             continue
         sampled = _sampled_omega(name)
         for row in run(name):
-            # keyed on NMI_max, not Omega, so that the configurations Omega cannot afford to score are kept
+            # keyed on NMI_max, not Omega, so that the configurations too costly for Omega to score are kept
             if row.get('onmi_max_mean') is None or row.get('debris_pct') is None:
                 continue
             omega = row.get('omega_mean')
@@ -478,16 +478,16 @@ def diagnostic_arms() -> list[Arm]:
             )
     if not arms:
         listed = ', '.join(DIAGNOSTIC_ARMS)
-        msg = f'no diagnostic results found; expected one of {listed} under {core.RUNS}/'
+        msg = f'no diagnostic results found. Expected one of {listed} under {core.RUNS}/'
         raise MissingResultError(msg)
     return arms
 
 
 def corpora() -> list[Corpus]:
-    """Return the index of datasets that both papers report on.
+    """Return the index of datasets reported on by both papers.
 
     Returns:
-        One row per dataset family, as `scripts/build_corpora.py` measured them.
+        One row per dataset family, measured by `scripts/build_corpora.py`.
 
     Raises:
         MissingResultError: if the index has not been built.
@@ -515,7 +515,7 @@ def corpus_nodes(corpus: str = 'Enron (internal)') -> int:
     wanted = [key for key, name in SHAPE_ROWS.items() if name == corpus]
     if not wanted:
         listed = ', '.join(dict.fromkeys(SHAPE_ROWS.values()))
-        msg = f'unknown corpus {corpus!r}; choose from {listed}'
+        msg = f'unknown corpus {corpus!r}. Choose from {listed}'
         raise ValueError(msg)
     present = [(name, graph) for name, graph in wanted if (core.RUNS / name).exists()] or wanted
     counts = {int(row['n_nodes']) for name, graph in present for row in run(name) if row['graph'] == graph}

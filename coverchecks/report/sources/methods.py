@@ -20,7 +20,7 @@ from coverchecks.report.sources.core import (
 
 CRITERIA_METHODS: tuple[str, ...] = ('OSLOM', 'SLPA', 'ego-splitting', 'CD-DAWN', BASELINE)
 CONTROL_LABEL = 'control'
-# Rosvall and Bergstrom's walk, with recorded teleportation to nodes,
+# Rosvall and Bergstrom's walk, with recorded teleportation to nodes
 INFOMAP_WALK = {'to_nodes': [True], 'recorded_teleportation': [True]}
 # location of the DC-SBM planted overlapping nodes of the two-membership LFR suite, at mu <= 0.4
 DCSBM_OVERLAP_BLOCKS = 'dcsbm_overlap_blocks.json'
@@ -47,7 +47,7 @@ class InfomapGrid:
 
 
 def infomap_grid() -> InfomapGrid:
-    """Read Infomap's grid from every `pinfn_`/`rinfn_` manifest, and refuse a sweep whose grid, walk, or seeds differ.
+    """Read Infomap's grid from every `pinfn_`/`rinfn_` manifest, and refuse a sweep differing in grid, walk, or seeds.
 
     Raises:
         MissingResultError: if no sweep has been pulled.
@@ -57,7 +57,8 @@ def infomap_grid() -> InfomapGrid:
     paths = sorted([*core.RUNS.glob('pinfn_infomap_*/manifest.json'), *core.RUNS.glob('rinfn_infomap_*/manifest.json')])
     if not paths:
         msg = (
-            f'no Infomap sweeps under {core.RUNS}/pinfn_infomap_* or rinfn_infomap_*; collected by coverchecks.cluster'
+            f'no Infomap sweeps under {core.RUNS}/pinfn_infomap_* or rinfn_infomap_*. '
+            'Collect them with coverchecks.cluster'
         )
         raise MissingResultError(msg)
     grids = set()
@@ -94,7 +95,7 @@ class DcsbmGrid:
 
 
 def dcsbm_grid() -> DcsbmGrid:
-    """Read the DC-SBM's grid from every `pdcs_`/`rdcs_` manifest, and refuse a sweep whose grid or seed count differs.
+    """Read the DC-SBM's grid from every `pdcs_`/`rdcs_` manifest, and refuse a sweep differing in grid or seed count.
 
     Raises:
         MissingResultError: if no sweep has been pulled.
@@ -103,7 +104,7 @@ def dcsbm_grid() -> DcsbmGrid:
     """
     paths = sorted([*core.RUNS.glob('pdcs_dcsbm_*/manifest.json'), *core.RUNS.glob('rdcs_dcsbm_*/manifest.json')])
     if not paths:
-        msg = f'no DC-SBM sweeps under {core.RUNS}/pdcs_dcsbm_* or rdcs_dcsbm_*; collected by coverchecks.cluster'
+        msg = f'no DC-SBM sweeps under {core.RUNS}/pdcs_dcsbm_* or rdcs_dcsbm_*. Collect them with coverchecks.cluster'
         raise MissingResultError(msg)
     grids = set()
     for path in paths:
@@ -141,7 +142,7 @@ def dcsbm_overlap_blocks(*, overlap: bool, mu_max: float, mu_min: float = 0.0, r
         overlap: read the graphs with planted overlap if True, and those without if False.
         mu_max: the largest mixing parameter read, at most the producer's.
         mu_min: the smallest mixing parameter read.
-        reading: `'matched'`, the form the matched protocol selected on each graph, or `'default'`, the form with the
+        reading: `'matched'`, the form selected by the matched protocol on each graph, or `'default'`, the form with the
             shorter description.
 
     """
@@ -151,8 +152,8 @@ def dcsbm_overlap_blocks(*, overlap: bool, mu_max: float, mu_min: float = 0.0, r
         raise ValueError(msg)
     if reading not in payload.get('readings', {}):
         msg = (
-            f'{DCSBM_OVERLAP_BLOCKS} holds the readings {sorted(payload.get("readings", {}))}, not {reading!r}; '
-            f'rerun {PRODUCERS[DCSBM_OVERLAP_BLOCKS]}'
+            f'{DCSBM_OVERLAP_BLOCKS} holds the readings {sorted(payload.get("readings", {}))}, not {reading!r}. '
+            f'Rerun {PRODUCERS[DCSBM_OVERLAP_BLOCKS]}'
         )
         raise MissingResultError(msg)
     rows = [

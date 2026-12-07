@@ -179,7 +179,7 @@ class PairingGain:
     paired_ci: float
     # the same interval computed as though the two configurations were independent samples
     unpaired_ci: float
-    # the settings whose difference clears its own interval, under each construction
+    # the settings with a difference clearing its own interval, under each construction
     resolved_paired: int
     resolved_unpaired: int
 
@@ -263,7 +263,7 @@ def hub_depth_effects(rule: str = 'hub removed') -> list[DepthEffect]:
         payload = run(name)
         rows = {row['arm']: row for row in payload['hub_conditioning']}
         if {'full graph (baseline)', rule} - set(rows):
-            msg = f'{name} holds no arm named {rule!r} beside the baseline; the depths pair arms by name.'
+            msg = f'{name} holds no arm named {rule!r} beside the baseline. The depths pair arms by name.'
             raise MissingResultError(msg)
         baseline, chosen = rows['full graph (baseline)'], rows[rule]
         for quantity, key, versus, places in DEPTH_QUANTITIES:
@@ -284,7 +284,7 @@ def hub_depth_effects(rule: str = 'hub removed') -> list[DepthEffect]:
 
 
 def depth_directions(rule: str = 'hub removed') -> dict[str, set[int]]:
-    """Return the directions in which the rule moves each quantity across the ladder, with 0 for an unresolved depth."""
+    """Return the directions of the rule's effect on each quantity across the ladder, with 0 for an unresolved depth."""
     directions: dict[str, set[int]] = {}
     for effect in hub_depth_effects(rule):
         directions.setdefault(effect.quantity, set()).add(effect.direction)
@@ -396,7 +396,7 @@ def hub_placements(corpus: str = 'Enron (internal)') -> list[Hub]:
         corpus: a value of :data:`SHAPE_ROWS`.
 
     Returns:
-        One :class:`Hub` per configuration and node, in the order the diagnostics recorded them.
+        One :class:`Hub` per configuration and node, in the order recorded by the diagnostics.
 
     Raises:
         ValueError: if `corpus` names no measured graph.
@@ -406,7 +406,7 @@ def hub_placements(corpus: str = 'Enron (internal)') -> list[Hub]:
     wanted = [key for key, name in SHAPE_ROWS.items() if name == corpus]
     if not wanted:
         listed = ', '.join(dict.fromkeys(SHAPE_ROWS.values()))
-        msg = f'unknown corpus {corpus!r}; choose from {listed}'
+        msg = f'unknown corpus {corpus!r}. Choose from {listed}'
         raise ValueError(msg)
 
     hubs: list[Hub] = []
@@ -437,13 +437,13 @@ def hub_placements(corpus: str = 'Enron (internal)') -> list[Hub]:
 
 
 def hubs_sharing_one_community(hubs: list[Hub]) -> tuple[int, int] | None:
-    """Return how many of a configuration's hubs sit in a single community, and that community's size.
+    """Return the number of a configuration's hubs in a single community, and that community's size.
 
     Communities are matched by label, never by size. `None` means that nothing was recorded, and it must
     not be read as `(0, 0)`.
 
     Arguments:
-        hubs: the placements of one configuration, as :func:`hub_placements` returns them.
+        hubs: the placements of one configuration, returned by :func:`hub_placements`.
 
     Returns:
         The largest number of hubs sharing one community and that community's size, `(0, 0)` when
@@ -465,7 +465,7 @@ def hubs_sharing_one_community(hubs: list[Hub]) -> tuple[int, int] | None:
 
 
 def unplaced_hub_count(corpus: str = 'Enron (internal)') -> int:
-    """Return how many hub placements were left unplaced, summed over every configuration on one dataset.
+    """Return the number of hub placements left unplaced, summed over every configuration on one dataset.
 
     Arguments:
         corpus: a value of :data:`SHAPE_ROWS`.
@@ -481,7 +481,7 @@ def unplaced_hub_count(corpus: str = 'Enron (internal)') -> int:
     wanted = [key for key, name in SHAPE_ROWS.items() if name == corpus]
     if not wanted:
         listed = ', '.join(dict.fromkeys(SHAPE_ROWS.values()))
-        msg = f'unknown corpus {corpus!r}; choose from {listed}'
+        msg = f'unknown corpus {corpus!r}. Choose from {listed}'
         raise ValueError(msg)
     return sum(
         int(row['unplaced_hubs'])
@@ -494,7 +494,7 @@ def unplaced_hub_count(corpus: str = 'Enron (internal)') -> int:
 
 @dataclass(frozen=True)
 class PairingRobustness:
-    """The checks of whether the settings the paired interval resolves survive correction and replicate."""
+    """The checks of whether the settings resolved by the paired interval survive correction and replicate."""
 
     resolved: int
     settings: int
@@ -512,7 +512,7 @@ def pairing_robustness() -> PairingRobustness:
     """Read the multiple-comparison and replication checks of the pairing demonstration."""
     payload = run('pairing_gain.json')
     if 'corrected' not in payload:
-        msg = f'pairing_gain.json predates the correction checks; re-run: {PRODUCERS["pairing_gain.json"]}'
+        msg = f'pairing_gain.json predates the correction checks. Re-run: {PRODUCERS["pairing_gain.json"]}'
         raise MissingResultError(msg)
     robustness = payload['robustness']
     return PairingRobustness(

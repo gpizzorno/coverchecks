@@ -10,14 +10,14 @@ import networkx as nx
 
 from coverchecks.metrics.covers import Cover, comms_dict_to_nodes
 
-# the forms of Nicosia's `F` implemented here
+# the forms of Nicosia's `F` implemented in this module
 BELONGING_FORMS = ('product', 'logistic')
 
 
 def _belonging_factor(belonging: str) -> Callable[[float], float]:
     """Return the per-node factor g, where F(a_i, a_j) = g(a_i) * g(a_j).
 
-    The product is the first form Nicosia et al. (2009) suggest, and the logistic is that of
+    The product is the first form suggested by Nicosia et al. (2009), and the logistic is that of
     Gregory (2010), at steepness 30.
 
     Arguments:
@@ -34,7 +34,7 @@ def _belonging_factor(belonging: str) -> Callable[[float], float]:
         return lambda value: value
     if belonging == 'logistic':
         return lambda value: 1.0 / (1.0 + math.exp(-(60.0 * value - 30.0)))
-    msg = f'unknown belonging form {belonging!r}; choose from {", ".join(BELONGING_FORMS)}'
+    msg = f'unknown belonging form {belonging!r}. Choose from {", ".join(BELONGING_FORMS)}'
     raise ValueError(msg)
 
 

@@ -40,7 +40,7 @@ from coverchecks.validation import (
     node_set as _node_set,
 )
 
-# the form of Nicosia's `F` that `modularity_ov` uses by default
+# the form of Nicosia's `F` used by default in `modularity_ov`
 NICOSIA_BELONGING = 'product'
 
 SUITE = Path('data/lfr-benchmarks')
@@ -65,7 +65,7 @@ def measures(graph: nx.DiGraph, cover: dict[int, list[Any]]) -> dict[str, float]
 def cpm_windows(record: dict[str, Any]) -> dict[str, list[float | None]]:
     """Return the CPM resolutions at which the truth beats every rung, per pair of ladders.
 
-    `merge+split` is the window against the merge and random-split ladders; `merge+structural`
+    `merge+split` is the window against the merge and random-split ladders. `merge+structural`
     against the merge and structural-split ladders. Infinity is written as None.
     """
     truth = (record['truth']['CPM_E'], record['truth']['CPM_P'])
@@ -184,8 +184,8 @@ def evaluate(
 
     record['cpm_window'] = cpm_windows(record)
 
-    # a merge ladder run to k = 1 ends at the one-community cover that `degenerate.single`
-    # scores independently, so the two must agree
+    # a merge ladder run to k = 1 ends at the one-community cover scored independently by
+    # `degenerate.single`, so the two must agree
     if merge and _node_set(truth) == set(nodes):
         floor = record['merge'][-1]
         for name, value in single.items():
@@ -200,7 +200,7 @@ def evaluate(
 
 
 def summarise(records: list[dict[str, Any]]) -> None:
-    """Report, per measure, how often the truth is the argmax over each ladder."""
+    """Report, per measure, the number of graphs on which the truth is the argmax over each ladder."""
     names = ['Q_dwo', 'Q_ov', 'DQ', 'LQ']
     print(f'\n{len(records)} benchmark graphs\n')
 
@@ -242,7 +242,7 @@ def summarise(records: list[dict[str, Any]]) -> None:
 
 
 def _summarise_cpm(records: list[dict[str, Any]]) -> None:
-    """Report on how many graphs some CPM resolution puts the truth on top, and whether one does on all."""
+    """Report the number of graphs on which some CPM resolution puts the truth on top, and whether one does on all."""
     print('\n  CPM (constant Potts model): a resolution at which the truth beats every rung')
     for label in ('merge+split', 'merge+structural'):
         for subset, rows in (
@@ -256,7 +256,7 @@ def _summarise_cpm(records: list[dict[str, Any]]) -> None:
             open_ = sum(1 for lo, hi in bounds if lo <= hi)
             common_lo, common_hi = max(lo for lo, _ in bounds), min(hi for _, hi in bounds)
             common = f'[{common_lo:.4g}, {common_hi:.4g}]' if common_lo <= common_hi else 'none'
-            print(f'    {label:<17} {subset:<17} {open_:>4}/{len(windows):<4} graphs; one resolution for all: {common}')
+            print(f'    {label:<17} {subset:<17} {open_:>4}/{len(windows):<4} graphs. One resolution for all: {common}')
 
 
 def _lfr_records(index: str = 'index.json', suite: Path = SUITE) -> list[dict[str, Any]]:
@@ -322,13 +322,13 @@ def _dblp_records(subsample_dir: Path, expect: int | None = None) -> list[dict[s
         found = ', '.join(p.name.removesuffix('.json.gz') for p in paths) or '<none>'
         msg = (
             f'expected {expect} DBLP subsamples in {subsample_dir} and found {len(paths)}: '
-            f'{found}. The glob matches every naming this project has used, so a directory '
-            'holding another suite will be measured without complaint -- pass the directory '
-            'this control is built from, or --expect the number actually wanted.'
+            f'{found}. The glob matches every naming used by this project, so a directory '
+            'holding another suite will be measured without complaint—pass the directory '
+            'used to build this control, or --expect the number actually wanted.'
         )
         raise SystemExit(msg)
     if not paths:
-        msg = f'no DBLP subsamples in {subsample_dir}; build them first:\n    python scripts/build_dblp.py'
+        msg = f'no DBLP subsamples in {subsample_dir}. Build them first:\n    python scripts/build_dblp.py'
         raise SystemExit(msg)
     records = []
     for path in paths:
@@ -355,12 +355,12 @@ def main() -> int:
         '--family',
         choices=['lfr', 'sbm', 'dblp'],
         default='lfr',
-        help='lfr = a directed LFR suite; sbm = the block-model suite; dblp = the overlap-only control',
+        help='lfr = a directed LFR suite, sbm = the block-model suite, dblp = the overlap-only control',
     )
     parser.add_argument(
         '--index',
         default=None,
-        help="suite index for lfr or sbm, e.g. r01_index.json or om3_index.json; default: the family's original suite",
+        help="suite index for lfr or sbm, e.g. r01_index.json or om3_index.json. Default: the family's original suite",
     )
     parser.add_argument('--large', action='store_true', help='read the LFR index from data/lfr-large')
     parser.add_argument('--subsample-dir', type=Path, default=Path('data/dblp-subsamples'))
@@ -368,7 +368,7 @@ def main() -> int:
         '--expect',
         type=int,
         default=None,
-        help='refuse unless exactly this many DBLP subsamples are found; see _dblp_records for why',
+        help='refuse unless exactly this many DBLP subsamples are found. See _dblp_records for why',
     )
     parser.add_argument('--out', type=Path, default=None)
     args = parser.parse_args()

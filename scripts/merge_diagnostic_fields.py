@@ -16,7 +16,7 @@ from typing import Any
 # fields allowed to differ without blocking a merge
 IGNORED = ('seconds_per_seed', 'fields_source')
 
-# what makes a row unique, matching `coverchecks.diagnostics.identity`
+# the fields making a row unique, matching `coverchecks.diagnostics.identity`
 KEY = ('graph', 'arm', 'method', 'threshold')
 
 
@@ -26,7 +26,7 @@ def _key(row: dict[str, Any]) -> tuple:
 
 
 def moved_fields(recorded: dict[str, Any], rerun: dict[str, Any], adding: tuple[str, ...]) -> list[str]:
-    """Return the shared fields whose values differ.
+    """Return the shared fields with differing values.
 
     Arguments:
         recorded: the row on disk.
@@ -34,7 +34,7 @@ def moved_fields(recorded: dict[str, Any], rerun: dict[str, Any], adding: tuple[
         adding: the fields being merged, which are expected to be new.
 
     Returns:
-        The names of the fields that moved, sorted; empty when the arm reproduced.
+        The names of the fields that moved, sorted. Empty when the arm reproduced.
 
     """
     shared = (set(recorded) & set(rerun)) - set(IGNORED) - set(adding)
@@ -67,10 +67,10 @@ def merge_one(
         return (0, f'{name} (the re-run carries no {", ".join(missing)})')
     moved = moved_fields(recorded, rerun, fields)
     if moved:
-        return (1, f'{name} — moved: {", ".join(moved)}')
+        return (1, f'{name}—moved: {", ".join(moved)}')
     clash = [f for f in fields if f in recorded and recorded[f] != rerun[f]]
     if clash:
-        return (1, f'{name} — already recorded with a different value: {", ".join(clash)}')
+        return (1, f'{name}—already recorded with a different value: {", ".join(clash)}')
     for field in fields:
         recorded[field] = rerun[field]
     recorded['fields_source'] = (
@@ -104,7 +104,7 @@ def main() -> int:
     for note in merged:
         print(f'  merged   {note}')
     for note in refused:
-        print(f'  ⛔ refused  {note}')
+        print(f'  refused  {note}')
     for note in skipped:
         print(f'  skipped  {note}')
 

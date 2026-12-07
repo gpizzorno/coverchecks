@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure what the WERW-Kpath weights carry: their contrast across planted communities, and their tie to degree.
+"""Measure the content of the WERW-Kpath weights: their contrast across planted communities, and their tie to degree.
 
 python scripts/eval_werw_weights.py          # runs/werw_weight_signal.json
 
@@ -65,7 +65,7 @@ def _graph(stem: str) -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    """Measure every graph, variant and seed, and write one row each."""
+    """Measure every graph, variant, and seed, and write one row each."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, default=ROOT / 'runs' / 'werw_weight_signal.json')
     parser.add_argument('--workers', type=int, default=8)

@@ -66,7 +66,7 @@ class BatteryCount:
 
     corpus: str
     bookkeeping: str
-    # the votes for each configuration, and the instruments whose indices disagree
+    # the votes for each configuration, and the instruments with disagreeing indices
     weighted: int
     unweighted: int
     split: int
@@ -178,14 +178,14 @@ class PlantedBatteryRow:
     graphs: int
     unweighted_better: int
     weighted_better: int
-    # graphs where the unweighted configuration is the more accurate and the weighted one coarser and less overlapping
+    # graphs with the unweighted configuration the more accurate and the weighted one coarser and less overlapping
     coarser: int
-    # index -> graphs on which it prefers the weighted configuration, amongst those on which the unweighted one is the
-    # more accurate (`against`) and amongst those on which the weighted one is (`with_accuracy`)
+    # index -> graphs on which it prefers the weighted configuration, amongst those with the unweighted one the more
+    # accurate (`against`) and amongst those with the weighted one the more accurate (`with_accuracy`)
     against: dict[str, int]
     with_accuracy: dict[str, int]
-    # verdict -> graphs on which the four indices prefer the weighted configuration by majority, the unweighted one, or
-    # split two against two, amongst those on which the unweighted configuration is the more accurate
+    # verdict -> graphs with the four indices preferring the weighted configuration by majority, the unweighted one, or
+    # splitting two against two, amongst those with the unweighted configuration the more accurate
     verdict: dict[str, int]
 
 
@@ -236,7 +236,7 @@ def planted_battery_shares() -> dict[str, tuple[float, float]]:
 
 
 def stability_calibration(index: str = 'omega', gap: float = 0.10) -> tuple[int, int]:
-    """Count the pairs whose agreement gap favours the more accurate configuration, and all pairs with a gap of `gap`."""
+    """Count the pairs with an agreement gap favouring the more accurate configuration, and all pairs with a gap of `gap`."""
     pairs = [
         pair
         for pair in planted_battery(None)
@@ -345,12 +345,12 @@ class WeightFamilyRow:
     weighted_better: int
     # mean accuracy (Omega) gained by withholding the weights
     gain: float
-    # index -> graphs on which it prefers the weighted configuration, amongst those on which the unweighted one is the
-    # more accurate
+    # index -> graphs on which it prefers the weighted configuration, amongst those with the unweighted one the more
+    # accurate
     against: dict[str, int]
-    # over every setting at both depths, the pairs whose configurations differ in accuracy, those on which the weighted
-    # one is the more stable by at least Enron's gain, and those of these on which it is also the more accurate
-    # `code_path` counts the gains of which constant weights alone give at least half
+    # over every setting at both depths, the pairs with configurations differing in accuracy, those with the weighted
+    # one the more stable by at least Enron's gain, and those of these on which it is also the more accurate
+    # `code_path` counts the gains with at least half given by constant weights alone
     cells: int
     stability_gains: int
     stability_gains_right: int
@@ -409,7 +409,7 @@ def weight_family_rows() -> list[WeightFamilyRow]:
 
 
 def own_weight_gains(reading: str = next(iter(OWN_WEIGHT_GAIN_READINGS))) -> dict[str, tuple[int, int]]:
-    """Count, for each weight family, the stability gains like Enron's that the code path does not produce.
+    """Count, for each weight family, the stability gains like Enron's not produced by the code path.
 
     A pair counts when its configurations differ in accuracy, the weighted configuration gains at least Enron's
     stability from the graph's own weights, and `reading` says the code path does not produce the gain. Each family maps

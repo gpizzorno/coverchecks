@@ -136,7 +136,7 @@ def main() -> None:
         'rows': rows,
     }
     args.out.write_text(json.dumps(payload, indent=1) + '\n')
-    print(f'{agreed} of {len(rows)} graphs agree on links, cut height, cover and every height cut -> {args.out}')
+    print(f'{agreed} of {len(rows)} graphs agree on links, cut height, cover, and every height cut -> {args.out}')
 
 
 if __name__ == '__main__':

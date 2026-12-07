@@ -11,7 +11,7 @@
 # --no-requeue: when a node stops answering, a re-queue can start a second copy
 # of an element while the first is still running. Both then append to the same
 # part files from two nodes, which on network storage leaves NUL bytes and
-# spliced lines that no resume repairs. A failed element is re-queued again with
+# spliced lines that no resume repairs. A failed element is queued again with
 # 'queue --pending' instead; 'quarantine' sets aside what a duplicate damaged.
 
 # ---------------------------------------------------------------------------
@@ -32,13 +32,13 @@
 # written for runs the wrong blocks. Pass the number 'queue' printed.
 #
 # Throttle a large array so it does not take a whole partition:
-#   sbatch --array=1-1000%200 queue.sbatch queues/campaign.01.units 20
+#   sbatch --array=1-1000%200 scripts/slurm/queue.sbatch queues/campaign.01.units 20
 #
 # After a partial run, write the unfinished slices to a NEW stem, and only
 # once the old array has finished: an element reads its block when it starts,
 # so rewriting a file that pending elements will read hands them wrong blocks.
 #   python -m coverchecks.cluster queue --list ... \
-#--out queues/<name>_r1 --per-task 20 --pending
+#       --out queues/<name>_r1 --per-task 20 --pending
 #
 # Set COVERCHECKS_NO_RESUME=1 to recompute combinations already recorded.
 # ---------------------------------------------------------------------------
@@ -65,14 +65,14 @@ PYTHON="${CONDA_PREFIX:?conda activate failed: CONDA_PREFIX unset}/bin/python"
 
 if [[ ! -x "$PYTHON" ]]; then
   echo "FATAL: no interpreter at $PYTHON (on $(hostname))." >&2
-  echo "  Two causes look identical here -- check in this order:" >&2
+  echo "  Two causes look identical here—check in this order:" >&2
   echo "  1. INHERITED ENVIRONMENT. sbatch --export=ALL copies the submitting shell's" >&2
   echo "     CONDA_* vars into the job, so CONDA_PREFIX can point at an env this node" >&2
   echo "     never activated. Verify by running the same check interactively:" >&2
   echo "       salloc -p test -t 0-00:10 -c 1 --mem 4G" >&2
   echo "       source \"\$(conda info --base)/etc/profile.d/conda.sh\" && conda activate coverchecks" >&2
   echo "       ls \"\$CONDA_PREFIX/bin/python\"" >&2
-  echo "     If that works, the env is FINE and the problem is inheritance -- resubmit" >&2
+  echo "     If that works, the env is FINE and the problem is inheritance—resubmit" >&2
   echo "     with --export=NONE, or keep using this absolute-path activation." >&2
   echo "  2. Only if the interactive check ALSO fails, the env is genuinely incomplete:" >&2
   echo "       mamba env remove -y -n coverchecks && mamba create -y -n coverchecks python=3.12" >&2

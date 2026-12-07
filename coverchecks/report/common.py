@@ -63,7 +63,7 @@ def place(float_text: str, placement: tuple[str, str]) -> str:
     r"""Re-set one emitted table float for its class and position in its paper's layout (:data:`CRITERIA_PLACEMENT`).
 
     Arguments:
-        float_text: a ``table`` or ``table*`` as :func:`research_helpers.latex.table` writes it.
+        float_text: a ``table`` or ``table*`` written by :func:`research_helpers.latex.table`.
         placement: a class and one of its positions (:data:`POSITIONS`), such as ``(FULL, TBP)``.
 
     Returns:
@@ -133,7 +133,7 @@ MINUS = '\u2212'
 
 
 def _math(tex: str) -> str:
-    r"""Wrap maths for a cell or a header in ``\(...\)``, which ``table`` sets as text in the table's typeface."""
+    r"""Wrap maths for a cell or a header in ``\(...\)``, set as text in the table's typeface by ``table``."""
     return f'\\({tex}\\)'
 
 
@@ -159,7 +159,7 @@ def _grouped_rows(label: str, rows: list[list[str]]) -> list[list[str]]:
     return [[span, *first], *[['', *row] for row in rest]]
 
 
-# the order in which methods appear in tables
+# the order of methods in tables
 METHOD_ORDER = (
     'OSLOM',
     'SLPA',
@@ -268,7 +268,7 @@ CORPUS_TABLE_NAMES = {
 }
 
 
-# the names of the planted suites as they appear in the "Suite" column of the table
+# the names of the planted suites in the "Suite" column of the table
 SUITE_NAMES = {
     'lfr-om2': PLANTED_SUITES['LFR planted-overlap'][0],
     'lfr-om3': PLANTED_SUITES['LFR planted-overlap, three memberships'][0],
@@ -279,7 +279,7 @@ SUITE_NAMES = {
 }
 
 
-# `tab:corpora` as each document sets it
+# the layout of `tab:corpora` in each document
 CORPORA_LAYOUT = {
     'criteria': (
         r'>{\raggedright\arraybackslash}Xcrrrccll',
@@ -324,7 +324,7 @@ CORPUS_ORDER = (
 
 
 def _corpora(document: str) -> str:
-    """Describe the datasets a document uses, their structure, and where each is used."""
+    """Describe the datasets used by a document, their structure, and where each is used."""
     roles = CORPUS_ROLES[document]
     unordered = {c.name for c in sources.corpora() if c.name in roles} - set(CORPUS_ORDER)
     if unordered:
@@ -433,7 +433,7 @@ _REPORTING_RULE = {
 
 
 def _cover_shape(document: str) -> str:
-    """Describe what each method configuration returns on the two real correspondence networks."""
+    """Describe the covers returned by each method configuration on the two real correspondence networks."""
     shapes = sources.cover_shapes()
     with_q_ov = document == 'criteria'
     columns = 13 if with_q_ov else 12
@@ -596,7 +596,7 @@ def _accuracy(value: float) -> str:
 
 
 def _png(figure, rect: tuple[float, float, float, float] | None = None) -> bytes:
-    """Render a figure to PNG bytes, uncropped, at exactly the width the print profile sized it for."""
+    """Render a figure to PNG bytes, uncropped, at exactly the width given to it by the print profile."""
     figure.tight_layout(pad=0.4, rect=rect)
     return render(figure, tight=False)
 

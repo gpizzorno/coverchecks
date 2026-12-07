@@ -50,8 +50,8 @@ class OslomWrongPlatformError(RuntimeError):
 def is_undirected(graph: nx.Graph | nx.DiGraph, weight: str | None = None) -> bool:
     """Return whether a graph is undirected for OSLOM's purposes.
 
-    An `nx.Graph` is, and so is an `nx.DiGraph` with at least one arc in which every
-    arc has its reverse, carrying the same weight when `weight` is given.
+    An `nx.Graph` is, and so is an `nx.DiGraph` with at least one arc and every
+    arc matched by its reverse, carrying the same weight when `weight` is given.
     """
     if not graph.is_directed():
         return True
@@ -132,9 +132,9 @@ def oslom(  # noqa: PLR0913
         threshold: OSLOM's significance threshold `-t`, stricter when lower.
         coverage: OSLOM's `-cp`, in (0, 1), higher giving larger clusters.
         runs: `-r`, runs at the first hierarchical level.
-        higher_runs: `-hr`, runs at higher levels. The papers read level 0 alone, so only `runs` acts on what they
-            report. With `-hr` lowered from 50 to ten and all else held fixed, OSLOM returned identical covers at
-            every seed.
+        higher_runs: `-hr`, runs at higher levels. The papers read level 0 alone, so only `runs` acts on their
+            reported results. With `-hr` lowered from 50 to ten and all else held fixed, OSLOM returned identical
+            covers at every seed.
         seed: OSLOM's `-seed`.
         level: The hierarchical level to return, 0 the finest (`tp`) and 1 the next (`tp1`).
         min_community_size: Drop communities below this, which OSLOM does not do itself. A value of 1 keeps
@@ -143,7 +143,7 @@ def oslom(  # noqa: PLR0913
         timeout: Seconds before the subprocess is killed.
 
     Returns:
-        Community ID -> list of node IDs, every node present, since a node no significant module claims comes
+        Community ID -> list of node IDs, every node present, since a node claimed by no significant module comes
         back as a singleton (no `-singlet` is passed).
 
     """

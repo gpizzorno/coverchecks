@@ -80,7 +80,7 @@ def main() -> int:
     paths = _graphs(Path(args.data_dir))
     if not paths:
         print(
-            f'no wlfr_*.json.gz in {args.data_dir} -- build with python scripts/build_lfr.py --weighted --prefix wlfr',
+            f'no wlfr_*.json.gz in {args.data_dir}—build with python scripts/build_lfr.py --weighted --prefix wlfr',
         )
         return 1
 
@@ -109,7 +109,7 @@ def main() -> int:
                     f'~{rate * (len(cells) - done) / 60:.1f} min left',
                     flush=True,
                 )
-            # write as we go
+            # written as each graph finishes
             if done % 100 == 0:
                 Path(args.out).write_text(json.dumps(rows, indent=1))
 

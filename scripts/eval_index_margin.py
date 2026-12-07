@@ -2,7 +2,7 @@
 """Measure OSLOM's margin over the partition baseline under all three accuracy indices.
 
 python scripts/eval_index_margin.py --out runs/index_margin.json
-python scripts/eval_index_margin.py --replicated    # ten realisations, both methods from sweeps
+python scripts/eval_index_margin.py --replicated    # ten realizations, both methods from sweeps
 
 """
 
@@ -20,7 +20,7 @@ from typing import Any
 
 RUNS = Path('runs')
 
-# how far a file's own overlap column may sit from the stem before it counts as a defect
+# the distance a file's own overlap column may sit from the stem before it counts as a defect
 SCALE_TOLERANCE = 1e-6
 
 # below this mixing parameter both methods are still evidence about the graph
@@ -33,7 +33,7 @@ INDICES: tuple[tuple[str, str, str], ...] = (
     ('f1', 'gt_f1_mean', 'gt_f1'),
 )
 
-# the index the setting is selected on
+# the index used to select the setting
 SELECTOR = 'omega'
 
 # ``(label, OSLOM sweep glob, partitioner result file)`` per suite
@@ -42,7 +42,7 @@ SUITES: tuple[tuple[str, str, str], ...] = (
     ('om3', 'oslom_om3_lfr_mu*_on*_om*', 'om3_leiden_baseline.json'),
 )
 
-# the ten-realisation reading
+# the ten-realization reading
 REPLICATED: tuple[tuple[str, tuple[str, ...], tuple[str, ...]], ...] = (
     (
         'om2',
@@ -95,7 +95,7 @@ REPLICATED: tuple[tuple[str, tuple[str, ...], tuple[str, ...]], ...] = (
 # the partitioner's setting field
 BASELINE_SETTINGS = ('resolution',)
 
-# how many nodes each planted graph holds
+# the number of nodes each planted graph holds
 SUITE_NODES = 1000
 
 
@@ -122,8 +122,8 @@ def _check_scale(stem: str, recorded: float, source: str, *, fraction: bool) -> 
 
     Arguments:
         stem: the benchmark stem, which is the arbiter.
-        recorded: the value the file holds.
-        source: what to name in the message.
+        recorded: the value held by the file.
+        source: the label given in the message.
         fraction: whether this source records a fraction rather than a percentage.
 
     Raises:
@@ -142,11 +142,11 @@ def _check_scale(stem: str, recorded: float, source: str, *, fraction: bool) -> 
 
 
 def _detector(glob: str | tuple[str, ...]) -> dict[str, dict[str, float]]:
-    """Score the detector on every graph of one suite, at the setting the selector chooses.
+    """Score the detector on every graph of one suite, at the setting chosen by the selector.
 
     Arguments:
         glob: the suite's run-directory pattern under `runs/`, or several. The partitioner's five-seed sweeps are
-            read here too: their rows are seed means as the detector's are.
+            read here too: their rows are seed means like the detector's.
 
     Returns:
         Stem -> index name -> score, carrying both the matched reading and each index's own best
@@ -282,7 +282,7 @@ def main() -> int:
     """Read the margin under three indices and write the result file."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=None)
-    parser.add_argument('--replicated', action='store_true', help='every realisation, both methods from sweeps')
+    parser.add_argument('--replicated', action='store_true', help='every realization, both methods from sweeps')
     args = parser.parse_args()
     suites = REPLICATED if args.replicated else SUITES
     args.out = args.out or RUNS / ('index_margin_replicated.json' if args.replicated else 'index_margin.json')

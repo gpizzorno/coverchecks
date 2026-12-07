@@ -102,8 +102,8 @@ def seed_agreement_interval(
     pair of *distinct* drawn seeds, and the jackknife leaves out one seed at a time.
 
     Arguments:
-        pairs: ``(i, j, value)`` as returned by :func:`pairwise_agreements`, seeds indexed from 0.
-        n_seeds: How many seeds the pairs were drawn from.
+        pairs: ``(i, j, value)`` returned by :func:`pairwise_agreements`, seeds indexed from 0.
+        n_seeds: The number of seeds the pairs were drawn from.
         level: Coverage of the bootstrap interval.
         resamples: Bootstrap resamples.
         seed: Seed of the bootstrap draw.
@@ -116,7 +116,7 @@ def seed_agreement_interval(
 
     """
     if not pairs:
-        msg = 'no pairs to summarise'
+        msg = 'no pairs to summarize'
         raise ValueError(msg)
     table = np.full((n_seeds, n_seeds), np.nan)
     for i, j, value in pairs:

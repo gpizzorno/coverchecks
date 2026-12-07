@@ -97,7 +97,7 @@ REALDATA_CAMPAIGNS = (
     'realdata-undirected-oslom-threshold',
 )
 
-# loader options a campaign's configs carry (`dataset_options`, read by `coverchecks.datasets.load_dataset`)
+# loader options carried by a campaign's configs (`dataset_options`, read by `coverchecks.datasets.load_dataset`)
 DATASET_OPTIONS: dict[str, dict[str, Any]] = {
     'planted-undirected': {'projection': 'undirected'},
     'realdata-undirected': {'projection': 'undirected'},
@@ -106,7 +106,7 @@ DATASET_OPTIONS: dict[str, dict[str, Any]] = {
     'realdata-subsamples-undirected': {'projection': 'undirected'},
 }
 
-# the campaigns that run on the twenty further wiki-topcats subsamples (:data:`SUBSAMPLE_GRAPHS`) and take no index
+# the campaigns that run on the 20 further wiki-topcats subsamples (:data:`SUBSAMPLE_GRAPHS`) and take no index
 SUBSAMPLE_CAMPAIGNS = ('realdata-subsamples', 'realdata-subsamples-undirected')
 
 # the real transfer corpora, as index rows
@@ -137,7 +137,7 @@ WEIGHT_ARMS: list[dict[str, Any]] = [
     {'weights': 'constant'},
     *({'weights': 'permuted', 'weights_seed': seed} for seed in range(1, 6)),
 ]
-# the views each weighted campaign crosses its detectors with
+# the views crossed with the detectors in each weighted campaign
 CAMPAIGN_WEIGHT_ARMS: dict[str, list[dict[str, Any]]] = {
     'weighted-battery': WEIGHT_ARMS,
     'weight-map': WEIGHT_ARMS[:2],
@@ -163,7 +163,7 @@ CD_DAWN_GRID = {'rho0': [0.2, 0.3, 0.4], 'theta0': [0.3, 0.4, 0.5]}
 # nodes at which the resolution grids above were designed
 GRID_NODES = 1_000
 
-# each method's grid continued past the edge the matched protocol selects on the 1,000-node suites
+# each method's grid continued past the edge selected by the matched protocol on the 1,000-node suites
 LEIDEN_EXTENSION = {'resolution': [2.5, 3.0, 4.0, 6.0, 8.0]}
 EGO_EXTENSION = {**EGO_GRID, 'resolution': [2.0, 2.5, 3.0, 4.0, 6.0]}
 SLPA_EXTENSION = {
@@ -255,7 +255,7 @@ CODA_ARMS: list[dict[str, Any]] = [
     *({'k_rule': 'relative', 'divisor': divisor, 'k': 0} for divisor in CODA_DIVISORS),
     {'k_rule': 'fixed', 'divisor': 0.0, 'k': 100},
 ]
-# the authors' held-out selection of K over the stock driver's list (5-100), run as the stock driver runs it
+# the authors' held-out selection of K over the stock driver's list (5-100), run like the stock driver
 CODA_SELECTION_ARMS: list[dict[str, Any]] = [{'k_rule': 'heldout', 'divisor': 0.0, 'k': 0}]
 FAMILY_SWEEPS: list[tuple[str, str, dict[str, list[Any]]]] = [
     ('cpmd', 'cpmd', {'k_arm': CPMD_ARMS}),
@@ -425,7 +425,7 @@ def _scaled_extension(
     extension: dict[str, list[Any]],
     scale: float,
 ) -> dict[str, list[Any]]:
-    """Return the resolutions a large graph's pooled grid still lacks: the 1,000-node extension and the gap, both scaled."""
+    """Return the resolutions missing from a large graph's pooled grid: the 1,000-node extension and the gap, scaled."""
     if scale == 1:
         msg = 'at 1,000 nodes the grids are extended by campaign planted-extended'
         raise ValueError(msg)
@@ -499,11 +499,11 @@ DETERMINISTIC = frozenset({'cpmd', 'link_communities'})
 
 
 def _n_seeds(campaign: str, method: str) -> int:
-    """Return the seeds a campaign runs a detector at: one for a deterministic detector, the campaign's otherwise."""
+    """Return a campaign's seeds for a detector: one for a deterministic detector, the campaign's otherwise."""
     return 1 if method in DETERMINISTIC else SEEDS[campaign]
 
 
-# real-data campaigns add 20/50 to the two depths the planted campaigns use
+# real-data campaigns add 20/50 to the two depths used by the planted campaigns
 REALDATA_DEPTH_ARMS: list[dict[str, int]] = [*DEPTH_ARMS, {'runs': 20, 'higher_runs': 50}]
 
 # `realdata-subsamples` sweeps
@@ -564,7 +564,7 @@ def _sweeps(  # noqa: C901, PLR0911, PLR0912, PLR0915
     oslom_grid: str = 'paper',
     n_nodes: int = GRID_NODES,
 ) -> list[tuple[str, str, dict[str, list[Any]]]]:
-    """Return (name, method, grid) for every detector configuration a campaign runs on one graph."""
+    """Return (name, method, grid) for every detector configuration run by a campaign on one graph."""
     weights = {'weight_arm': CAMPAIGN_WEIGHT_ARMS.get(campaign, WEIGHT_ARMS)} if weighted else {}
     oslom = (
         ('oslomdef', 'oslom', {**OSLOM_DEFAULT_GRID, 'werw_arm': [{'werw': 'none'}]})
@@ -667,7 +667,7 @@ def _sweeps(  # noqa: C901, PLR0911, PLR0912, PLR0915
         return [(name, 'oslom', {**grid, 'werw_arm': [{'werw': 'none'}]}) for name, grid in OSLOM_TOPS]
     if campaign == 'planted-scaled-edges':
         if n_nodes != 10 * GRID_NODES:
-            msg = 'planted-scaled-edges continues the 10,000-node suite only; its grids are not the 1,000-node ones'
+            msg = 'planted-scaled-edges continues the 10,000-node suite only. Its grids are not the 1,000-node ones'
             raise ValueError(msg)
         return [
             (
@@ -692,7 +692,7 @@ def _sweeps(  # noqa: C901, PLR0911, PLR0912, PLR0915
         return [('coda', 'coda', {'k_arm': CODA_ARMS})]
     if campaign == 'planted-undirected':
         if n_nodes != GRID_NODES:
-            msg = 'planted-undirected runs the 1,000-node grids; it has no larger-graph design'
+            msg = 'planted-undirected runs the 1,000-node grids. It has no larger-graph design'
             raise ValueError(msg)
         return UNDIRECTED_SWEEPS
     if campaign == 'realdata-undirected':
@@ -749,7 +749,7 @@ def _sweeps(  # noqa: C901, PLR0911, PLR0912, PLR0915
         ]
     if campaign == 'planted-unit-weights':
         if weighted:
-            msg = 'planted-unit-weights runs on the unweighted two-membership suite, as the transfer study did'
+            msg = 'planted-unit-weights runs on the unweighted two-membership suite, like the transfer study'
             raise ValueError(msg)
         return [('oslom', 'oslom', {**OSLOM_GRID, 'weight_arm': UNIT_WEIGHT_ARMS})]
     if campaign in ('planted-infomap-nodes', 'realdata-infomap-nodes'):
@@ -758,7 +758,7 @@ def _sweeps(  # noqa: C901, PLR0911, PLR0912, PLR0915
         return [('dcsbm', 'dcsbm', DCSBM_GRID)]
     if campaign == 'planted-sparse':
         if n_nodes != GRID_NODES:
-            msg = 'planted-sparse runs the 1,000-node grids; it has no larger-graph design'
+            msg = 'planted-sparse runs the 1,000-node grids. It has no larger-graph design'
             raise ValueError(msg)
         return SPARSE_SWEEPS
     if campaign == 'realdata-subsamples':
@@ -801,7 +801,7 @@ def _sweeps(  # noqa: C901, PLR0911, PLR0912, PLR0915
             ),
             ('oslomd3', 'oslom', {**OSLOM_GRID, 'depth_arm': [DEPTH_ARMS[0]], 'werw_arm': [{'werw': 'none'}]}),
         ]
-    msg = f'unknown campaign {campaign!r}; choose from {sorted(PREFIXES)}'
+    msg = f'unknown campaign {campaign!r}. Choose from {sorted(PREFIXES)}'
     raise ValueError(msg)
 
 
@@ -829,7 +829,7 @@ def build(
     for row in index_rows:
         stem, weighted = row['stem'], bool(row.get('weighted'))
         if campaign in CAMPAIGN_WEIGHT_ARMS and not weighted:
-            msg = f'{stem} is not weighted; the {campaign} campaign needs a weighted suite index'
+            msg = f'{stem} is not weighted. The {campaign} campaign needs a weighted suite index'
             raise ValueError(msg)
         for name, method, grid in _sweeps(
             campaign,
@@ -862,7 +862,7 @@ def write_plans(written: list[tuple[Path, str]], out_dir: Path) -> Path:
     """Write `PLAN.tsv` (for `coverchecks.cluster plan-list`) and `PLAN.sh` (one `plan` per sweep).
 
     Returns:
-        The `PLAN.sh` path; `PLAN.tsv` is beside it.
+        The `PLAN.sh` path. `PLAN.tsv` is beside it.
 
     """
     plan = out_dir / 'PLAN.sh'
@@ -879,7 +879,7 @@ def _find_index(data_dir: Path, index: str) -> Path:
     found = [data_dir / d / index for d in (LFR_DIR, LFR_LARGE_DIR, SBM_DIR) if (data_dir / d / index).exists()]
     if len(found) != 1:
         msg = (
-            f'{index} found in {len(found)} suite directories; it must name exactly one '
+            f'{index} found in {len(found)} suite directories. It must name exactly one '
             f'({", ".join(str(f) for f in found) or "none"})'
         )
         raise FileNotFoundError(msg)
@@ -894,8 +894,8 @@ def main() -> int:
         '--index',
         nargs='+',
         default=None,
-        help='suite index file(s), e.g. windex.json or r01_index.json; not taken by the '
-        'realdata-* campaigns, whose graphs are fixed',
+        help='suite index file(s), e.g. windex.json or r01_index.json. Not taken by the '
+        'realdata-* campaigns, which have fixed graphs',
     )
     parser.add_argument('--data-dir', type=Path, default=Path('data'))
     parser.add_argument('--out-dir', type=Path, default=None)
@@ -913,7 +913,7 @@ def main() -> int:
     written: list[tuple[Path, str]] = []
     if args.campaign in REALDATA_CAMPAIGNS or args.campaign in SUBSAMPLE_CAMPAIGNS:
         if args.index:
-            parser.error(f'{args.campaign} runs on the fixed real graphs; drop --index')
+            parser.error(f'{args.campaign} runs on the fixed real graphs. Drop --index')
         graphs = SUBSAMPLE_GRAPHS if args.campaign in SUBSAMPLE_CAMPAIGNS else REALDATA_GRAPHS
         written = build(args.campaign, graphs, out_dir)
     elif not args.index:

@@ -389,7 +389,7 @@ from coverchecks.report.sources.werw import (
     werw_replication,
 )
 
-# the modules and the names re-exported here
+# the modules and the names re-exported in this module
 __all__ = [
     'ACCURACY_INDICES',
     'BASELINE',
@@ -739,7 +739,7 @@ def _setting(name: str) -> property:
 
 
 class _Sources(types.ModuleType):
-    """The package's module class, in which each setting is a property on its value in :mod:`.core`."""
+    """The package's module class, with each setting a property on its value in :mod:`.core`."""
 
     RUNS = _setting('RUNS')
     DATA = _setting('DATA')

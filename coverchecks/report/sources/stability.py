@@ -34,14 +34,14 @@ for _flag, _files in (('replicated', STABILITY_SUITES), ('realdata', REALDATA_CO
 
 
 def selected_points(suite: str = 'lfr-om2', method: str = BASELINE) -> list[SettingPoint]:
-    """Return a method's point on each graph at the setting the matched protocol selects.
+    """Return a method's point on each graph at the setting selected by the matched protocol.
 
     Where settings tie on Omega, the point is the first tied setting's, so its community count can differ from
     :attr:`Score.k_selected`, which averages over all of them.
 
     Arguments:
         suite: a family in both :data:`COMPARISON_SUITES` and :data:`STABILITY_SUITES`.
-        method: the method whose selected covers are wanted.
+        method: the method to read the selected covers of.
 
     Returns:
         One point per graph, in the order of the comparison.
@@ -58,8 +58,8 @@ def selected_points(suite: str = 'lfr-om2', method: str = BASELINE) -> list[Sett
         point = points.get((score.stem, score.selected_setting))
         if point is None:
             msg = (
-                f'{suite}: no stability point for {method} on {score.stem} at {dict(score.selected_setting)}; '
-                f'rerun {PRODUCERS[STABILITY_SUITES[suite]]}'
+                f'{suite}: no stability point for {method} on {score.stem} at {dict(score.selected_setting)}. '
+                f'Rerun {PRODUCERS[STABILITY_SUITES[suite]]}'
             )
             raise MissingResultError(msg)
         selected.append(point)
@@ -138,12 +138,12 @@ def setting_correlations(method: str, suite: str = 'lfr-om2', *, control_only: b
 
 @dataclass(frozen=True)
 class CorrelationSummary:
-    """A summary of whether stability and Q_ov rank a method's settings as accuracy does, over one mixing range."""
+    """A summary of whether stability and Q_ov rank a method's settings like accuracy, over one mixing range."""
 
     method: str
     suite: str
     stratum: str
-    # graphs on which stability and accuracy can both be ranked
+    # graphs with stability and accuracy both rankable
     graphs: int
     rho_stability: float
     stability_negative: int
@@ -186,7 +186,7 @@ def correlation_summary(
 
 @dataclass(frozen=True)
 class MethodChoice:
-    """The method that stability and Q_ov would each choose of two on a graph, and the more accurate of the two."""
+    """The method of two on a graph chosen by each of stability and Q_ov, and the more accurate of the two."""
 
     stem: str
     mu: float
@@ -228,7 +228,7 @@ def _reduced(points: list[SettingPoint], reduction: str) -> tuple[float, float, 
     elif reduction == 'median':
         target = accuracies[len(accuracies) // 2]
     else:
-        msg = f'unknown reduction {reduction!r}; choose from {", ".join(REDUCTIONS)}'
+        msg = f'unknown reduction {reduction!r}. Choose from {", ".join(REDUCTIONS)}'
         raise ValueError(msg)
     chosen = [p for p in points if p.accuracy == target]
     return target, fmean(p.stability for p in chosen), fmean(p.q_ov for p in chosen)
@@ -237,7 +237,7 @@ def _reduced(points: list[SettingPoint], reduction: str) -> tuple[float, float, 
 def method_choices(
     first: str = 'OSLOM', second: str = 'SLPA', suite: str = 'lfr-om2', reduction: str = 'best'
 ) -> list[MethodChoice]:
-    """Pair two methods graph by graph and record what each reference-free quantity would choose.
+    """Pair two methods graph by graph and record the choice of each reference-free quantity.
 
     Arguments:
         first: one sweep method.
@@ -246,7 +246,7 @@ def method_choices(
         reduction: one of :data:`REDUCTIONS`.
 
     Returns:
-        One choice per graph both methods were run on, by mixing parameter then planted overlap.
+        One choice per graph processed by both methods, by mixing parameter then planted overlap.
 
     """
     points = setting_points(suite)

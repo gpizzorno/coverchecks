@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure what pairing gains a comparison of two configurations, on the wiki-topcats subsamples.
+"""Measure the gain from pairing in a comparison of two configurations, on the wiki-topcats subsamples.
 
 python scripts/eval_pairing.py --out runs/pairing_gain.json
 
@@ -25,7 +25,7 @@ KEYS = ['threshold', 'max_iterations', 'min_community_size', 'max_community_size
 # largest tolerable disagreement between the paired and unpaired point estimates
 POINT_ESTIMATE_TOLERANCE = 1e-9
 
-# metrics the resolved settings are checked against
+# metrics used to check the resolved settings
 REPLICATION_METRICS = ('dq_modularity_mean', 'lq_modularity_mean', 'omega_mean', 'gt_omega_mean', 'gt_onmi_mean')
 FAMILY_ALPHA = 0.05
 
@@ -133,7 +133,7 @@ def main() -> int:
         'unpaired_ci_median': median(r['unpaired_ci'] for r in rows),
         'resolved_paired': sum(abs(r['delta']) > r['paired_ci'] for r in rows),
         'resolved_unpaired': sum(abs(r['delta']) > r['unpaired_ci'] for r in rows),
-        # how many resolved settings a multiple-comparison correction keeps, how many a family of this size
+        # the number of resolved settings a multiple-comparison correction keeps, the number a family of this size
         # produces by chance, and whether they replicate
         'expected_by_chance': FAMILY_ALPHA * len(rows),
         'min_p': min(r['p'] for r in rows),

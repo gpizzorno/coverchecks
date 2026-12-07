@@ -4,17 +4,17 @@
     python scripts/eval_qlr_oracle.py            # runs/qlr_oracle.json
 
 This script implements LinkRank modularity from the published equations alone--eqs (7)-(9) and (14) of
-Kim, Son and Jeong (2010), dense matrices, block sums over explicit Google matrices, no code shared with
+Kim, Son, and Jeong (2010), dense matrices, block sums over explicit Google matrices, no code shared with
 ``coverchecks.metrics``--and compares ``linkrank_modularity`` against it under both dangling conventions:
 
 - published (eq 8): a dangling row of the Google matrix is a full teleport, ``1/N``
   (``alpha * a_i + 1 - alpha`` over ``N`` with the walk term zero), so G stays row-stochastic;
-- implementation: the dangling row keeps only ``(1 - alpha)/N`` -- the convention
-  ``linkrank_modularity`` deliberately preserves (see its docstring), under which a
+- implementation: the dangling row keeps only ``(1 - alpha)/N``—the convention
+  deliberately preserved by ``linkrank_modularity`` (see its docstring), under which a
   one-community partition scores ``-alpha * P_dangling`` instead of 0.
 
 In both cases the PageRank vector is the published one (the stationary vector of the published G,
-which is also what ``networkx.pagerank`` computes), so the two conventions differ only through the
+which is also the vector computed by ``networkx.pagerank``), so the two conventions differ only through the
 G inside the sum.
 
 """
@@ -41,7 +41,7 @@ GRANULARITY = Path('data/dblp-granularity-x10d')
 # the resolution-limit run
 RINGS = Path('runs/resolution_limit.json')
 ALPHA = 0.85
-# the nine partition graphs of the LFR suite (overlap_pct 0.0 in `index.json`).
+# the nine partition graphs of the LFR suite (overlap_pct 0.0 in `index.json`)
 PARTITION_STEMS = tuple(f'lfr_mu{mu}_on0_om2' for mu in (10, 20, 30, 40, 50, 60, 70, 75, 80))
 # inter-ring weights for the §V model-network check, spanning both sides of the w = 1.9 and w = 4.3 transitions
 RING_WEIGHTS = (0.5, 1.0, 2.0, 4.0, 8.0)
@@ -185,7 +185,7 @@ def constructed_checks() -> dict[str, Any]:
 def ring_network(m: int, n: int, w: float) -> nx.DiGraph:
     """Build Kim et al.'s §V / Fig. 3 network: n small directed rings of m nodes on a big ring, inter-ring weight w.
 
-    Node (k, i) is position i of ring k; the entrance (k, 0) receives the weight-w link from the
+    Node (k, i) is position i of ring k. The entrance (k, 0) receives the weight-w link from the
     upstream ring's exit (k - 1, m/2), placed at the opposite side of its ring.
     """
     graph = nx.DiGraph()
@@ -238,7 +238,7 @@ def ring_checks(m: int = 8, n: int = 8) -> dict[str, Any]:
         # the identity over the whole family is a stronger anchor than any single rotation, so all m - 1
         # are required
         if len(matches) != m - 1:
-            msg = f'w={w}: only rotations {matches} reproduce eq (22); all {m - 1} were measured to'
+            msg = f'w={w}: only rotations {matches} reproduce eq (22). All {m - 1} were measured to'
             raise AssertionError(msg)
     if matched_offsets != set(range(1, m)):
         msg = f'eq (22) should hold for every rotation at every w, found {sorted(matched_offsets)}'
@@ -288,7 +288,7 @@ def lfr_checks() -> list[dict[str, Any]]:
             # 2e-4, not machine precision: networkx's power iteration stops at a summed residual
             # below n * 1e-6, which leaves per-node errors near 1e-5 at n = 1,000 and a Q_lr wobble of a few 1e-5
             # the same pi serves every cover scored on a graph, so no within-graph ordering can flip
-            # the machine-precision comparison is `algebra_error` above.
+            # the machine-precision comparison is `algebra_error` above
             if row[name]['oracle_delta'] > 2e-4:  # noqa: PLR2004
                 msg = f'{stem} {name}: linkrank_modularity disagrees with the dense oracle'
                 raise AssertionError(msg)
@@ -328,7 +328,7 @@ def granularity_census() -> list[dict[str, Any]]:
 
 
 def ring_census() -> list[dict[str, Any]]:
-    """Count dangling nodes in every ring of cliques the resolution-limit run scored."""
+    """Count dangling nodes in every ring of cliques scored by the resolution-limit run."""
     rows = []
     for record in sorted(json.loads(RINGS.read_text()), key=lambda r: r['n_cliques']):
         graph, _ = ring_of_cliques(record['n_cliques'], record['clique_size'])
@@ -354,12 +354,12 @@ def main() -> int:
     args = parser.parse_args()
 
     constructed = constructed_checks()
-    print('constructed: closed form agrees; one-community identity holds under both conventions')
+    print('constructed: closed form agrees. One-community identity holds under both conventions')
     ring = ring_checks()
-    print('ring m=n=8: eq (21) reproduced at every w; eq (22) by every rotation of the window')
+    print('ring m=n=8: eq (21) reproduced at every w. Eq (22) by every rotation of the window')
     lfr = lfr_checks()
     worst = max(row[name]['oracle_delta'] for row in lfr for name in ('planted', 'singletons', 'one_community'))
-    print(f'lfr partitions: 0 dangling nodes; max |closed form - oracle| = {worst:.2e}')
+    print(f'lfr partitions: 0 dangling nodes. Max |closed form - oracle| = {worst:.2e}')
     dblp = dblp_census()
     print('dblp subsamples: 0 dangling nodes in all 10')
     granularity = granularity_census()

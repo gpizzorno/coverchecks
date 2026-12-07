@@ -2,7 +2,7 @@
 """Split Omega into its two terms on the method comparison's covers, and measure the planted covers' statistics.
 
 python scripts/eval_omega_terms.py --workers 8          # runs/omega_terms.json
-python scripts/eval_omega_terms.py --workers 8 --replicated   # ten realisations
+python scripts/eval_omega_terms.py --workers 8 --replicated   # ten realizations
 
 """
 
@@ -122,13 +122,13 @@ def measure(task: tuple[str, str, str, str, str]) -> dict[str, Any]:
 
 
 def _selected_seeds(run_dirs: tuple[Path, ...], nodes: list[Any]) -> tuple[list[dict[Any, list[Any]]], float]:
-    """Every seed's cover at the setting the matched protocol selects over all the graph's sweeps, and its score."""
+    """Every seed's cover at the setting selected by the matched protocol over all the graph's sweeps, and its score."""
     best, run_dir = _compare_methods().selected_row(run_dirs)
     return load_sweep_covers(cover_file(run_dir, best['combination_id']), nodes), float(best['gt_omega_mean'])
 
 
 def measure_replicated(task: tuple[tuple[Path, ...], tuple[Path, ...], str]) -> dict[str, Any]:
-    """Measure one graph as :func:`measure` does, with the partitioner's five seeds from its sweeps (`pext_` too)."""
+    """Measure one graph like :func:`measure`, with the partitioner's five seeds from its sweeps (`pext_` too)."""
     run_dir, leiden_dir, data_dir = task
     manifest = json.loads((run_dir[0] / 'manifest.json').read_text())
     graph = load_dataset(manifest['dataset'], data_dir, {})
@@ -153,7 +153,7 @@ def main() -> int:
     parser.add_argument('--data-dir', default='data')
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--out', type=Path, default=None)
-    parser.add_argument('--replicated', action='store_true', help='every realisation, the partitioner at five seeds')
+    parser.add_argument('--replicated', action='store_true', help='every realization, the partitioner at five seeds')
     args = parser.parse_args()
     args.out = args.out or Path('runs') / ('omega_terms_replicated.json' if args.replicated else 'omega_terms.json')
     payload: dict[str, Any] = {'suites': {}}

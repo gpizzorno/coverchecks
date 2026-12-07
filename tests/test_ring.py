@@ -64,5 +64,5 @@ def test_an_odd_ring_is_refused() -> None:
 
 
 def test_a_ring_needs_three_cliques() -> None:
-    with pytest.raises(ValueError, match='at least 3'):
+    with pytest.raises(ValueError, match='at least three'):
         ring_of_cliques(2)

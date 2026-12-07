@@ -19,7 +19,7 @@ from typing import Any
 
 from coverchecks.methods.cpmd import MIN_K
 
-# a setting's identity: its parameter values, normalised so a flat file and a sweep's CSV agree
+# a setting's identity: its parameter values, normalized so a flat file and a sweep's CSV agree
 SettingKey = tuple[tuple[str, Any], ...]
 
 #: the fields that identify a *setting* as opposed to a repeat, per method
@@ -82,7 +82,7 @@ SECOND_BASELINE_SWEEPS = {'Infomap': 'pinfn_infomap', 'DC-SBM': 'pdcs_dcsbm'}
 
 
 def _families(stems: str, replicate: str) -> dict[str, list[str]]:
-    """Return the sweeps every suite pools under one prefix: the two families, CoDA and the two controls."""
+    """Return the sweeps pooled by every suite under one prefix: the two families, CoDA, and the two controls."""
     return {
         method: [f'{prefix}_{stems}', f'{prefix}_{replicate}']
         for method, prefix in {**FAMILY_SWEEPS, **SECOND_BASELINE_SWEEPS}.items()
@@ -90,12 +90,12 @@ def _families(stems: str, replicate: str) -> dict[str, list[str]]:
 
 
 def _extension(method: str, stems: str, replicate: str) -> list[str]:
-    """Return the sweeps that continue one method's grid, for realisation 0 and the replicates."""
+    """Return the sweeps that continue one method's grid, for realization 0 and the replicates."""
     return [f'{name}_{pattern}' for name in EXTENDED.get(method, ()) for pattern in (stems, replicate)]
 
 
 def _replicated(stems: str, description: str, out: str, *, extended: bool = False) -> dict[str, Any]:
-    """Return a suite pooling realisation 0 with every replicate `r01`..`r99`."""
+    """Return a suite pooling realization 0 with every replicate `r01`..`r99`."""
     replicate = f'r[0-9][0-9]_{stems}'
     baselines = {'Leiden': 'leiden', 'ego-splitting': 'egosplit', 'CD-DAWN': 'cddawn'}
     sweep = {
@@ -150,11 +150,11 @@ def _campaign(  # noqa: PLR0913
     extended: bool = False,
     continued: bool = False,
 ) -> dict[str, Any]:
-    """Return a family built only by one campaign, every realisation in its `pall_*` sweeps.
+    """Return a family built only by one campaign, every realization in its `pall_*` sweeps.
 
     Arguments:
-        stems: the glob every realisation-0 stem of the family matches.
-        description: what the family is, for the output file.
+        stems: the glob matched by every realization-0 stem of the family.
+        description: the text describing the family, for the output file.
         out: the file written under `runs/`.
         oslom: OSLOM's sweeps (prefix and name).
         scaled: pool Leiden's and ego-splitting's resolution grids scaled by n / 1,000 (`pscl_`), and their
@@ -209,8 +209,8 @@ SUITES.update(
             'method_comparison_om5_replicated.json',
             extended=True,
         ),
-        # the two-membership family at 10,000 nodes (five realisations, the full grid) and at 50,000 (three
-        # realisations, mu <= 0.6)
+        # the two-membership family at 10,000 nodes (five realizations, the full grid) and at 50,000 (three
+        # realizations, mu <= 0.6)
         'lfr10k-replicated': _campaign(
             'lfr10k_lfr_mu*_on*_om2',
             'directed LFR at 10,000 nodes, two memberships',
@@ -243,7 +243,7 @@ UNDIRECTED_SLUGS = {
 
 
 def _undirected(stems: str, description: str, out: str) -> dict[str, Any]:
-    """Return the undirected projection of one planted suite, realisation 0 and the replicates under one prefix."""
+    """Return the undirected projection of one planted suite, realization 0 and the replicates under one prefix."""
     replicate = f'r[0-9][0-9]_{stems}'
     return {
         'out': out,
@@ -271,7 +271,7 @@ SPARSE_SLUGS = {**UNDIRECTED_SLUGS, 'Infomap': 'infomap', 'DC-SBM': 'dcsbm'}
 
 
 def _sparse(stems: str, description: str, out: str) -> dict[str, Any]:
-    """Return the sparse suite, realisation 0 and the replicates under one prefix."""
+    """Return the sparse suite, realization 0 and the replicates under one prefix."""
     replicate = f'r[0-9][0-9]_{stems}'
     return {
         'out': out,
@@ -326,7 +326,7 @@ SUITES.update(
     },
 )
 
-#: the column each sweep records the planted overlap in
+#: the column holding the planted overlap in each sweep
 OVERLAP_FIELD = 'gt_overlap_pct'
 
 
@@ -347,7 +347,7 @@ DEFAULT_SETTINGS: dict[str, dict[str, Any]] = {
     'Infomap': {'markov_time': 1.0, 'num_trials': 1},
 }
 
-# methods whose default is chosen on each graph by the method's own criterion, not fixed
+# methods with a default chosen on each graph by the method's own criterion, not fixed
 DEFAULT_BY_CRITERION: dict[str, str] = {'DC-SBM': 'dcsbm_dl_mean'}
 
 # the reductions written beside each other (`oracle` is the matched protocol)
@@ -364,7 +364,7 @@ PROTOCOLS = {
 
 
 def _norm(value: Any) -> Any:
-    """Normalise a parameter value so a JSON number and its CSV rendering compare equal."""
+    """Normalize a parameter value so a JSON number and its CSV rendering compare equal."""
     if isinstance(value, bool) or value is None:
         return value
     if isinstance(value, (int, float)):
@@ -396,13 +396,13 @@ def _setting_names(grid: dict[str, list[Any]]) -> list[str]:
 
 
 def _realisation(stem: str) -> int:
-    """Return the replicate a stem belongs to: `r03_lfr_...` is 3, an original stem is 0."""
+    """Return the replicate of a stem: `r03_lfr_...` is 3, an original stem is 0."""
     match = re.match(r'r(\d+)_', stem)
     return int(match.group(1)) if match else 0
 
 
 def _parameter_set(stem: str) -> str:
-    """Return the stem without its replicate prefix: every realisation of one design point shares it."""
+    """Return the stem without its replicate prefix: every realization of one design point shares it."""
     return re.sub(r'^r\d+_', '', stem)
 
 
@@ -421,7 +421,7 @@ def by_graph(runs: Path, globs: str | list[str]) -> dict[str, tuple[Path, ...]]:
 
 
 def selected_row(run_dirs: tuple[Path, ...] | Path, field: str = 'gt_omega_mean') -> tuple[dict[str, str], Path]:
-    """Return the setting the matched protocol selects across one graph's sweeps, and the sweep holding its covers."""
+    """Return the matched protocol's selected setting across one graph's sweeps, and the sweep holding its covers."""
     dirs = (run_dirs,) if isinstance(run_dirs, Path) else run_dirs
     rows = [
         (row, run_dir)
@@ -449,7 +449,7 @@ def _matched(rows: list[dict[str, Any]], setting_keys: tuple[str, ...]) -> float
     return max(sum(scores) / len(scores) for scores in by_setting.values())
 
 
-# the other two accuracy indices, recorded at the setting Omega selects and at their own best
+# the other two accuracy indices, recorded at the setting selected by Omega and at their own best
 OTHER_INDICES = ('onmi', 'f1')
 
 
@@ -457,7 +457,7 @@ def _other_indices(by_setting: dict[Any, dict[str, float]]) -> dict[str, float]:
     """Return NMI_max and F1 at the Omega-selected setting, and each at its own best.
 
     Arguments:
-        by_setting: setting -> seed means of `omega`, `onmi` and `f1`.
+        by_setting: setting -> seed means of `omega`, `onmi`, and `f1`.
 
     Returns:
         `gt_<index>_at_omega` and `gt_<index>` for each index of :data:`OTHER_INDICES`. Where
@@ -474,7 +474,7 @@ def _other_indices(by_setting: dict[Any, dict[str, float]]) -> dict[str, float]:
 
 
 def _selected(by_setting: dict[SettingKey, tuple[float, float]]) -> dict[str, Any]:
-    """Return the setting the matched protocol selects and the communities it returns.
+    """Return the setting selected by the matched protocol and the communities it returns.
 
     Arguments:
         by_setting: setting -> (seed-mean Omega, seed-mean community count).
@@ -503,13 +503,13 @@ def _lottery(rows: list[dict[str, Any]], field: str = 'gt_omega') -> float:
 
 
 def _read_flat(runs: Path, flat: dict[str, str]) -> list[dict[str, Any]]:
-    """Score the methods whose results are single JSON files."""
+    """Score the methods with their results in single JSON files."""
     out = []
     for name, method in flat.items():
         setting_keys = SETTING_KEYS[method]
         path = runs / name
         if not path.exists():
-            print(f'  ⚠️  {path} missing, skipping {method}')
+            print(f'  warning: {path} missing, skipping {method}')
             continue
         records = json.loads(path.read_text())
         by_graph: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -549,9 +549,9 @@ def _read_flat(runs: Path, flat: dict[str, str]) -> list[dict[str, Any]]:
 def _control_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     """Drop the WERW pre-weighting arms, keeping the control.
 
-    The WERW arms are a different configuration of the same method. Maximising over them would let a
-    method tested in more configurations win on that alone, the same error the seed protocol guards
-    against, one level up.
+    The WERW arms are a different configuration of the same method. Maximizing over them would let a
+    method tested in more configurations win on that alone, the same error guarded against by the seed protocol,
+    one level up.
     """
     if not rows or 'werw_arm' not in rows[0]:
         return rows
@@ -584,7 +584,7 @@ def _complete(rows: list[dict[str, str]], run_dir: Path, exact: dict[tuple[str, 
 
 
 def _read_sweeps(runs: Path, sweep: dict[str, str]) -> list[dict[str, Any]]:
-    """Score the methods whose results are per-graph sweep directories."""
+    """Score the methods with their results in per-graph sweep directories."""
     out = []
     exact = _exact_accuracy(runs)
     for method, glob in sweep.items():
@@ -612,10 +612,10 @@ def _read_sweeps(runs: Path, sweep: dict[str, str]) -> list[dict[str, Any]]:
                     raise ValueError(msg)
                 rows = earlier + rows
             by_stem[stem] = (rows, names)
-        # a pooled grid that returned in part would maximise over more settings on some graphs than on others
+        # a pooled grid that returned in part would maximize over more settings on some graphs than on others
         counts = collections.Counter(len(rows) for rows, _ in by_stem.values())
         if len(counts) > 1:
-            msg = f'{method}: graphs scored over different numbers of settings ({dict(counts)}); a sweep is incomplete'
+            msg = f'{method}: graphs scored over different numbers of settings ({dict(counts)}). A sweep is incomplete'
             raise ValueError(msg)
         for stem, (rows, names) in by_stem.items():
             out.append(
@@ -671,20 +671,20 @@ def _default_key(method: str, keys: set[SettingKey]) -> SettingKey | None:
 
 
 def _best_on(graphs: list[dict[str, Any]], candidates: list[SettingKey]) -> SettingKey | None:
-    """Return the setting with the highest mean score over `graphs`; ties go to the first sorted."""
+    """Return the setting with the highest mean score over `graphs`. Ties go to the first sorted."""
     if not graphs:
         return None
     return max(candidates, key=lambda key: sum(g['_by_setting'][key] for g in graphs) / len(graphs))
 
 
 def add_protocols(rows: list[dict[str, Any]]) -> list[str]:
-    """Add the held-out, default and median-setting reductions beside the oracle.
+    """Add the held-out, default, and median-setting reductions beside the oracle.
 
     Arguments:
-        rows: one per method and graph, as the readers produce them.
+        rows: one per method and graph, produced by the readers.
 
     Returns:
-        Warnings: methods whose default setting is not in their grid.
+        Warnings: methods with a default setting missing from their grid.
 
     """
     warnings: list[str] = []
@@ -705,7 +705,7 @@ def add_protocols(rows: list[dict[str, Any]]) -> list[str]:
             graph['gt_omega_heldout_graph'] = scores[chosen] if chosen is not None else None
             graph['gt_omega_heldout_mu'] = scores[chosen_mu] if chosen_mu is not None else None
             if method in DEFAULT_BY_CRITERION:
-                # per graph, the setting the method's own criterion prefers (smallest)
+                # per graph, the setting preferred by the method's own criterion (smallest)
                 default = min(common, key=lambda key, graph=graph: graph['_criterion'][key])
             graph['gt_omega_default'] = scores[default] if default is not None else None
             graph['gt_omega_median_setting'] = statistics.median(scores.values())
@@ -713,7 +713,7 @@ def add_protocols(rows: list[dict[str, Any]]) -> list[str]:
             graph['heldout_mu_setting'] = dict(chosen_mu) if chosen_mu is not None else None
             graph['default_setting'] = dict(default) if default is not None else None
             graph['grid_edges'] = _grid_edges(scores, graph.get('selected_setting') or {})
-            # the readings whose cell is still a sampled estimate (`gt_omega_sampled_seeds`)
+            # the readings with their cell still a sampled estimate (`gt_omega_sampled_seeds`)
             sampled = graph.get('_sampled', set())
             chosen = {
                 'oracle': graph.get('selected_setting'),
@@ -737,7 +737,7 @@ def add_protocols(rows: list[dict[str, Any]]) -> list[str]:
 
 
 def _grid_edges(scores: dict[SettingKey, float], selected: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """Return each parameter at which the selected setting sits at an end of its grid, and what the last step adds."""
+    """Return each parameter with the selected setting at an end of its grid, and the gain of the last step."""
     edges: dict[str, dict[str, Any]] = {}
     rule = selected.get('k_rule', 'fixed')
     if rule not in ('fixed', 'relative'):
@@ -777,7 +777,7 @@ def _seeded_sweeps(sweep: dict[str, str]) -> dict[str, str]:
 
 
 def _planted_k(runs: Path, sweep: dict[str, str]) -> dict[str, float]:
-    """Read each graph's planted community count from whichever sweep recorded it.
+    """Read each graph's planted community count from any sweep that recorded it.
 
     Arguments:
         runs: the results directory.
@@ -816,15 +816,15 @@ def main() -> int:
         '--suite',
         choices=sorted(SUITES),
         default='lfr-om2',
-        help='which planted family to score; each writes its own file',
+        help='the planted family to score. Each writes its own file',
     )
     parser.add_argument('--out', type=Path, default=None, help="default: the suite's own output file under --runs-dir")
     parser.add_argument(
         '--baselines',
         choices=('flat', 'seeded'),
         default='flat',
-        help='flat: Leiden, ego-splitting and CD-DAWN from their one-seed result '
-        'files, which the first-realisation tests read; seeded: from their five-seed harness '
+        help='flat: Leiden, ego-splitting, and CD-DAWN from their one-seed result '
+        'files, read by the first-realization tests. Seeded: from their five-seed harness '
         'sweeps, written to a separate file',
     )
     args = parser.parse_args()
@@ -852,7 +852,7 @@ def main() -> int:
         raise SystemExit(msg)
 
     for warning in add_protocols(rows):
-        print(f'  ⚠️  {warning}')
+        print(f'  warning: {warning}')
 
     graphs = {row['stem'] for row in rows}
     methods = sorted({row['method'] for row in rows})

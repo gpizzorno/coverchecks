@@ -144,7 +144,7 @@ def test_q_dwo_has_a_resolution_limit() -> None:
 
     assert truth_beats_merged(10), 'expected Q_dwo to hold at n=10'
     assert not truth_beats_merged(16), (
-        "Q_dwo no longer prefers the merged cover at n=16 -- the ring results of the criteria paper's §4.4 "
+        "Q_dwo no longer prefers the merged cover at n=16—the ring results of the criteria paper's §4.4 "
         'record that it does, so '
         'either the implementation changed or the finding needs revisiting'
     )

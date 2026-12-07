@@ -7,7 +7,7 @@ from typing import cast
 
 import networkx as nx
 
-# the views `weight_view` accepts, in the order the experiments read them
+# the views accepted by `weight_view`, in the experiments' reading order
 WEIGHT_MODES = ('none', 'real', 'permuted', 'constant')
 
 
@@ -23,7 +23,7 @@ def strip_weights[GraphT: nx.Graph](graph: GraphT) -> GraphT:
 
 
 def permute_weights[GraphT: nx.Graph](graph: GraphT, seed: int) -> GraphT:
-    """Return a copy whose `weight` values are shuffled across edges.
+    """Return a copy with its `weight` values shuffled across edges.
 
     The two arcs of a reciprocal pair are permuted independently, and an edge
     with no `weight` is left without one.
@@ -58,14 +58,14 @@ def has_weights(graph: nx.Graph | nx.DiGraph) -> bool:
 
 
 def constant_weights[GraphT: nx.Graph](graph: GraphT, value: float = 1.0) -> GraphT:
-    """Return a copy in which every edge carries the same weight.
+    """Return a copy with every edge carrying the same weight.
 
     Unlike :func:`permute_weights`, an edge with no weight is given one, and the graph's own
     attributes are copied.
 
     Arguments:
         graph: the graph to flatten.
-        value: the weight every edge carries.
+        value: the weight carried by every edge.
 
     Returns:
         A copy with the same nodes and edges, every edge weighted `value`.

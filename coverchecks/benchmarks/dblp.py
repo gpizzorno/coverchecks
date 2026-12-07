@@ -98,8 +98,8 @@ class DblpSubsample:
         return path
 
 
-# `params['reference']` of a subsample whose reference
-# was collapsed by `collapse_to_partition`
+# `params['reference']` of a subsample with its reference
+# collapsed by `collapse_to_partition`
 PARTITION_REFERENCE = 'partition:edge-majority'
 
 
@@ -108,7 +108,7 @@ def collapse_to_partition(sample: DblpSubsample) -> DblpSubsample:
 
     Each node is kept in the one community, amongst those it belongs to, that holds the most of its
     edges within the subsample, with ties going to the larger community and then to the lower id.
-    Communities left with fewer than two members are dropped, as :func:`build_subsample` drops them.
+    Communities left with fewer than two members are dropped, matching :func:`build_subsample`.
 
     Arguments:
         sample: a subsample with its overlapping venue reference.

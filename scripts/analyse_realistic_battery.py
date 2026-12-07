@@ -20,16 +20,16 @@ sys.path.insert(0, str(Path(__file__).parent))
 from analyse_weighted_battery import FIELDS, METHODS, _number
 
 RUNS = Path('runs')
-# each family's stem. `POWER_LAW_TILT` is the tilt the power-law suite was generated at.
+# each family's stem. `POWER_LAW_TILT` is the tilt used to generate the power-law suite
 FAMILIES: dict[str, str] = {'wlfr': 'power law', 'wenr': 'Enron', 'wadv': 'Advogato'}
 POWER_LAW_TILT = 0.3
 STEM = re.compile(
     r'(?:(?P<real>r0\d)_)?(?P<graph>(?:(?P<family>wenr|wadv)(?P<tilt>\d\d)_lfr|wlfr)'
     r'_mu(?P<mu>\d+)_on(?P<on>\d+)_om2)$',
 )
-# recorded for the paired arms and for each control: the fields the analysis reads, by `FIELDS`' names. The
-# seed-bootstrap bounds, the unit-weight Q_dwo and the floor count `weighted_battery.json` records are left out to
-# keep the file small
+# recorded for the paired arms and for each control: the fields read by the analysis, by `FIELDS`' names. The
+# seed-bootstrap bounds, the unit-weight Q_dwo, and the floor count recorded in `weighted_battery.json` are left
+# out to keep the file small
 PAIRED_FIELDS = ('accuracy', 'accuracy_nmi', 'accuracy_f1', 'omega', 'onmi', 'q_ov', 'q_dwo_w', 'k', 'overlap_pct')
 CONTROL_FIELDS = ('accuracy', 'omega', 'q_ov', 'q_dwo_w', 'overlap_pct')
 PERMUTATIONS = 5

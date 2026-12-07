@@ -5,7 +5,7 @@
     python scripts/build_wikitopcats.py --data-dir data --n 5 --extend 20   # and 20 further subsamples
 
 The draw is sequential: each subsample's categories are unavailable to the later ones. `--extend` continues the same
-draw past the first `n`, so the first `n` are the ones `--n` alone builds and the rest are disjoint from them in
+draw past the first `n`, so the first `n` are the ones built by `--n` alone and the rest are disjoint from them in
 categories.
 """
 

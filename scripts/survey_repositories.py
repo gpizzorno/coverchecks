@@ -44,7 +44,7 @@ def _real_weight(analysis: dict[str, Any]) -> str | None:
 
 
 def main() -> int:
-    """Query the catalogue, apply the filter and write the result."""
+    """Query the catalogue, apply the filter, and write the result."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--out', type=Path, default=Path('runs/repository_survey.json'))
     parser.add_argument('--min-nodes', type=int, default=MIN_NODES)
@@ -85,7 +85,7 @@ def main() -> int:
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=1) + '\n')
-    print(f'{len(catalogue)} collections; {len(matches)} match at >= {args.min_nodes} nodes')
+    print(f'{len(catalogue)} collections, {len(matches)} match at >= {args.min_nodes} nodes')
     for match in matches:
         print(
             f'  {match["collection"]}: {match["nodes"]:,} nodes, {match["edges"]:,} edges, '

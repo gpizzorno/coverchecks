@@ -42,10 +42,10 @@ def test_the_panel_keeps_the_arms_omega_cannot_enumerate() -> None:
     arms = sources.diagnostic_arms()
     unaffordable = [arm for arm in arms if arm.omega_by_moments or arm.omega_sampled]
 
-    assert unaffordable, 'no arm priced enumeration out; the panel cannot show what it costs'
+    assert unaffordable, 'no arm priced enumeration out. The panel cannot show what it costs'
     enumerated = [arm for arm in arms if not (arm.omega_by_moments or arm.omega_sampled)]
     assert st.median([a.debris_pct for a in unaffordable]) > st.median([a.debris_pct for a in enumerated])
-    # the configurations that defeat both exact routes (CD-DAWN on Enron) are among the panel's most degenerate
+    # the configurations that defeat both exact routes (CD-DAWN on Enron) are amongst the panel's most degenerate
     assert min(a.debris_pct for a in arms if a.omega_sampled) > 95
     assert all(arm.omega is not None for arm in arms), 'every arm should now carry an Omega'
 

@@ -89,7 +89,7 @@ def collapse(method: str) -> list[tuple[float, float, float]]:
 
 @dataclass(frozen=True)
 class SelectedCover:
-    """The partition baseline's cover on a graph at the resolution the matched protocol selects."""
+    """The partition baseline's cover on a graph at the resolution selected by the matched protocol."""
 
     stem: str
     mu: float
@@ -122,7 +122,7 @@ def baseline_at_selection(suite: str = 'lfr-om2', mu: float | None = None) -> li
             continue
         if not score.selected_setting:
             producer = PRODUCERS[{**COMPARISON_SUITES, **FIRST_REALISATION_SUITES}[suite]]
-            msg = f'{suite} predates the selected setting; rerun {producer}'
+            msg = f'{suite} predates the selected setting. Rerun {producer}'
             raise MissingResultError(msg)
         covers.append(
             SelectedCover(

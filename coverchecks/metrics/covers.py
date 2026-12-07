@@ -16,7 +16,7 @@ def node_universe(*covers: Cover) -> list[Any]:
 
 
 def _given_universe(nodes: list[Any] | None, *covers: Cover) -> list[Any]:
-    """Return the node universe a cover comparison runs over, `nodes` if given and else the covers' own union.
+    """Return the node universe of a cover comparison, `nodes` if given and else the covers' own union.
 
     Raises:
         ValueError: if a cover holds a node outside `nodes`.

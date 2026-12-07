@@ -7,7 +7,7 @@ from typing import Any, cast
 
 import networkx as nx
 
-# the thresholds Kumar et al. recommend
+# Kumar et al.'s recommended thresholds
 DEFAULT_RHO = 0.30
 DEFAULT_THETA = 0.40
 
@@ -72,9 +72,9 @@ def directed_weighted_centrality(
 def _rho(cache: _Weights, source: Any, target: Any) -> float:
     """Return rho of Eq. 4, the asymmetric half of directed node proximity.
 
-    The first term is the share of what leaves `source` that reaches `target` directly or through their shared
-    intermediaries, and the second the share of what leaves those intermediaries that reaches `target`. A term
-    whose denominator is zero is itself zero.
+    The first term is the share of `source`'s out-strength that reaches `target` directly or through their shared
+    intermediaries, and the second the share of those intermediaries' out-strength that reaches `target`. A term
+    with a zero denominator is itself zero.
     """
     shared = set(cache.out[source]) & set(cache.inn[target])
 
@@ -126,7 +126,7 @@ def _merge_communities(
     theta: float,
     rng: random.Random,
 ) -> dict[int, set[Any]]:
-    """Merge communities by Algorithm 2 (MERGE-COMS), as the authors' binary runs it.
+    """Merge communities by Algorithm 2 (MERGE-COMS), in the form run by the authors' binary.
 
     Two rules follow the binary, not the pseudocode. A candidate is any community no smaller than `C` that holds an
     out-neighbour of a member of `C`, where the paper asks for a shared node. A community below the mean size merges
@@ -191,10 +191,10 @@ def _merge_targets(  # noqa: PLR0913
     theta: float,
     mean_size: int,
 ) -> set[int]:
-    """Return the candidates `community` merges into.
+    """Return the merge targets of `community` amongst the candidates.
 
     Below the mean size these are the candidates of greatest positive overlap,
-    and at or above it those whose overlap reaches `theta`.
+    and at or above it those with an overlap reaching `theta`.
     """
     if len(community) >= mean_size:
         return {c for c in candidates if _overlap(cache, community, communities[c]) >= theta}
@@ -265,7 +265,7 @@ def cd_dawn(  # noqa: PLR0913
         theta0: Overlap threshold for merging two communities, non-negative.
         weight: Edge attribute to read as weight, or None to treat the graph as unweighted.
         min_community_size: Drop communities below this. It is not in the paper, and 1 keeps the paper's output.
-        seed: Seed for the RNG with which Algorithm 2 draws labels, the method's only randomness.
+        seed: Seed for the RNG used by Algorithm 2 to draw labels, the method's only randomness.
 
     Returns:
         Community ID -> list of node IDs, nodes free to appear in several.

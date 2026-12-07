@@ -46,7 +46,7 @@ CONTROLS = {
     **{f'perm{s}': ['--permute-weights', str(s)] for s in range(1, 6)},
     'constant': ['--constant-weights'],
 }
-# stability over twenty seeds is 190 pairs per metric
+# stability over 20 seeds is 190 pairs per metric
 STABILITY_HOURS = {'enron': 1.0, 'enron-full': 3.0, 'advogato': 0.5}
 
 HUB_CONNECTOR = 'jeff.skilling@enron.com'
@@ -161,7 +161,7 @@ def c11_jobs() -> list[tuple[str, float, str]]:
         hours = MALL_SECONDS[depth] * 10 / 3600
         out = f'runs/c11_undir/mall_enron_{depth}.json'
         args = [*flags, '--keep-covers', '--out', out]
-        # 1G: the `oslom_dir` run peaked at 0.36 GB (sacct).
+        # 1G: the `oslom_dir` run peaked at 0.36 GB (sacct)
         jobs.append((out, hours, _line(hours, '1G', 'scripts/eval_mall_enron.py', args)))
     return jobs
 
@@ -472,11 +472,11 @@ def c20_timing_jobs() -> list[tuple[str, float, str]]:
 CODA_SECONDS_PER_ARC_PASS = 7e-6
 CODA_MAX_PASSES = 1000
 CODA_CLUSTER_FACTOR = 1.5
-# arcs of every timed graph, as the link-communities timing rows record them (`runs/c20/timing_linkcomm*.json`)
+# arcs of every timed graph, recorded in the link-communities timing rows (`runs/c20/timing_linkcomm*.json`)
 CODA_LADDER_ARCS = (13_496, 26_688, 67_251, 133_976, 268_461, 673_759)
 CODA_SIZE_ARCS = {100_000: 1_347_606, 200_000: 2_689_924, 500_000: 6_727_946}
 CODA_DENSITY_ARCS = {10: (89_917, 451_105), 30: (256_294, 1_289_707), 60: (476_550, 2_394_570)}
-# --mem-per-cpu per rung: the networkx graph the script loads dominates
+# --mem-per-cpu per rung: the networkx graph loaded by the script dominates
 CODA_MEMORY = {'ladder': '4G', '100k': '4G', '200k': '6G', '500k': '12G', 'k10': '4G', 'k30': '6G', 'k60': '8G'}
 
 
@@ -486,7 +486,7 @@ def _coda_bound(arcs: tuple[int, ...] | list[int], seeds: int = 3) -> float:
 
 
 def _coda_job(out: str, bound: float, mem: str, args: list[str]) -> tuple[str, float, str]:
-    """Return a job whose `bound` is already an upper bound, estimated at the bound less `walltime`'s headroom."""
+    """Return a job with `bound` already an upper bound, estimated at the bound less `walltime`'s headroom."""
     return out, bound / HEADROOM, _line(bound / HEADROOM, mem, 'scripts/eval_timing.py', args)
 
 
@@ -539,7 +539,7 @@ def c24_timing_jobs() -> list[tuple[str, float, str]]:
     return jobs
 
 
-# Infomap on the ladders CoDA is timed on, in the same layout, at its documented defaults
+# Infomap on the ladders used to time CoDA, in the same layout, at its documented defaults
 INFOMAP_SECONDS_PER_ARC = 2e-5
 
 
@@ -548,7 +548,7 @@ INFOMAP_PUBLISHED_WALK = {'to_nodes': True, 'recorded_teleportation': True}
 
 
 def _infomap_timing_jobs(out_dir: str, settings: dict[str, Any] | None = None) -> list[tuple[str, float, str]]:
-    """Return Infomap's timing cells on the ladders CoDA is timed on, written under `out_dir`, at optional settings."""
+    """Return Infomap's timing cells on the ladders used to time CoDA, written under `out_dir`, at optional settings."""
 
     def hours(arcs: tuple[int, ...] | list[int], seeds: int = 3) -> float:
         return sum(arcs) * seeds * INFOMAP_SECONDS_PER_ARC / 3600
@@ -623,8 +623,8 @@ def c34_timing_jobs() -> list[tuple[str, float, str]]:
     return _infomap_timing_jobs('runs/c34', INFOMAP_PUBLISHED_WALK)
 
 
-# ego-splitting and OSLOM timed on the ladder's 50,000-node graph at the settings the matched protocol selects most
-# often on the 50,000-node suite
+# ego-splitting and OSLOM timed on the ladder's 50,000-node graph at the settings selected most often by the matched
+# protocol on the 50,000-node suite
 L58_CELLS: tuple[tuple[str, str, dict[str, Any], float, str], ...] = (
     (
         'ego-splitting',

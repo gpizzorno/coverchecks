@@ -76,7 +76,7 @@ def main() -> int:
     records = [evaluate(n, args.clique_size) for n in sorted(args.sizes)]
 
     width = max(len(name) for name in MEASURES)
-    print(f'ring of {args.clique_size}-cliques; ok = truth wins, tie = exactly equal, FAIL = the merged cover wins\n')
+    print(f'ring of {args.clique_size}-cliques: ok = truth wins, tie = exactly equal, FAIL = the merged cover wins\n')
     print('  n  ' + ' '.join(f'{name:>{width + 2}}' for name in MEASURES))
     for record in records:
         cells = ['ok' if record['holds'][name] else ('FAIL' if record['fails'][name] else 'tie') for name in MEASURES]
@@ -88,7 +88,7 @@ def main() -> int:
         ties = [r['n_cliques'] for r in records if not r['holds'][name] and not r['fails'][name]]
         note = f'  {name:<6} ' + (f'first failure at n = {failures[0]}' if failures else 'holds throughout')
         if ties:
-            note += f'; exactly indifferent at n = {", ".join(map(str, ties))}'
+            note += f'. Exactly indifferent at n = {", ".join(map(str, ties))}'
         print(note)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

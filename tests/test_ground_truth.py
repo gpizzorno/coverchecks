@@ -69,7 +69,7 @@ def test_dropped_nodes_are_not_excused(reference: dict, universe: list) -> None:
     restricted = {c: [n for n in members if n in kept] for c, members in reference.items()}
     flattering = _score_against_reference(partial, {c: m for c, m in restricted.items() if m}, sorted(kept))
 
-    assert honest['omega'] < flattering['omega'], 'the full universe must penalise dropped nodes'
+    assert honest['omega'] < flattering['omega'], 'the full universe must penalize dropped nodes'
     # a universe narrower than the reference cover is refused
     with pytest.raises(ValueError, match='not in the node universe'):
         _score_against_reference(partial, reference, sorted(kept))

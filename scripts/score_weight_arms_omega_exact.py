@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Score Omega exactly on the configurations in `runs/c3/` that sampled it, and check the method on each enumerated one.
+"""Score Omega exactly on the deposit's `runs/c3/` configurations that sampled it, and check the method on each enumerated one.
 
     python scripts/score_weight_arms_omega_exact.py --workers 8     # runs/c3_omega_exact.json (~10 min)
     python scripts/merge_real_weight_arms.py                         # then the merged files carry the exact values
 
 The `runs/c3/` arms score stability by enumerating node pairs, which costs memory quadratic in community size.
-On eleven arms, all SLPA on the two Enron graphs, the largest communities hold up to 44,599 nodes and
+On 11 arms, all SLPA on the two Enron graphs, the largest communities hold up to 44,599 nodes and
 enumeration would need 27 to 352 GiB, so those runs record an estimate from two million sampled pairs instead
 (`omega_sampled_*`). `coverchecks.metrics.omega_index.omega_terms_by_moments` computes the same two terms
 from each node's memberships, at a cost independent of community size, in integer arithmetic. This script
-scores every seed pair of those eleven arms that way and summarises each arm exactly as the runs summarise the
-arms they enumerate (`seed_agreement_interval`), so the merge can treat them alike.
+scores every seed pair of those 11 arms that way and summarizes each arm exactly like the runs' summary of their
+enumerated arms (`seed_agreement_interval`), so the merge can treat them alike.
 
-The enumerated arms are re-scored by moments too, pair by pair, against the recorded value. The two
+The enumerated arms are re-scored by moments too, pair by pair, against the recorded value. Both
 must be identical.
 
 """
@@ -56,7 +56,7 @@ def _covers(row: dict[str, Any]) -> tuple[list[int], list[dict[Any, list[Any]]]]
 
 
 def score(task: tuple[str, dict[str, Any]]) -> dict[str, Any]:
-    """Score every recorded seed pair of one arm by moments, over the node universe the runs' exact path used."""
+    """Score every recorded seed pair of one arm by moments, over the node universe used by the runs' exact path."""
     name, row = task
     seeds, covers = _covers(row)
     sampled = 'omega_mean' not in row
@@ -67,7 +67,7 @@ def score(task: tuple[str, dict[str, Any]]) -> dict[str, Any]:
     if {seed for pair in recorded for seed in pair['seeds']} != set(seeds) or len(recorded) != len(seeds) * (
         len(seeds) - 1
     ) // 2:
-        msg = f'{name}: the covers on disk ({len(seeds)} seeds) are not the ones the row was scored on'
+        msg = f'{name}: the covers on disk ({len(seeds)} seeds) are not the ones used to score the row'
         raise ValueError(msg)
     # `pairwise_agreements`, the runs' exact path: the union of every cover's nodes
     nodes = node_universe(*covers)
@@ -157,7 +157,7 @@ def main() -> int:
     }
     args.out.write_text(json.dumps(payload, indent=1) + '\n')
     print(
-        f'{len(exact)} sampled arms scored exactly; '
+        f'{len(exact)} sampled arms scored exactly. '
         f'{payload["checked"]["identical"]} of {len(checked)} enumerated pairs reproduced to the last bit '
         f'({payload["checked"]["arms"]} arms); wrote {args.out}',
     )

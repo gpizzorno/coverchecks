@@ -18,7 +18,7 @@ from coverchecks.methods.dcsbm_fit import WRONG_VERSION
 GRAPH_TOOL_VERSION = '3.9'
 # the two models, flat and hierarchical
 MODELS = ('flat', 'nested')
-# location where `scripts/build_graph_tool_env.sh` builds the environment
+# location of the environment built by `scripts/build_graph_tool_env.sh`
 DEFAULT_ENV = Path.home() / '.conda' / 'envs' / 'coverchecks-graph-tool'
 # environment variable pointing to another interpreter with graph-tool
 PYTHON_VARIABLE = 'COVERCHECKS_GRAPH_TOOL_PYTHON'
@@ -89,10 +89,10 @@ def dcsbm_partition(graph: nx.Graph | nx.DiGraph, *, model: str, seed: int) -> D
 
     """
     if model not in MODELS:
-        msg = f'unknown DC-SBM model {model!r}; choose from {MODELS}'
+        msg = f'unknown DC-SBM model {model!r}. Choose from {MODELS}'
         raise ValueError(msg)
     if seed < 0:
-        msg = f'graph-tool needs a non-negative seed; got {seed}'
+        msg = f'graph-tool needs a non-negative seed. Got {seed}'
         raise ValueError(msg)
     nodes = list(graph.nodes())
     if not nodes:

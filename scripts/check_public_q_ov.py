@@ -49,7 +49,7 @@ def both(graph: nx.Graph | nx.DiGraph, communities: list[list[Any]]) -> dict[str
 
 
 def structureless() -> list[dict[str, Any]]:
-    """Score the single-community cover of G(n, p), which Nicosia's condition (i) requires to be zero."""
+    """Score the single-community cover of G(n, p), required by Nicosia's condition (i) to score zero."""
     rows = []
     for n in SIZES:
         for p in DENSITIES:
@@ -110,7 +110,7 @@ def lazar(graph: nx.Graph, communities: list[list[Any]]) -> float:
     """Lázár et al.'s overlapping modularity, Eq. 5, written from the paper for a simple undirected graph.
 
     Each community scores the mean over its nodes of (edges inside, less edges out) over (degree times the node's
-    number of communities), times its edge density; a community of one node scores zero. The measure is the mean
+    number of communities), times its edge density. A community of one node scores zero. The measure is the mean
     over communities.
     """
     memberships: dict[Any, int] = {}
@@ -145,7 +145,7 @@ def _random_cover(graph: nx.Graph, rng: random.Random, k: int) -> list[list[Any]
 def graph_tool_check(cases: list[tuple[str, nx.Graph, list[list[Any]]]]) -> dict[str, Any]:
     """Score each cover with graph-tool's `modularity`, against Newman's of the partition by shared memberships.
 
-    The weights karate carries in networkx are left out on both sides (`weight=None`): graph-tool is given none.
+    The weights carried by karate in networkx are left out on both sides (`weight=None`): graph-tool is given none.
     """
     import graph_tool.all as gt  # noqa: PLC0415
 
@@ -179,7 +179,7 @@ def graph_tool_check(cases: list[tuple[str, nx.Graph, list[list[Any]]]]) -> dict
 
 
 def other_implementations(suite: Path) -> dict[str, Any]:
-    """Check cdlib's Lázár measure against its definition, and whether networkx, igraph and graph-tool score covers."""
+    """Check cdlib's Lázár measure against its definition, and whether networkx, igraph, and graph-tool score covers."""
     rng = random.Random(7)
     cases = []
     karate = nx.karate_club_graph()

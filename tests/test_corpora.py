@@ -114,7 +114,7 @@ def test_the_planted_suites_are_deposited_with_their_covers(pool: str) -> None:
         replicate = re.compile(r'^r\d\d_')
         graphs = [p for p in paths if bool(replicate.match(p.name)) == (pool == 'replicates')]
         if pool == 'replicates' and not graphs:
-            pytest.skip('the ten-realisation pool is deposited rather than shipped; fetch it to run this')  # ty: ignore[too-many-positional-arguments]
+            pytest.skip('the ten-realization pool is deposited rather than shipped. Fetch it to run this')  # ty: ignore[too-many-positional-arguments]
         assert graphs, f"{suite}'s {pool} is not deposited"
         for path in graphs:
             with gzip.open(path) as handle:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record which cluster node ran every timed run, from the jobs' logs.
+"""Record the cluster node of every timed run, from the jobs' logs.
 
 python scripts/collect_timing_hosts.py    # writes runs/timing_hosts.json
 
@@ -16,7 +16,7 @@ from typing import Any
 from coverchecks.benchmarks import LFR_DIR, LFR_LARGE_DIR
 from coverchecks.benchmarks.lfr import load_lfr
 
-# every file the timing tables read
+# every file read by the timing tables
 TIMING_FILES = (
     'timing.json',
     'c15/timing_*.json',
@@ -33,12 +33,12 @@ _HOST = re.compile(r'^host=(?P<host>\S+) job=(?P<job>\d+)')
 _OUT = re.compile(r'--out (?P<out>\S+)')
 _STEM = re.compile(r'^(?P<stem>\S+): [\d,]+ nodes, [\d,]+ edges$')
 _CELL = re.compile(r'^  (?P<method>\S.*?)\s+seed (?P<seed>\d+)\s+(?P<seconds>[\d.]+)s\s+k=')
-# a cell that reached its job's timeout prints the timeout, not the seconds the row records
+# a cell that reached its job's timeout prints the timeout, not the seconds recorded by the row
 _TIMEOUT = re.compile(r'^  (?P<method>\S.*?)\s+seed (?P<seed>\d+)\s+TIMED OUT at (?P<timeout>\d+)s$')
 
 
 def series(host: str) -> str:
-    """Return the node series a hostname belongs to, e.g. ``holy7c`` for ``holy7c24502`` with or without its domain."""
+    """Return the node series of a hostname, e.g. ``holy7c`` for ``holy7c24502`` with or without its domain."""
     match = re.match(r'([a-z]+\d+[a-z]+)', host)
     if match is None:
         msg = f'{host!r} does not name a node series'
@@ -57,7 +57,7 @@ def _jobs(logs: Path) -> list[dict[str, Any]]:
         out = _OUT.search(script)
         host = next((m for m in map(_HOST.match, lines) if m), None)
         if host is None:
-            msg = f'{path} names no host'
+            msg = f'{path} states no host'
             raise ValueError(msg)
         cells, timeouts, stem = {}, {}, None
         for line in lines:
@@ -84,7 +84,7 @@ def collect(runs: Path, logs: Path) -> dict[str, list[dict[str, Any]]]:
     """Return, for every timing file, each row's cell and the node and job that timed it.
 
     Raises:
-        ValueError: if a row is matched by no log line, or by none whose seconds agree.
+        ValueError: if a row is matched by no log line, or by none with agreeing seconds.
 
     """
     jobs = _jobs(logs)
@@ -130,7 +130,7 @@ def collect(runs: Path, logs: Path) -> dict[str, list[dict[str, Any]]]:
 
 
 def graphs(stems: set[str], data: Path) -> dict[str, dict[str, Any]]:
-    """Return the realised properties of every timed graph, measured from the graph and its planted cover."""
+    """Return the realized properties of every timed graph, measured from the graph and its planted cover."""
     found = {}
     for stem in sorted(stems):
         [path] = [p for d in (LFR_LARGE_DIR, LFR_DIR) if (p := data / d / f'{stem}.json.gz').exists()][:1]
@@ -150,7 +150,7 @@ def graphs(stems: set[str], data: Path) -> dict[str, dict[str, Any]]:
             'realised_mu': 1 - internal / n_edges,
         }
         print(
-            f'  {stem}: realised mu {found[stem]["realised_mu"]:.4f}, mean degree {n_edges / n_nodes:.2f}',
+            f'  {stem}: realized mu {found[stem]["realised_mu"]:.4f}, mean degree {n_edges / n_nodes:.2f}',
             flush=True,
         )
     return found

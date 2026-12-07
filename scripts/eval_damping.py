@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Locate what the damping of Nicosia et al.'s null term governs.
+"""Find the quantity governed by the damping of Nicosia et al.'s null term.
 
 python scripts/eval_damping.py --out runs/damping.json
 
@@ -95,7 +95,7 @@ def measure(stem: str, qv: Any) -> dict[str, Any]:
 
 
 def _peak(rungs: list[dict[str, Any]], measure_name: str) -> dict[str, Any]:
-    """Return the rung at which a measure is maximised, and the damping in force there."""
+    """Return the rung maximizing a measure, and the damping in force there."""
     best = max(rungs, key=lambda r: r[measure_name])
     return {'k': best['k'], 'value': best[measure_name], 'null_ratio': best['null_ratio']}
 
@@ -106,7 +106,7 @@ def main() -> int:
     parser.add_argument(
         '--pattern',
         default='lfr_mu*_on0_om2',
-        help='the partition subset, where Q_d and Q_ov are both well defined',
+        help='the partition subset, with Q_d and Q_ov both well defined',
     )
     parser.add_argument('--out', type=Path, default=Path('runs/damping.json'))
     args = parser.parse_args()

@@ -52,7 +52,7 @@ def werw_kpath(  # noqa: PLR0913
             Algorithm 1), False to select uniformly amongst the untraversed incident edges
             (Definition 3). The two are materially different measures.
         rescale: Divide the result by its mean, so that the mean weight is 1.0. False returns
-            `omega/rho` as Algorithm 2, line 6, defines it.
+            `omega/rho`, defined by Algorithm 2, line 6.
         seed: Seed of a local RNG, leaving the global random state untouched.
 
     Returns:

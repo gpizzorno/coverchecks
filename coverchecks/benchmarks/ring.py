@@ -29,7 +29,7 @@ def ring_of_cliques(n_cliques: int, clique_size: int = CLIQUE_SIZE) -> tuple[nx.
 
     """
     if n_cliques < 3:  # noqa: PLR2004
-        msg = f'a ring needs at least 3 cliques, got {n_cliques}'
+        msg = f'a ring needs at least three cliques, got {n_cliques}'
         raise ValueError(msg)
     if n_cliques % 2:
         # `pairwise_merged` cannot fuse the cliques of an odd ring in pairs

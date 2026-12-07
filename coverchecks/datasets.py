@@ -161,7 +161,7 @@ def _email_eu_core_truth(data_dir: str | Path) -> dict[int, list[int]]:
         node, department = (int(x) for x in line.split()[:2])
         truth.setdefault(department, []).append(node)
 
-    # restrict to the members the edge list holds
+    # restrict to the members held by the edge list
     present = set(_email_eu_core(Path(data_dir), {}).nodes())
     restricted = {c: sorted(present.intersection(m)) for c, m in truth.items()}
     return {c: m for c, m in restricted.items() if m}
@@ -249,7 +249,7 @@ def load_ground_truth(
     """Return a dataset's reference cover, or None if it does not have one.
 
     Arguments:
-        name: Dataset name, as passed to :func:`load_dataset`
+        name: Dataset name passed to :func:`load_dataset`
         data_dir: Root data directory
         options: Loader-specific options, unused for now
 
@@ -308,7 +308,7 @@ PROJECTION_UNDIRECTED = 'undirected'
 
 
 def project(graph: nx.Graph | nx.DiGraph, options: dict[str, Any]) -> nx.Graph | nx.DiGraph:
-    """Return the graph as requested by the projection option.
+    """Return the graph requested by the projection option.
 
     Raises:
         ValueError: for an unknown projection, or a weighted graph.
@@ -318,7 +318,7 @@ def project(graph: nx.Graph | nx.DiGraph, options: dict[str, Any]) -> nx.Graph |
     if projection is None:
         return graph
     if projection != PROJECTION_UNDIRECTED:
-        msg = f'unknown projection {projection!r}; the one defined is {PROJECTION_UNDIRECTED!r}'
+        msg = f'unknown projection {projection!r}. The one defined is {PROJECTION_UNDIRECTED!r}'
         raise ValueError(msg)
     if any('weight' in data for _, _, data in graph.edges(data=True)):
         msg = 'the undirected projection is defined for unweighted graphs only'
@@ -332,7 +332,7 @@ def project(graph: nx.Graph | nx.DiGraph, options: dict[str, Any]) -> nx.Graph |
 def load_dataset(
     name: str, data_dir: str | Path = 'data', options: dict[str, Any] | None = None
 ) -> nx.Graph | nx.DiGraph:
-    """Load a registered dataset as a directed graph or as requested by `options['projection']`.
+    """Load a registered dataset as a directed graph or in the form requested by `options['projection']`.
 
     Arguments:
         name: Dataset name from :data:`DATASETS`, or 'edgelist:<path>' for an ad-hoc CSV
@@ -380,8 +380,8 @@ def _load_dataset(name: str, data_dir: Path, options: dict[str, Any]) -> nx.DiGr
 
     if name not in DATASETS:
         msg = (
-            f'Unknown dataset {name!r}. Registered: {", ".join(list_datasets())}; '
-            f'or wikitopcats:<stem>, lfr:<stem>, lfr-large:<stem>, sbm:<stem>, edgelist:<path>'
+            f'Unknown dataset {name!r}. Registered: {", ".join(list_datasets())}, '
+            f'or a prefixed name: wikitopcats:<stem>, lfr:<stem>, lfr-large:<stem>, sbm:<stem>, or edgelist:<path>'
         )
         raise KeyError(msg)
 

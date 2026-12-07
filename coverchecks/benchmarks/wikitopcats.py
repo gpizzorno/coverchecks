@@ -138,7 +138,7 @@ def select_categories(  # noqa: C901, PLR0913
     Each step adds the category that shares the most nodes with the pool assembled so far.
 
     Arguments:
-        categories: Candidate categories, as returned by :func:`load_categories`
+        categories: Candidate categories returned by :func:`load_categories`
         seed_category: Category to start from
         min_shared: Minimum nodes a candidate must share with the pool to be added
         max_categories: Stop once this many categories have been chosen
@@ -247,7 +247,7 @@ def build_subsamples(  # noqa: C901, PLR0913
 
     Arguments:
         data_dir: Directory containing the wiki-topcats files
-        n_subsamples: How many to build
+        n_subsamples: Number to build
         min_category_size: Smallest category to consider
         max_category_size: Largest category to consider
         min_shared: Minimum shared nodes for snowball expansion

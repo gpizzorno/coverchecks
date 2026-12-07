@@ -122,7 +122,7 @@ class PermutationRecovery:
 
     corpus: str
     method: str
-    # the configuration never given weights, the ceiling the other two are read against
+    # the configuration never given weights, the ceiling for the other two
     unweighted_pct: float
     # the weighted configuration under the graph's own weights
     weighted_pct: float
@@ -132,17 +132,17 @@ class PermutationRecovery:
 
     @property
     def gap(self) -> float:
-        """Return how far the weighted configuration sits below the unweighted one under the real weights."""
+        """Return the distance of the weighted configuration below the unweighted one under the real weights."""
         return self.unweighted_pct - self.weighted_pct
 
     @property
     def recovered(self) -> float:
-        """Return how far the permutation moves the weighted configuration back towards the unweighted one."""
+        """Return the shift of the weighted configuration back towards the unweighted one under the permutation."""
         return self.permuted_pct - self.weighted_pct
 
     @property
     def recovered_fraction(self) -> float:
-        """Return the share of the gap that the permutation gives back.
+        """Return the share of the gap given back by the permutation.
 
         The share is comparable across datasets and methods only where the gap has the same sign.
         """
@@ -154,7 +154,7 @@ def permutation_recovery(corpus: str, depth: str = '3/3') -> list[PermutationRec
 
     Arguments:
         corpus: a key of :data:`PERMUTATION_CORPORA`.
-        depth: OSLOM's search depth, which SLPA lacks.
+        depth: OSLOM's search depth, absent from SLPA.
 
     Returns:
         One row per method, by method.
@@ -227,7 +227,7 @@ class WeightChannel:
 
     @property
     def weight_advantage(self) -> float:
-        """Return how much less mixed the weighted view is than the topology, as realized mu minus the weight share."""
+        """Return the drop in mixing from the topology to the weighted view, as realized mu minus the weight share."""
         return self.realised_mu - self.realised_weight_mu
 
 

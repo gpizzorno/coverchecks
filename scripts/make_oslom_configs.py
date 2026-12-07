@@ -14,7 +14,7 @@ from pathlib import Path
 CONFIG_DIR = Path('configs/oslom')
 
 # OSLOM's own defaults are t=0.1, cp=0.5. t is nearly inert (0.05/0.1/0.2 within 2% of each
-# other in mean gt_Omega), so it is kept narrow; cp is the axis this sweep explores
+# other in mean gt_Omega), so it is kept narrow; cp is the axis explored by this sweep
 THRESHOLDS = [0.05, 0.1, 0.2]
 COVERAGES = [0.1, 0.3, 0.5, 0.7, 0.9]
 
@@ -45,9 +45,9 @@ def main() -> int:
         '--index',
         default='index.json',
         help="suite index to read. build_lfr.py writes '<prefix>index.json', "
-        'so a suite built with --prefix needs its own index named here -- '
-        'otherwise this silently regenerates configs for whichever suite '
-        'wrote index.json last',
+        'so a suite built with --prefix needs its own index named here—'
+        'otherwise this silently regenerates configs for the suite that last '
+        'wrote index.json',
     )
     args = parser.parse_args()
 
@@ -59,13 +59,13 @@ def main() -> int:
     ]
     if len(found) > 1:
         listed = ', '.join(str(p) for p in found)
-        msg = f'{args.index} is ambiguous -- it exists in more than one suite directory: {listed}'
+        msg = f'{args.index} is ambiguous—it exists in more than one suite directory: {listed}'
         raise FileNotFoundError(msg)
     index_path = found[0] if found else None
     if index_path is None:
         available = sorted(f'{d}/{p.name}' for d in suite_dirs for p in (Path(args.data_dir) / d).glob('*index.json'))
         msg = (
-            f'{args.index} not found under {" or ".join(suite_dirs)}; build a suite first with '
+            f'{args.index} not found under {" or ".join(suite_dirs)}. Build a suite first with '
             f'scripts/build_lfr.py or scripts/build_sbm.py. '
             f'Indexes present: {", ".join(available) or "<none>"}'
         )

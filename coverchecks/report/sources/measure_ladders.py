@@ -23,7 +23,7 @@ LADDER_FAMILIES: dict[str, tuple[str, ...]] = {
 }
 LADDER_FAMILIES['lfr10k'] = ('c14/qv_lfr10k_index.json', *(f'c14/qv_r{r:02d}_lfr10k_index.json' for r in range(1, 5)))
 LADDER_FAMILIES['lfr50k'] = ('c14/qv_lfr50k_index.json', *(f'c14/qv_r{r:02d}_lfr50k_index.json' for r in range(1, 3)))
-# the subsets of a family's graphs the failure is reported on
+# the subsets of a family's graphs for reporting the failure
 LADDER_SUBSETS = ('partition', 'overlapping', 'all')
 REFERENCE_LFR_LADDERS = 'reference_lfr_ladders.json'
 PRODUCERS[REFERENCE_LFR_LADDERS] = 'python scripts/eval_reference_lfr_ladders.py'
@@ -45,7 +45,7 @@ PRODUCERS['c9/resolution_limit.json'] = 'python scripts/resolution_limit.py --ou
 # the ladders of the published LFR suite and ten DBLP subsamples
 EQ_LADDERS = 'eq_ladders.json'
 PRODUCERS[EQ_LADDERS] = 'python scripts/eval_eq_ladders.py'
-# the measures the EQ run scores
+# the measures scored by the EQ run
 EQ_MEASURES = ('EQ', 'Q_ov', 'Q_dwo')
 LOGISTIC_LADDERS = 'logistic_ladders.json'
 PRODUCERS[LOGISTIC_LADDERS] = 'python scripts/eval_logistic_ladders.py'
@@ -67,7 +67,7 @@ PRODUCERS[NOISE_DRAWS] = 'python scripts/eval_noise_draws.py'
 # Chen, Kuzmin, and Szymanski's overlapping modularity density through the ladders
 QDS_LADDERS = 'qds_ladders.json'
 PRODUCERS[QDS_LADDERS] = 'python scripts/eval_qds_ladders.py'
-# the detectability boundary the Q_ds^ov mixing ranges split at, on requested mu
+# the detectability boundary splitting the Q_ds^ov mixing ranges, on requested mu
 QDS_DETECTABLE_MU = 0.5
 PUBLIC_Q_OV = 'public_q_ov.json'
 PRODUCERS[PUBLIC_Q_OV] = 'python scripts/check_public_q_ov.py'
@@ -96,7 +96,7 @@ for _ladder_family in ('lfr', 'sbm', 'dblp', 'dblp-partition'):
 
 for _ladder_family in ('lfr10k', 'lfr50k'):
     for _name in LADDER_FAMILIES[_ladder_family]:
-        PRODUCERS[_name] = 'bash configs/realdata/SUBMIT_large_ladders.sh   (one job per realisation)'
+        PRODUCERS[_name] = 'bash configs/realdata/SUBMIT_large_ladders.sh   (one job per realization)'
 
 
 @dataclass(frozen=True)
@@ -105,7 +105,7 @@ class Ladder:
 
     measure: str
     graphs: int
-    # the graphs on which the reference cover scores at least as well as every merged and every split cover
+    # the graphs with the reference cover scoring at least as well as every merged and every split cover
     peaks: int
     # the median over every graph of the best rival's score minus the reference's, negative where the reference wins
     median_score_gap: float
@@ -146,7 +146,7 @@ def ladders(name: str, *, partitions_only: bool = False) -> list[Ladder]:
 
     Arguments:
         name: the result file, e.g. ``'quality_validation.json'``.
-        partitions_only: keep only the zero-overlap graphs, the only ones on which DQ and LQ are well defined.
+        partitions_only: keep only the zero-overlap graphs, the only ones with DQ and LQ well defined.
 
     Returns:
         One :class:`Ladder` per measure, in :data:`MEASURES` order.
@@ -267,7 +267,7 @@ def resolution_limits() -> list[Ring]:
 
 
 def first_failure(rings: list[Ring]) -> dict[str, int | None]:
-    """Return the smallest ring at which each measure strictly prefers the merged cover.
+    """Return the smallest ring size at which each measure strictly prefers the merged cover.
 
     Arguments:
         rings: as returned by :func:`resolution_limits`.
@@ -289,7 +289,7 @@ class FailureCell:
     requested_mu: float | None
     subset: str
     graphs: int
-    # the graphs on which the planted cover scores at least as well as every rung of both ladders
+    # the graphs with the planted cover scoring at least as well as every rung of both ladders
     peaks: int
     true_k: int | float
     # the community count at the measure's maximum over the reference cover and the merge ladder, median then range
@@ -326,7 +326,7 @@ class ReferenceLadders:
     """Q_ov on the ladders of the reference generator's graphs, beside the base graphs at the same parameter sets."""
 
     graphs: int
-    # the graphs on which some merged or randomly split cover outscored the planted one
+    # the graphs with some merged or randomly split cover outscoring the planted one
     failures: int
     # the median over the graphs of the best rival's score minus the planted cover's (`_score_gap`), and the suite's
     score_gap: float
@@ -364,11 +364,11 @@ def reference_lfr_ladders(measure: str = 'Q_ov') -> ReferenceLadders:
 def failure_size(
     family: str = 'lfr', measure: str = 'Q_ov', subset: str = 'partition', *, published_only: bool = True
 ) -> list[FailureCell]:
-    """Return where a measure peaks and by how much the best rival beats the reference cover, by mixing parameter.
+    """Return a measure's peak position and the best rival's margin over the reference cover, by mixing parameter.
 
     Arguments:
         family: a key of :data:`LADDER_FAMILIES`.
-        measure: a measure the ladders score, e.g. ``'Q_ov'`` or ``'Q_dwo'``.
+        measure: a measure scored by the ladders, e.g. ``'Q_ov'`` or ``'Q_dwo'``.
         subset: one of :data:`LADDER_SUBSETS`.
         published_only: read the published realization alone.
 
@@ -382,7 +382,7 @@ def failure_size(
 def _failure_cells(rows: list[dict[str, Any]], family: str, measure: str, subset: str) -> list[FailureCell]:
     """Group ladder rows by requested mixing parameter and summarize one measure's failure in each."""
     if subset not in LADDER_SUBSETS:
-        msg = f'unknown subset {subset!r}; choose from {", ".join(LADDER_SUBSETS)}'
+        msg = f'unknown subset {subset!r}. Choose from {", ".join(LADDER_SUBSETS)}'
         raise ValueError(msg)
     rows = [row for row in rows if subset == 'all' or (row['overlap_pct'] == 0) == (subset == 'partition')]
     cells: dict[float | None, list[dict[str, Any]]] = defaultdict(list)
@@ -420,7 +420,7 @@ class LadderScale:
     family: str
     nodes: int
     graphs: int
-    # the graphs on which the planted cover scores at least as well as every rung of the merge and split ladders
+    # the graphs with the planted cover scoring at least as well as every rung of the merge and split ladders
     peaks: int
     # the fewest and most communities at Q_ov's maximum, and the fewest and most planted
     preferred_k: tuple[int, int]
@@ -462,7 +462,7 @@ class GranularityCell:
     graphs: int
     # the median ratio of Nicosia's null term to Newman's at the reference cover
     null_ratio: float
-    # by measure, the graphs on which the reference scores at least as well as every rung of both ladders
+    # by measure, the graphs with the reference scoring at least as well as every rung of both ladders
     peaks: dict[str, int]
     # by measure, the median of the best rival minus the reference (negative where the reference wins)
     score_gap: dict[str, float]
@@ -480,7 +480,7 @@ def granularity_cells(sweep: str = 'venues') -> list[GranularityCell]:
 
     """
     if sweep not in GRANULARITY_SWEEPS:
-        msg = f'unknown sweep {sweep!r}; choose from {", ".join(GRANULARITY_SWEEPS)}'
+        msg = f'unknown sweep {sweep!r}. Choose from {", ".join(GRANULARITY_SWEEPS)}'
         raise ValueError(msg)
     by_target: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for row in run(GRANULARITY_SWEEPS[sweep]):
@@ -511,19 +511,19 @@ class CpmWindows:
 
     family: str
     graphs: int
-    # the graphs on which some resolution puts the reference cover at or above every merge and random-split rung
+    # the graphs with some resolution putting the reference cover at or above every merge and random-split rung
     against_random_split: int
     # the same, with the structural split in place of the random one
     against_structural_split: int
 
 
 def _window_open(window: Any) -> bool:
-    """Return whether a CPM window ``[low, high]`` is non-empty (``low <= high``), where None is an open upper end."""
+    """Return whether a CPM window ``[low, high]`` is non-empty (``low <= high``), with None as an open upper end."""
     return window is not None and window[0] is not None and (window[1] is None or window[0] <= window[1])
 
 
 def cpm_windows(family: str = 'lfr', *, published_only: bool = False, partitions_only: bool = False) -> CpmWindows:
-    """Count a ladder family's graphs on which some CPM resolution puts the reference cover at or above every rung."""
+    """Count a ladder family's graphs with some CPM resolution putting the reference cover at or above every rung."""
     rows = _ladder_rows(family, published_only=published_only)
     if partitions_only:
         # the constant Potts model is a partition measure, reported where it is defined
@@ -540,7 +540,7 @@ def cpm_windows(family: str = 'lfr', *, published_only: bool = False, partitions
 class QlrOracleVerdict:
     """The verdict of the Q_lr oracle run."""
 
-    # the graphs Q_lr is scored on, and their counts of out-degree-zero nodes
+    # the graphs scored with Q_lr, and their counts of out-degree-zero nodes
     lfr_partitions: int
     dblp_subsamples: int
     lfr_dangling: int
@@ -588,7 +588,7 @@ def qlr_oracle() -> QlrOracleVerdict:
 class LinkCommunitiesReference:
     """The check of the link-communities reimplementation against `linkcomm`."""
 
-    # the graphs compared, and those on which the two agreed on the links kept, the cut height, and every cover
+    # the graphs compared, and those with the two agreeing on the links kept, the cut height, and every cover
     graphs: int
     agreed: int
     # the graphs compared, by kind: first-realization LFR graphs and `wiki-topcats` subsamples
@@ -650,7 +650,7 @@ def lazar_example() -> tuple[float, int, int]:
 
 def _eq_rows(family: str, ladders: str = EQ_LADDERS) -> list[dict[str, Any]]:
     if family not in EQ_FAMILIES:
-        msg = f'unknown family {family!r}; choose from {", ".join(EQ_FAMILIES)}'
+        msg = f'unknown family {family!r}. Choose from {", ".join(EQ_FAMILIES)}'
         raise ValueError(msg)
     return [row for row in run(ladders)['records'] if row.get('family', 'lfr') == family]
 
@@ -671,7 +671,7 @@ def eq_failure(
 
     """
     if measure not in EQ_MEASURES:
-        msg = f'unknown measure {measure!r}; choose from {", ".join(EQ_MEASURES)}'
+        msg = f'unknown measure {measure!r}. Choose from {", ".join(EQ_MEASURES)}'
         raise ValueError(msg)
     rows = _eq_rows(family)
     if pooled:
@@ -685,14 +685,14 @@ class EqAgreement:
 
     family: str
     graphs: int
-    # the graphs on which each measure's maximum over the reference and the merge ladder is coarser than the reference
+    # the graphs with each measure's maximum over the reference and the merge ladder coarser than the reference
     eq_coarser: int
     q_ov_coarser: int
-    # the graphs on which EQ's maximum is coarser than, the same as, or finer than Q_ov's
+    # the graphs with EQ's maximum coarser than, the same as, or finer than Q_ov's
     eq_coarser_than_q_ov: int
     same: int
     eq_finer_than_q_ov: int
-    # the graphs on which the reference cover beats every rung of both ladders
+    # the graphs with the reference cover beating every rung of both ladders
     eq_peaks: int
     q_ov_peaks: int
 
@@ -717,11 +717,11 @@ def eq_agreement(family: str = 'lfr') -> EqAgreement:
 
 @dataclass(frozen=True)
 class LadderChecks:
-    """The checks `scripts/validate_quality_measures.py` prints, for a measure over a set of graphs.
+    """The checks printed by `scripts/validate_quality_measures.py`, for a measure over a set of graphs.
 
     Each count is of graphs on which the planted cover scores at least as well as every cover on the named ladders.
-    The exceptions are `noise`, which counts graphs whose mean score never rises resolvably from one noise level to
-    the next (:func:`noise_readings`), and `beats_degenerate`, which counts those on which the planted cover scores
+    The exceptions are `noise`, which counts graphs with a mean score never rising resolvably from one noise level
+    to the next (:func:`noise_readings`), and `beats_degenerate`, which counts those with the planted cover scoring
     strictly above both one community and all singletons.
     """
 
@@ -746,7 +746,7 @@ class NoiseReading:
     stem: str
     measure: str
     requested_mu: float | None
-    # the first level whose mean rose above the level before it by more than the file's resolution, in standard
+    # the first level with a mean rising above the level before it by more than the file's resolution, in standard
     # errors of the difference of the two means, None where no rise is resolved
     first_rise: float | None
     # the smallest step down between adjacent levels, the reference first, in standard errors of the difference,
@@ -833,10 +833,10 @@ def single_draw_noise(measure: str, stems: Collection[str]) -> tuple[tuple[int, 
 def eq_checks(family: str = 'lfr', measure: str = 'EQ', subset: str = 'all', ladders: str = EQ_LADDERS) -> LadderChecks:
     """Count the validation script's checks for one measure of the EQ run."""
     if measure not in run(ladders)['measures']:
-        msg = f'unknown measure {measure!r}; {ladders} holds {", ".join(run(ladders)["measures"])}'
+        msg = f'unknown measure {measure!r}. {ladders} holds {", ".join(run(ladders)["measures"])}'
         raise ValueError(msg)
     if subset not in LADDER_SUBSETS:
-        msg = f'unknown subset {subset!r}; choose from {", ".join(LADDER_SUBSETS)}'
+        msg = f'unknown subset {subset!r}. Choose from {", ".join(LADDER_SUBSETS)}'
         raise ValueError(msg)
     rows = [
         row
@@ -886,8 +886,8 @@ def eq_structural_score_gap(family: str = 'lfr', measure: str = 'EQ', subset: st
 class QdsChecks:
     """Q_ds^ov's protocol verdicts over a mixing range of the two planted suites.
 
-    The counts follow :class:`LadderChecks`, and `one_community_preferred` counts graphs on which the whole-graph
-    cover scores at least as well as the planted one.
+    The counts follow :class:`LadderChecks`, and `one_community_preferred` counts graphs with the whole-graph
+    cover scoring at least as well as the planted one.
     """
 
     stratum: str
@@ -898,7 +898,7 @@ class QdsChecks:
     noise: int
     beats_degenerate: int
     one_community_preferred: int
-    # for each graph the structural ladder beats, the peak's community count minus the planted count
+    # for each graph beaten by the structural ladder, the peak's community count minus the planted count
     structural_offsets: tuple[int, ...]
     worst_structural_margin: float
 
@@ -918,7 +918,7 @@ def qds_oracle() -> dict[str, Any]:
     """Return the deposited oracle verdict."""
     verdict = run(QDS_LADDERS)['oracle']
     if not verdict['passed']:
-        msg = 'the deposited qds_ladders oracle did not pass; the producer should have refused this file'
+        msg = 'the deposited qds_ladders oracle did not pass. The producer should have refused this file'
         raise MissingResultError(msg)
     return verdict
 
@@ -961,16 +961,16 @@ def qds_checks(stratum: str = 'detectable') -> QdsChecks:
 
 @dataclass(frozen=True)
 class PublicQov:
-    """The values cdlib's `link_modularity` returns where Nicosia's definition fixes the answer."""
+    """The values returned by cdlib's `link_modularity` where Nicosia's definition fixes the answer."""
 
     cdlib_version: str
-    # the single-community cover of structureless G(n, p) graphs, which condition (i) requires to score zero
+    # the single-community cover of structureless G(n, p) graphs, required by condition (i) to score zero
     structureless_graphs: int
     structureless_low: float
     structureless_high: float
     # the largest magnitude this project's `modularity_ov` returns on the same covers
     coverchecks_structureless: float
-    # zero-overlap graphs of the published LFR suite, and those on which cdlib scores the single community above
+    # zero-overlap graphs of the published LFR suite, and those with cdlib scoring the single community above
     # the planted partition
     lfr_graphs: int
     lfr_single_above_planted: int
@@ -984,11 +984,11 @@ class PublicQov:
     # whether NetworkX refuses a cover and igraph takes partitions only
     networkx_refuses_cover: bool = False
     igraph_partition_only: bool = False
-    # every library's version as the check found it, and the day it ran (ISO)
+    # every library's version found by the check, and the day it ran (ISO)
     versions: tuple[tuple[str, str], ...] = ()
     checked: str = ''
-    # graph-tool, where installed: the covers given to its `modularity`, how many overlap, and the largest distance
-    # from Newman's modularity of the partition by shared memberships
+    # graph-tool, where installed: the covers given to its `modularity`, the number of overlapping ones, and the
+    # largest distance from Newman's modularity of the partition by shared memberships
     graph_tool_covers: int = 0
     graph_tool_overlapping: int = 0
     graph_tool_largest_difference: float = math.nan

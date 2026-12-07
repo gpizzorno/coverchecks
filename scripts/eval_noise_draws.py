@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Redraw the noise ladder of the validation protocol thirty times a level.
+"""Redraw the noise ladder of the validation protocol 30 times a level.
 
 python scripts/eval_noise_draws.py
 
@@ -42,7 +42,7 @@ LFR_DIR = ROOT / 'data' / 'lfr-benchmarks'
 DBLP_DIR = ROOT / 'data' / 'dblp-k60x10d'
 SEED = 42
 
-# the planted families' ladders, ten realisations each (`coverchecks.report.sources.LADDER_FAMILIES`)
+# the planted families' ladders, ten realizations each (`coverchecks.report.sources.LADDER_FAMILIES`)
 PLANTED = (
     'c9/qv_lfr_index.json',
     *(f'c9/qv_lfr_r{r:02d}_index.json' for r in range(1, 10)),
@@ -64,7 +64,7 @@ REPRODUCED = 1e-9
 
 
 def _lazar() -> Any:
-    """Return the definition-exact Lázár implementation from `check_public_q_ov.py`, as `eval_lazar_ladders.py` does."""
+    """Return the definition-exact Lázár implementation from `check_public_q_ov.py`, like `eval_lazar_ladders.py`."""
     spec = importlib.util.spec_from_file_location('public_q_ov', Path(__file__).parent / 'check_public_q_ov.py')
     assert spec is not None
     assert spec.loader is not None
@@ -75,7 +75,7 @@ def _lazar() -> Any:
 
 
 def measure_functions() -> dict[str, Any]:
-    """Return every measure by the name the ladder files give it, called as each producer calls it."""
+    """Return every measure by its name in the ladder files, wrapped in each producer's calling convention."""
     lazar = _lazar()
 
     def lazar_undirected(graph: nx.Graph, cover: dict[Any, list[Any]]) -> float:
@@ -95,14 +95,14 @@ def measure_functions() -> dict[str, Any]:
 
 
 def family_of(stem: str) -> str:
-    """Name the family a stem belongs to, which decides where its graph is loaded from."""
+    """Name the family of a stem, which decides the source of its graph."""
     if stem.startswith('dblp'):
         return 'dblp'
     return 'sbm' if 'sbm' in stem else 'lfr'
 
 
 def load(stem: str, dblp_dir: Path) -> tuple[nx.DiGraph, dict[Any, list[Any]]]:
-    """Load one graph and its reference cover, as the ladder producers do."""
+    """Load one graph and its reference cover, like the ladder producers."""
     family = family_of(stem)
     if family == 'dblp':
         from coverchecks.benchmarks.dblp import load_subsample  # noqa: PLC0415
@@ -121,7 +121,7 @@ def load(stem: str, dblp_dir: Path) -> tuple[nx.DiGraph, dict[Any, list[Any]]]:
 
 
 def jobs() -> dict[str, dict[str, Any]]:
-    """Collect, per graph, the measures to redraw and the deposited scores draw 0 must reproduce."""
+    """Collect, per graph, the measures to redraw and the deposited scores to be reproduced by draw 0."""
     wanted: dict[str, dict[str, Any]] = {}
 
     def add(row: dict[str, Any], measures: tuple[str, ...], source: str) -> None:
@@ -180,7 +180,7 @@ def redraw(job: dict[str, Any], dblp_dir: Path, draws: int) -> dict[str, Any]:
             if not math.isclose(mine[key], value, rel_tol=REPRODUCED, abs_tol=REPRODUCED):
                 msg = (
                     f'{job["stem"]}: draw 0 of {measure} at {key} is {mine[key]!r}, but the deposited ladder holds '
-                    f'{value!r}; the graph, the cover or the measure is not the one the ladder was scored with'
+                    f'{value!r}. The graph, the cover, or the measure is not the one used to score the ladder'
                 )
                 raise ValueError(msg)
 
@@ -235,7 +235,7 @@ def main() -> int:
         )
         + '\n',
     )
-    print(f'wrote {arguments.out} ({len(records)} graphs); draw 0 reproduces every deposited rung')
+    print(f'wrote {arguments.out} ({len(records)} graphs). Draw 0 reproduces every deposited rung')
     return 0
 
 

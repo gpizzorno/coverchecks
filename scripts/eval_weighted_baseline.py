@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Leiden on the weighted suite, with and without the weights, as the baseline of `tab:weight-arms`.
+"""Score Leiden on the weighted suite, with and without the weights, as the baseline for the methods run both ways.
 
 python scripts/eval_weighted_baseline.py [--out runs/wlfr_leiden_baseline.json]
 
@@ -23,7 +23,7 @@ RESOLUTIONS = (0.5, 1.0, 1.5, 2.0)
 # seeds per setting
 SEEDS = (42, 43, 44)
 
-# both arms, in the order the result file records them
+# both arms, in the result file's order
 MODES = ('weighted', 'unweighted')
 
 
@@ -68,7 +68,7 @@ def main() -> int:
 
     paths = sorted(args.data_dir.glob('wlfr_*.json.gz'))
     if not paths:
-        msg = f'no wlfr_*.json.gz in {args.data_dir} -- build with python scripts/build_lfr.py --weighted --prefix wlfr'
+        msg = f'no wlfr_*.json.gz in {args.data_dir}—build with python scripts/build_lfr.py --weighted --prefix wlfr'
         raise FileNotFoundError(msg)
 
     rows: list[dict[str, Any]] = []

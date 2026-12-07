@@ -80,7 +80,7 @@ def versus_family(
     """Test every overlapping method against one partitioning method on every suite of one size.
 
     The tests are made on one subset under one protocol, and are keyed by (method, suite). Under an `index` other
-    than Omega, the covers are still those Omega selects.
+    than Omega, the covers are still those selected by Omega.
     """
     keep = [pair for pair in SUBSETS if pair[0] == subset]
     tests = []

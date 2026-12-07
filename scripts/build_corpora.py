@@ -29,7 +29,7 @@ def main() -> int:
         '--planted-out',
         type=Path,
         default=Path('runs/planted_graphs.json'),
-        help='every planted graph from its suite index, the declared source of realised mu',
+        help='every planted graph from its suite index, the declared source of realized mu',
     )
     args = parser.parse_args()
 

@@ -152,7 +152,7 @@ def test_the_further_subsamples_pool_all_or_none(tmp_path: Path, monkeypatch: py
     assert compare.further_sweeps('email-eu-core', compare.C39_SWEEPS) == {}
     row = {'combination_id': 'c0', 'resolution': '1.0', 'gt_omega_mean': '0.5'}
     _write_sweep(Path(compare.C39_SWEEPS['Leiden'].format(stem=compare.FURTHER_SUBSAMPLES[0])), [row])
-    with pytest.raises(FileNotFoundError, match='collect them all'):
+    with pytest.raises(FileNotFoundError, match='Collect them all'):
         compare.further_sweeps('wikitopcats', compare.C39_SWEEPS)
     for pattern in compare.C39_SWEEPS.values():
         for stem in compare.FURTHER_SUBSAMPLES:

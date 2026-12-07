@@ -4,8 +4,8 @@
     python scripts/aggregate.py                       # runs/wtgt_sub0* -> runs/aggregated_gt
     python scripts/aggregate.py --prefix wt_sub --out runs/aggregated
 
-The `wtgt_*` runs carry ground-truth accuracy columns (`gt_f1`, `gt_omega`, `gt_onmi`) that
-the `wt_*` runs do not. `aggregate_runs` picks up whatever is present and warns about the rest,
+The `wtgt_*` runs carry ground-truth accuracy columns (`gt_f1`, `gt_omega`, `gt_onmi`) absent
+from the `wt_*` runs. `aggregate_runs` picks up the columns present and warns about the rest,
 so one script serves both.
 """
 

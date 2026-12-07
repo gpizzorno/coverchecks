@@ -19,12 +19,12 @@ def cluster_stats(
 ) -> dict[str, Any]:
     """Compute size, density, and temporal statistics for a cover.
 
-    The ``temporal_*`` entries need each entity's ``first_seen`` and ``last_seen``, which a plain
-    NetworkX graph does not carry, so they come from `node_attrs` or from node objects exposing
+    The ``temporal_*`` entries need each entity's ``first_seen`` and ``last_seen``, not carried by a plain
+    NetworkX graph, so they come from `node_attrs` or from node objects exposing
     ``.properties``, and are None when neither supplies them.
 
     Arguments:
-        graph: NetworkX graph the communities were detected on
+        graph: NetworkX graph used to detect the communities
         communities: Dict mapping community ID -> list of node IDs
         node_attrs: Optional ``{node: {'first_seen', 'last_seen'}}`` mapping for the temporal statistics
 
@@ -111,7 +111,7 @@ def gini(values: list[int]) -> float:
 
 
 def cover_shape(cover: Mapping[Any, Sequence[Any]], prefix: str = '') -> dict[str, float]:
-    """Summarize a cover's shape: how many communities, how big, and how overlapping.
+    """Summarize a cover's shape: the number of communities, their size, and their overlap.
 
     Arguments:
         cover: Community ID -> list of node IDs.

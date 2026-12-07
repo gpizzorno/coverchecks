@@ -15,7 +15,7 @@ from pathlib import Path
 
 from coverchecks.benchmarks import LFR_DIR, LFR_LARGE_DIR, generate_lfr
 
-# mu spans easy to nearly-undetectable; on spans none to half the nodes overlapping.
+# mu spans easy to nearly-undetectable; on spans none to half the nodes overlapping
 DEFAULT_MU = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6)
 DEFAULT_ON_FRACTION = (0.0, 0.1, 0.3, 0.5)
 
@@ -23,8 +23,8 @@ DEFAULT_ON_FRACTION = (0.0, 0.1, 0.3, 0.5)
 def stem_for(mu: float, on: int, om: int, topology: str = 'planted') -> str:
     """Return the file stem, e.g. ``lfr_mu20_on300_om2``, loaded as ``lfr:<stem>``.
 
-    A randomised topology is ``lfr_rand_on300_om2``: its mu shaped only the construction, and a stem
-    that named it would describe a mixing the graph does not have.
+    A randomized topology is ``lfr_rand_on300_om2``: its mu shaped only the construction, and a stem
+    that named it would describe a mixing absent from the graph.
     """
     if topology == 'random':
         return f'lfr_rand_on{on}_om{om}'
@@ -50,8 +50,8 @@ def _parser() -> argparse.ArgumentParser:
         '--max-degree',
         type=int,
         default=None,
-        help='largest degree; default 3 x average. Its internal share (1 - mu) x '
-        'max-degree must fit inside --max-community, which is what caps it on '
+        help='largest degree. Default 3 x average. Its internal share (1 - mu) x '
+        'max-degree must fit inside --max-community, which caps it on '
         'the dense rungs of the timing ladder',
     )
     parser.add_argument('--min-community', type=int, default=30)
@@ -60,7 +60,7 @@ def _parser() -> argparse.ArgumentParser:
         '--reciprocity',
         type=float,
         default=0.0,
-        help='fraction of edges given a reverse partner; wiki-topcats runs 28-43%%',
+        help='fraction of edges given a reverse partner. Wiki-topcats runs 28-43%%',
     )
     parser.add_argument('--weighted', action='store_true', help='attach edge weights')
     parser.add_argument(
@@ -68,7 +68,7 @@ def _parser() -> argparse.ArgumentParser:
         type=float,
         default=None,
         help='weight mixing, held constant across the mu sweep so the two channels stay '
-        'separable; default 0.3 (~2.3x internal/external). 0.5 is signal-free and '
+        'separable. Default 0.3 (~2.3x internal/external). 0.5 is signal-free and '
         'above that the signal inverts',
     )
     parser.add_argument(
@@ -76,8 +76,8 @@ def _parser() -> argparse.ArgumentParser:
         default=None,
         metavar='NAME',
         help='draw weights from data/weight-samples/NAME.json.gz (e.g. '
-        'enron-internal, advogato), tilted toward larger values inside '
-        'communities, instead of from the power law; implies '
+        'enron-internal, advogato), tilted towards larger values inside '
+        'communities, instead of from the power law. Implies '
         '--weighted',
     )
     parser.add_argument(
@@ -85,7 +85,7 @@ def _parser() -> argparse.ArgumentParser:
         choices=['planted', 'random'],
         default='planted',
         help='random: rewire every edge by degree-preserving swaps, so the planted '
-        'cover survives only in the weights; implies --weighted and '
+        'cover survives only in the weights. Implies --weighted and '
         'takes one --mu, which shapes only the construction',
     )
     parser.add_argument(
@@ -98,7 +98,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         '--large',
         action='store_true',
-        help=f'write to data/{LFR_LARGE_DIR} (gitignored), loaded as lfr-large:<stem>; '
+        help=f'write to data/{LFR_LARGE_DIR} (gitignored), loaded as lfr-large:<stem>, '
         'for the 10,000- and 50,000-node suites',
     )
     parser.add_argument('--seed', type=int, default=42)
@@ -107,7 +107,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def _resolve(parser: argparse.ArgumentParser, args: argparse.Namespace) -> list[float] | None:
-    """Apply the options that imply others; return the weight sample, if one was named."""
+    """Apply the options that imply others. Return the weight sample, if one was named."""
     sample = None
     if args.weight_sample is not None:
         from coverchecks.benchmarks.weight_samples import load_weight_sample  # noqa: PLC0415
@@ -124,7 +124,7 @@ def _resolve(parser: argparse.ArgumentParser, args: argparse.Namespace) -> list[
 
 
 def main() -> int:
-    """Generate every combination in the suite and report the realised properties."""
+    """Generate every combination in the suite and report the realized properties."""
     parser = _parser()
     args = parser.parse_args()
 
@@ -179,8 +179,8 @@ def main() -> int:
                 )
                 row = {'stem': stem, 'dataset': f'{dataset_prefix}:{stem}', **d}
                 if args.weighted:
-                    # the contrast parameter the weights were drawn with
-                    # `describe()` carries the realised share and contrast
+                    # the contrast parameter used to draw the weights
+                    # `describe()` carries the realized share and contrast
                     row['weight_mu'] = benchmark.params['weight_mu']
                 row.update({k: benchmark.params[k] for k in ('topology', 'weight_exponent') if k in benchmark.params})
                 summary.append(row)

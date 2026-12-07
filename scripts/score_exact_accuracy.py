@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Omega exactly on the 10,000-node and 50,000-node graphs where the sweeps sampled it.
+"""Score Omega exactly on the 10,000-node and 50,000-node graphs, wherever the sweeps sampled it.
 
     python scripts/score_exact_accuracy.py --list > /tmp/covers.txt     # the covers to pull from the cluster
     python scripts/score_exact_accuracy.py --workers 8                   # runs/omega_exact_large.json
@@ -7,7 +7,7 @@
 
 On graphs of 10,000 and 50,000 nodes the harness estimates Omega against the planted cover from two million node
 pairs wherever enumerating the pairs would need more than 8 GiB (`gt_omega_sampled_seeds`): the coarse settings of
-Leiden, CD-DAWN and ego-splitting, whose communities are giant.
+Leiden, CD-DAWN, and ego-splitting, with giant communities.
 """
 
 from __future__ import annotations
@@ -34,12 +34,12 @@ OUT = RUNS / 'omega_exact_large.json'
 SUITES = ('lfr10k-replicated', 'lfr50k-replicated')
 # where the moments are unaffordable
 ENUMERATE_GIB = 32.0
-# the reductions whose selected cell is scored exactly
+# the reductions with their selected cell scored exactly
 READINGS = ('selected_setting', 'heldout_graph_setting', 'heldout_mu_setting', 'default_setting')
 
 
 def _sampled_cells() -> list[tuple[Path, str]]:
-    """Return (run dir, combination id) for every sampled cell some reading of the large suites selects."""
+    """Return (run dir, combination id) for every sampled cell selected by some reading of the large suites."""
     cells: set[tuple[Path, str]] = set()
     for suite in SUITES:
         rows = json.loads((RUNS / cm.SUITES[suite]['out']).read_text())['rows']
@@ -114,13 +114,13 @@ def main() -> int:
     prefetch({d for d, _ in cells if has_covers(d)})
     missing = [f'{d.name}/{c}' for d, c in cells if find_cover(d, c) is None]
     if missing:
-        msg = f'{len(missing)} covers are not pulled, e.g. {missing[0]}; run with --list'
+        msg = f'{len(missing)} covers are not pulled, e.g. {missing[0]}. Run with --list'
         raise SystemExit(msg)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         scored = list(pool.map(score, [(str(d), c) for d, c in cells]))
     args.out.write_text(json.dumps({'cells': scored}, indent=1) + '\n')
     moved = max(abs(c['gt_omega_mean'] - c['recorded_mean']) for c in scored) if scored else 0.0
-    print(f'{len(scored)} cells scored exactly; the largest move of a cell mean is {moved:.5f}; wrote {args.out}')
+    print(f'{len(scored)} cells scored exactly. The largest move of a cell mean is {moved:.5f}. Wrote {args.out}')
     return 0
 
 

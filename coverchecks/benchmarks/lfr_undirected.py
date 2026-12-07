@@ -11,7 +11,7 @@ import networkx as nx
 
 from coverchecks.benchmarks.lfr import LFRBenchmark, _community_sizes
 
-# rematching passes for stubs whose pairing was a self-loop,
+# rematching passes for stubs with a pairing that was a self-loop,
 # a duplicate, or (external) internal
 _REMATCH_PASSES = 50
 
@@ -65,7 +65,7 @@ def _degree_sequence(count: int, exponent: float, low: float, high: int, rng: ra
 
 
 def _match(stubs: list[int], rng: random.Random, allowed: Callable[[int, int], bool]) -> list[tuple[int, int]]:
-    """Pair stubs at random into edges that `allowed(u, v)` accepts, and drop the rest."""
+    """Pair stubs at random into edges accepted by `allowed(u, v)`, and drop the rest."""
     edges: set[tuple[int, int]] = set()
     pending = list(stubs)
     for _ in range(_REMATCH_PASSES):
@@ -104,14 +104,14 @@ def generate_lfr_undirected(  # noqa: PLR0913
     a community larger than their internal degree, or else in the largest one with room, their
     internal degree capped to fit. A stub that cannot be matched without a self-loop, a duplicate
     edge, or (for an external stub) an internal edge is dropped. The defaults of `max_degree`,
-    `min_community`, and `max_community` are values Lancichinetti and Fortunato's comparative analysis
-    (2009:6, Physical Review E 80, 056117) gives for this benchmark.
+    `min_community`, and `max_community` are values given for this benchmark by Lancichinetti and Fortunato's
+    comparative analysis (2009:6, Physical Review E 80, 056117).
 
     Arguments:
         n_nodes: number of nodes.
         tau1: degree exponent (LFR's gamma).
         tau2: community-size exponent (LFR's beta), which may be 1.
-        mu: mixing parameter, whose realized value is `describe()['realised_mu']`.
+        mu: mixing parameter, with its realized value in `describe()['realised_mu']`.
         average_degree: target mean degree.
         max_degree: largest degree.
         min_community: smallest community size.

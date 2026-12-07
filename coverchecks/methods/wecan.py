@@ -16,12 +16,11 @@ import networkx as nx
 from coverchecks.tools import tools_dir
 
 _R_SCRIPT = Path(__file__).parent / 'wecan_run.R'
-# the R library `scripts/build_wecan_rlib.sh` builds
-# used when neither `r_libs` nor `$R_LIBS_USER` names another one
+# the R library built by `scripts/build_wecan_rlib.sh`
+# used when neither `r_libs` nor `$R_LIBS_USER` points to another one
 DEFAULT_RLIB = tools_dir() / 'rlib'
 
-# WECAN fails if the edge weights have too little variance
-# so we enforce a minimum spread
+# WECAN fails if the edge weights have too little variance, so a minimum spread is enforced
 _MIN_WEIGHT_SPREAD = 0.01
 
 # guards log(0) for zero or negative weights
@@ -38,7 +37,7 @@ class WecanDegenerateWeightsError(ValueError):
     def __init__(self, spread: float) -> None:
         """Explain that WECAN is a weighted method and cannot take an unweighted graph."""
         super().__init__(
-            f'edge weights have standard deviation {spread:.2e}, which WECAN cannot fit. '
+            f'edge weights have standard deviation {spread:.2e}, too small for WECAN to fit. '
             f'It is a *weighted* edge-clustering model: an unweighted graph (every weight 1.0) '
             f'gives it nothing to model and fails inside igraph with an unrelated message. '
             f'Use a weighted graph, e.g. generate_lfr(weighted=True).',
@@ -52,8 +51,8 @@ class WecanNotInstalledError(RuntimeError):
         """Build the error with a pointer to the install recipe."""
         super().__init__(
             f'{detail}\nRun `bash scripts/build_wecan_rlib.sh` to build the R library at {DEFAULT_RLIB}, '
-            f'or set R_LIBS_USER to one that already has WECAN and aLSEC; '
-            f'docs/wecan_setup.md records what the install takes.',
+            f'or set R_LIBS_USER to one that already has WECAN and aLSEC. '
+            f'docs/wecan_setup.md records the installation steps.',
         )
 
 
@@ -81,23 +80,23 @@ def wecan(  # noqa: PLR0913
         graph: NetworkX graph. An undirected one is sent as both arcs of every edge.
         weight: Edge attribute to use as weight. None gives every edge weight 1.0 and so raises
             :class:`WecanDegenerateWeightsError`.
-        max_clusters: `K`, an upper bound on the number of clusters, which the sparse finite mixture prunes.
+        max_clusters: `K`, an upper bound on the number of clusters, pruned by the sparse finite mixture.
         latent_dim: `p`, the dimension of the latent sending and receiving space.
         noise_mean: Prior mean for the noise component.
         distribution: Weight family. Only 'Normal' works, since 'Poisson' fails inside the package.
         log_weights: Fit the Normal to `log(weight)`, the paper's log-normal model of the non-noisy edges. With
             raw weights the fit fails on larger graphs.
-        max_iter: EM iterations, 1000 by the package's default. Too few under-select clusters.
+        max_iter: EM iterations, 1,000 by the package's default. Too few under-select clusters.
         max_iter_vb: Variational Bayes iterations per EM step.
         min_community_size: Drop communities below this.
-        drop_noise: Discard the noise cluster, the edges the model fits to no structure, rather than return it as
+        drop_noise: Discard the noise cluster, the edges fitted by the model to no structure, rather than return it as
             a community.
         seed: Passed to R's RNG.
         r_libs: Extra R library path. Defaults to `$R_LIBS_USER`, then :data:`DEFAULT_RLIB`.
         timeout: Seconds before the R process is killed.
 
     Returns:
-        Community ID -> list of node IDs, nodes free to appear in several. A node whose every edge is noise
+        Community ID -> list of node IDs, nodes free to appear in several. A node with only noise edges
         appears in none.
 
     """

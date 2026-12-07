@@ -10,7 +10,7 @@ from coverchecks.metrics.covers import Cover
 def directed_modularity(graph: nx.DiGraph, communities: Cover) -> float:  # noqa: C901
     """Calculate the directed modularity DQ of a cover of a directed graph.
 
-    The measure of Leicht and Newman (2008), as Li (2019) uses it, is
+    The measure of Leicht and Newman (2008), in the form used by Li (2019), is
 
         DQ = (1/m) * sum_c [ I_c - (c_out * c_in) / m ]
 

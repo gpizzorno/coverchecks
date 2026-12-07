@@ -114,7 +114,7 @@ def _write(tmp_path: Path, monkeypatch, rows: list[dict], suite: str = 'lfr-om2'
 
 
 def test_two_distinct_values_cannot_be_ranked(tmp_path: Path, monkeypatch) -> None:
-    """With two distinct values, Spearman's rho is a two-group split and returns +-1 on almost any input."""
+    """With two distinct values, Spearman's rho is a two-group split and returns ±1 on almost any input."""
     rows = [_row('OSLOM', 'g', a, s, setting=i)
             for i, (a, s) in enumerate([(0.1, 0.6), (0.2, 0.6), (0.3, 1.0), (0.4, 1.0)])]
     _write(tmp_path, monkeypatch, rows)

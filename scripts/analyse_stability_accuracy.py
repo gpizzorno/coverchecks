@@ -24,7 +24,7 @@ from coverchecks.datasets import load_ground_truth
 from coverchecks.diagnostics import DEBRIS_SIZE, GIANT_SHARE, SIZE_FLOOR, resolution
 from coverchecks.metrics.covers import nodes_to_comms_dict
 
-# results.csv column -> the name it is written under. Seed means throughout.
+# results.csv column -> the name it is written under. Seed means throughout
 COLUMNS: dict[str, str] = {
     'gt_omega_mean': 'accuracy',
     'gt_onmi_mean': 'accuracy_onmi',
@@ -36,7 +36,7 @@ COLUMNS: dict[str, str] = {
     'detected_n_communities': 'k',
     'detected_overlap_pct': 'overlap_pct',
 }
-# seed agreements a sweep computes only when its config asks (`coverchecks.scoring.STABILITY_METRICS`)
+# seed agreements computed by a sweep only when its config asks (`coverchecks.scoring.STABILITY_METRICS`)
 OPTIONAL_COLUMNS: dict[str, str] = {
     'onmi_mean': 'stability_onmi',
     'onmi_max_mean': 'stability_onmi_max',
@@ -45,7 +45,7 @@ OPTIONAL_COLUMNS: dict[str, str] = {
 
 
 def _compare_methods() -> Any:
-    """Load the comparison script, whose suite definitions this reads."""
+    """Load the comparison script, for its suite definitions."""
     spec = importlib.util.spec_from_file_location('compare_methods', Path(__file__).parent / 'compare_methods.py')
     assert spec is not None
     assert spec.loader is not None
@@ -91,14 +91,14 @@ def cover_shape(covers: list[dict[str, list[Any]]], n_nodes: int | None = None) 
     return {key: statistics.fmean(seed[key] for seed in per_seed) for key in per_seed[0]} if per_seed else {}
 
 
-# the shape columns the harness records per setting
+# the shape columns recorded by the harness per setting
 RECORDED_SHAPE = {'debris_pct': 'shape_debris_pct_mean', 'k_above_floor': 'shape_k_above_floor_mean'}
 
 
 def _recorded_shape(row: dict[str, str]) -> dict[str, float]:
-    """Return the shape quantities the sweep recorded itself, or none where it did not record them.
+    """Return the shape quantities recorded by the sweep itself, or none where it did not record them.
 
-    Only the two the harness computes: `placed`, `largest` and the resolution measures need the covers.
+    Only the two computed by the harness: `placed`, `largest`, and the resolution measures need the covers.
     """
     if not all(row.get(column) for column in RECORDED_SHAPE.values()):
         return {}
@@ -172,7 +172,7 @@ def main() -> int:
         '--out',
         type=Path,
         default=None,
-        help="default: runs/stability_accuracy<suffix>.json, the suffix the suite's method comparison carries",
+        help="default: runs/stability_accuracy<suffix>.json, the suffix carried by the suite's method comparison",
     )
     args = parser.parse_args()
 

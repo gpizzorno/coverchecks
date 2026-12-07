@@ -30,7 +30,7 @@ from coverchecks.scoring import score_parameter_set
 
 needs_binary = pytest.mark.skipif(
     not DEFAULT_BINARY.exists(),
-    reason=f'OSLOM binary not built at {DEFAULT_BINARY} -- run scripts/build_oslom.sh',
+    reason=f'OSLOM binary not built at {DEFAULT_BINARY}—run scripts/build_oslom.sh',
 )
 
 

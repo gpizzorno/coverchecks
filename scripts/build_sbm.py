@@ -25,7 +25,7 @@ def stem_for(mu: float, on: int, om: int) -> str:
 
 
 def main() -> int:
-    """Generate every combination in the suite and report the realised properties."""
+    """Generate every combination in the suite and report the realized properties."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--data-dir', default='data')
     parser.add_argument('--n-nodes', type=int, default=1000)

@@ -28,8 +28,8 @@ from coverchecks.scoring import _score_against_reference
 # communities below this many members are debris on real data, not structure
 REAL_DATA_SIZE_FLOOR = 20
 
-# `BAND` is the mixing range the wiki-topcats subsamples occupy
-# `DETECTABLE_MU` bounds the range OSLOM's wins are confined to
+# `BAND` is the mixing range occupied by the wiki-topcats subsamples
+# `DETECTABLE_MU` bounds the range holding all of OSLOM's wins
 BAND = (0.3, 0.65)
 DETECTABLE_MU = 0.5
 HARD_MU = 0.5
@@ -75,7 +75,7 @@ def coverage_is_inert(frame: pd.DataFrame) -> None:
 
 
 def werw_arms_hurt(frame: pd.DataFrame) -> None:
-    """Print each WERW arm paired against the control on the same graph, threshold and coverage."""
+    """Print each WERW arm paired against the control on the same graph, threshold, and coverage."""
     print('== 11.2  WERW arms, paired against werw=none')
     key = ['stem', 'threshold', 'coverage']
     for label, subset in (('all graphs', frame), (f'mu >= {HARD_MU}', frame[frame.mu >= HARD_MU])):
@@ -126,7 +126,7 @@ def versus_leiden(frame: pd.DataFrame) -> None:
 
 
 def wikitopcats_size_floor() -> None:
-    """Re-score the wiki-topcats covers under a size floor; needs the covers, not just the CSV."""
+    """Re-score the wiki-topcats covers under a size floor. Needs the covers, not just the CSV."""
     print('== 11.5  wiki-topcats: is the fragmentation debris or collapse?')
     totals = defaultdict(list)
     for sub in [f'sub{i:02d}' for i in range(5)]:
@@ -141,7 +141,7 @@ def wikitopcats_size_floor() -> None:
         node_to_comms = raw[0] if isinstance(raw, list) else raw
 
         # JSON object keys are always strings; the graph's nodes are not. Without this cast no
-        # node matches the ground truth and every score is 0.0000.
+        # node matches the ground truth and every score is 0.0000
         cast = type(nodes[0])
         communities = defaultdict(list)
         for node, labels in node_to_comms.items():
@@ -200,12 +200,12 @@ def _spread(records: list[dict[str, Any]], axis: str, score: str) -> dict[str, A
 WEIGHTED_DEPTH = (10.0, 50.0)
 
 
-#: the two-membership LFR suite at 1,000 nodes: 36 graphs in ten realisations
+#: the two-membership LFR suite at 1,000 nodes: 36 graphs in ten realizations
 LFR_GRAPHS = 360
 
 
 def oslom_grid() -> dict[str, dict[tuple[float, float], float]]:
-    """Return OSLOM's accuracy at every setting of every graph of the LFR suite, from the sweeps the comparison pools.
+    """Return OSLOM's accuracy at every setting of every graph of the LFR suite, from the comparison's pooled sweeps.
 
     The comparison's own pooling (`compare_methods.SUITES['lfr-om2-replicated']`): the first sweep and its replicates
     (`oslom_`, `pall_oslom_`) and every continuation of the grid (`poxt_`, `poth_`, `potp_`), the control arm only, each
@@ -244,7 +244,7 @@ def _grid_records(
     *,
     first_only: bool = False,
 ) -> list[dict[str, Any]]:
-    """Flatten :func:`oslom_grid`, every realisation or realisation 0 alone (labels without an `rNN_` prefix)."""
+    """Flatten :func:`oslom_grid`, every realization or realization 0 alone (labels without an `rNN_` prefix)."""
     return [
         {'threshold': threshold, 'coverage': coverage, 'gt_omega_mean': score}
         for label, cells in grid.items()
@@ -254,11 +254,11 @@ def _grid_records(
 
 
 def replicated_inertness(grid: dict[str, dict[tuple[float, float], float]]) -> dict[str, list[dict[str, Any]]]:
-    """Return the same spreads over every realisation of both suites, on OSLOM's full grid.
+    """Return the same spreads over every realization of both suites, on OSLOM's full grid.
 
-    The unweighted suite is OSLOM's whole grid as the comparison pools it (:func:`oslom_grid`), each setting a mean over
-    five seeds; the weighted suite is `runs/weighted_battery.json` at depth 10/50, both configurations, each setting a
-    mean over twenty seeds, on its own grid of 15 settings. The first realisation's spreads stay under `inertness`.
+    The unweighted suite is OSLOM's whole grid pooled by the comparison (:func:`oslom_grid`), each setting a mean over
+    five seeds. The weighted suite is `runs/weighted_battery.json` at depth 10/50, both configurations, each setting a
+    mean over 20 seeds, on its own grid of 15 settings. The first realization's spreads stay under `inertness`.
     """
     control = _grid_records(grid)
     battery = json.loads(Path('runs/weighted_battery.json').read_text())
@@ -276,9 +276,9 @@ def replicated_inertness(grid: dict[str, dict[tuple[float, float], float]]) -> d
                     'gt_omega': float(cell[arm][accuracy]),
                 },
             )
-    # every setting of every weighted graph realisation
+    # every setting of every weighted graph realization
     if any(len(records) != 15 * 160 for records in weighted.values()):
-        msg = f'expected every setting of every weighted realisation, found {[len(r) for r in weighted.values()]}'
+        msg = f'expected every setting of every weighted realization, found {[len(r) for r in weighted.values()]}'
         raise SystemExit(msg)
     return {
         'unweighted suite': [_spread(control, axis, 'gt_omega_mean') for axis in ('threshold', 'coverage')],
@@ -289,7 +289,7 @@ def replicated_inertness(grid: dict[str, dict[tuple[float, float], float]]) -> d
     }
 
 
-# the stratum at which De Meo et al. report the scheme's gain (`sources.WERW_STRATA`).
+# the stratum of the scheme's gain reported by De Meo et al. (`sources.WERW_STRATA`)
 REPORTED_MU = 0.6
 
 
@@ -301,11 +301,11 @@ def unit_weight_arm(frame: pd.DataFrame) -> dict[str, Any]:
     cost of passing weights at all, which separates the scheme's weights from the method's weighted code path.
 
     The sweeps rerun the control so that the arm is paired within one run. The rerun must equal the study's own
-    control, row for row, for the arm to stand in the table beside variants paired with the study's control; it is
+    control, row for row, for the arm to stand in the table beside variants paired with the study's control. It is
     refused otherwise.
 
     Arguments:
-        frame: the study's sweep, as :func:`load_lfr` returns it.
+        frame: the study's sweep, returned by :func:`load_lfr`.
 
     Returns:
         The arm's record in the form of a `werw_arms` entry, with its differences by mixing range and the mean
@@ -370,10 +370,10 @@ def configuration_record(frame: pd.DataFrame) -> dict[str, Any]:
     """Collect information about configuring the detector.
 
     Arguments:
-        frame: the LFR sweep, as :func:`load_lfr` returns it.
+        frame: the LFR sweep, returned by :func:`load_lfr`.
 
     Returns:
-        A JSON-serialisable record of the WERW arms and the parameter spreads.
+        A JSON-serializable record of the WERW arms and the parameter spreads.
 
     """
     key = ['stem', 'threshold', 'coverage']
@@ -402,7 +402,7 @@ def configuration_record(frame: pd.DataFrame) -> dict[str, Any]:
             },
         )
 
-    # realisation 0 over OSLOM's whole grid
+    # realization 0 over OSLOM's whole grid
     grid = oslom_grid()
     control = _grid_records(grid, first_only=True)
     weighted = json.loads(Path('runs/wlfr_oslom.json').read_text())

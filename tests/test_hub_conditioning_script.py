@@ -57,7 +57,7 @@ def test_an_unknown_connector_fails_loudly(integer_graph: nx.DiGraph) -> None:
     cover = {'a': [0, 1, 2], 'b': [3, 4, 5]}
     profile = connector_profile(integer_graph, cover, [0, 3])
 
-    with pytest.raises(SystemExit, match='not among the profiled candidates'):
+    with pytest.raises(SystemExit, match='not amongst the profiled candidates'):
         resolve('nobody@example.com', profile, 'test')
 
 

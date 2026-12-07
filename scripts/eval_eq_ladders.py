@@ -48,7 +48,7 @@ def main() -> int:
     qv = _validation()
     qv.measures = eq_and_q_ov
     qv.RANDOM_MERGES_ON_EVERY_COVER = True  # the table counts this ladder on every graph
-    qv.cpm_windows = lambda _record: {}  # the CPM window needs counts these two measures do not record
+    qv.cpm_windows = lambda _record: {}  # the CPM window needs counts not recorded by these two measures
     records = qv._lfr_records('index.json')  # noqa: SLF001
     for directory in args.dblp:
         dblp = qv._dblp_records(directory)  # noqa: SLF001

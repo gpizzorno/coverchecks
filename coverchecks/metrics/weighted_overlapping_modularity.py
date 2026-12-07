@@ -19,7 +19,7 @@ def _community_strengths(
 
     `s_in` and `s_out` are the members' total in- and out-strength over the *whole* graph, and
     `internal` is `sum_{u,v in C} W(u,v)`. On an undirected graph the two strengths coincide and
-    every internal edge counts twice, as Kumar and Dohare's definition requires.
+    every internal edge counts twice, a requirement of Kumar and Dohare's definition.
     """
     if isinstance(graph, nx.DiGraph):
         s_in = float(sum(d for _, d in graph.in_degree(members, weight=weight)))
@@ -55,7 +55,7 @@ def modularity_dwo(
     stay internal.
 
     Arguments:
-        graph: The graph the cover was computed on.
+        graph: The graph used to compute the cover.
         communities: Community ID -> member list. Members absent from the graph are ignored.
         weight: Edge attribute holding the weight, or None to treat every edge as weight 1.
 
@@ -78,7 +78,7 @@ def modularity_wo(
         Q_wo(K) = (1/|K|) sum_C [ 1 - (sum_{v in C} |m_v|) / (|C|.|K|) ] . d_int(C) / d(C)
 
     with `d_int(C) = sum_{u,v in C} W(u,v)` and `d(C) = sum_{u in C, v in V} W(u,v)`. On a graph
-    where every edge has a reciprocal of equal weight, it equals Q_dwo exactly.
+    with a reciprocal of equal weight for every edge, it equals Q_dwo exactly.
     """
     return _kumar_modularity(graph, communities, weight, directed=False)
 

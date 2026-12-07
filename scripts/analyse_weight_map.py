@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consolidate the contrast and weights-only suites, which locate where withholding the edge weights stops helping.
+"""Consolidate the contrast and weights-only suites, which locate the point at which withholding the edge weights stops helping.
 
 python scripts/analyse_weight_map.py --workers 8      # runs/weight_map.json
 
@@ -35,7 +35,7 @@ GRID: dict[str, list[list[float]]] = {
     'OSLOM': [[threshold, coverage] for threshold in (0.05, 0.1, 0.2) for coverage in (0.1, 0.3, 0.5, 0.7, 0.9)],
     'Leiden': [[resolution] for resolution in (0.5, 1.0, 1.5, 2.0)],
 }
-# what each suite must hold, per method: graphs (realisations x cells) and settings per depth
+# the contents required of each suite, per method: graphs (realizations x cells) and settings per depth
 EXPECTED_GRAPHS = {'map': 1400, 'weight-only': 640}
 EXPECTED_SETTINGS = {'OSLOM': 15, 'Leiden': 4}
 MAP = re.compile(r'(?:(?P<real>r0\d)_)?(?P<graph>wmu(?P<wmu>\d+)_lfr_mu(?P<mu>\d+)_on(?P<on>\d+)_om2)$')
@@ -48,7 +48,7 @@ COMMUNITIES = {'s': '30-100', 'l': '150-300'}
 
 
 def identify(stem: str) -> dict[str, Any]:
-    """Name the suite, graph and design point a sweep's dataset stem encodes."""
+    """Name the suite, graph, and design point encoded by a sweep's dataset stem."""
     if match := MAP.match(stem):
         return {
             'suite': 'map',

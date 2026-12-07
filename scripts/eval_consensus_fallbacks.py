@@ -45,7 +45,7 @@ def final_ensemble(cell_dir: Path, restore: dict[str, Any]) -> tuple[dict[str, A
         The report, and one cover per retained run of the final ensemble.
 
     Raises:
-        KeyError: if a stored node id names no node of the graph.
+        KeyError: if a stored node id points to no node of the graph.
         ValueError: if the retention is incomplete.
 
     """
@@ -70,7 +70,7 @@ def main() -> int:
     parser.add_argument(
         '--prefix',
         default='advogato_undir_c17_',
-        help='the retained sweep; its streams are <prefix>consensus_tau*_s*',
+        help='the retained sweep. Its streams are <prefix>consensus_tau*_s*',
     )
     parser.add_argument('--out', type=Path, default=Path('runs/consensus_fallbacks.json'))
     args = parser.parse_args()

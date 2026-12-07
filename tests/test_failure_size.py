@@ -67,7 +67,7 @@ def test_nothing_peaks_on_the_dblp_partition_reference() -> None:
 
 
 def test_an_unknown_subset_is_refused() -> None:
-    with pytest.raises(ValueError, match='choose from'):
+    with pytest.raises(ValueError, match='Choose from'):
         sources.failure_size('lfr', 'Q_ov', 'some')
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collapse any method's covers to one membership per node, on any planted suite.
 
-# the graphs a suite holds for a method, numbered for an array
+# the graphs held by a suite for a method, numbered for an array
 python scripts/eval_collapse_methods.py --method ego-splitting --suite lfr50k-replicated --runs-dir runs --list
 # one array element: graphs (element - 1) * per_task + 1 .. element * per_task, one JSON each
 python scripts/eval_collapse_methods.py --method ego-splitting --suite lfr50k-replicated \
@@ -34,7 +34,7 @@ METRICS = ('omega', 'onmi', 'f1')
 
 
 def _sibling(name: str) -> Any:
-    """Import a sibling script as a module, as `eval_partition_ceiling.py` imports `compare_methods.py`."""
+    """Import a sibling script as a module, like `eval_partition_ceiling.py`'s import of `compare_methods.py`."""
     spec = importlib.util.spec_from_file_location(name, Path(__file__).parent / f'{name}.py')
     assert spec is not None
     assert spec.loader is not None
@@ -77,7 +77,7 @@ def assigned_by_planted(cover: dict[Any, list[Any]], truth: dict[Any, list[Any]]
 
 
 def overlapping_memberships(cover: dict[Any, list[Any]], truth: dict[Any, list[Any]]) -> dict[str, float | None]:
-    """Membership recall over the nodes planted in several communities, and precision over those detected in several."""
+    """Membership recall over nodes planted in multiple communities, and precision over those detected in multiple."""
     detected, planted = _held(cover), _held(truth)
     forward, backward = rec._best_match(cover, truth), rec._best_match(truth, cover)  # noqa: SLF001
     wanted = [(node, t) for node, held in planted.items() if len(held) > 1 for t in held]
@@ -102,7 +102,7 @@ def _mean_dicts(records: Sequence[Mapping[Any, float | None]]) -> dict[Any, floa
 
 
 def measure(stem: str, dirs: tuple[Path, ...], data_dir: str, seed: int, *, with_ceiling: bool) -> dict[str, Any]:
-    """Score every setting of one graph's pooled grid, detected and collapsed, and what the selected setting recovers."""
+    """Score every setting of one graph's pooled grid, detected and collapsed, and the selected setting's recovery."""
     manifest = json.loads((dirs[0] / 'manifest.json').read_text())
     graph = load_dataset(manifest['dataset'], data_dir, manifest.get('dataset_options'))
     truth = load_ground_truth(manifest['dataset'], data_dir)
@@ -140,7 +140,7 @@ def measure(stem: str, dirs: tuple[Path, ...], data_dir: str, seed: int, *, with
     if not settings:
         msg = f'{stem}: no settings in {[d.name for d in dirs]}'
         raise ValueError(msg)
-    # the first of tied settings wins, in sweep order, as `compare_methods.selected_row` breaks ties
+    # the first of tied settings wins, in sweep order, like the tie-break in `compare_methods.selected_row`
     selected = max(range(len(settings)), key=lambda i: (settings[i]['detected']['omega'], -i))
     reselected = max(range(len(settings)), key=lambda i: (settings[i]['collapsed']['omega'], -i))
     run_dir, combination = covers_of[selected]
@@ -170,7 +170,7 @@ def measure(stem: str, dirs: tuple[Path, ...], data_dir: str, seed: int, *, with
 
 
 def measure_selected(stem: str, dirs: tuple[Path, ...], data_dir: str) -> dict[str, Any]:
-    """Return only what the setting the matched protocol selects recovers, read from the sweeps' rows."""
+    """Return only the recovery of the setting selected by the matched protocol, read from the sweeps' rows."""
     manifest = json.loads((dirs[0] / 'manifest.json').read_text())
     truth = load_ground_truth(manifest['dataset'], data_dir)
     assert truth is not None
@@ -207,7 +207,7 @@ def measure_selected(stem: str, dirs: tuple[Path, ...], data_dir: str) -> dict[s
 
 
 def merge(directory: Path, out: Path) -> int:
-    """Gather one directory's per-graph files into one, sorted as the comparison files are."""
+    """Gather one directory's per-graph files into one, sorted like the comparison files."""
     records = [json.loads(path.read_text()) for path in sorted(directory.glob('*.json'))]
     meta = json.loads((directory / 'META').read_text()) if (directory / 'META').exists() else {}
     payload = {**meta, 'graphs': sorted(records, key=lambda r: (r['mu'], r['planted_overlap'], r['stem']))}
@@ -217,7 +217,7 @@ def merge(directory: Path, out: Path) -> int:
 
 
 def _measure_element(args: argparse.Namespace, found: dict[str, tuple[Path, ...]], mine: list[str]) -> None:
-    """Measure, write and report each graph of one array element, skipping any already written."""
+    """Measure, write, and report each graph of one array element, skipping any already written."""
     for stem in mine:
         out = args.out_dir / f'{stem}.json'
         if out.exists():
@@ -239,7 +239,7 @@ def _measure_element(args: argparse.Namespace, found: dict[str, tuple[Path, ...]
             continue
         s, r = record['settings'][record['selected']], record['settings'][record['reselected']]
         print(
-            f'{stem}: {len(record["settings"])} settings; selected omega {s["detected"]["omega"]:.4f} '
+            f'{stem}: {len(record["settings"])} settings. Selected omega {s["detected"]["omega"]:.4f} '
             f'(sweep {s["sweep_gt_omega_mean"]}), collapsed there {s["collapsed"]["omega"]:.4f}, '
             f're-selected collapsed {r["collapsed"]["omega"]:.4f}',
             flush=True,
@@ -249,14 +249,14 @@ def _measure_element(args: argparse.Namespace, found: dict[str, tuple[Path, ...]
 def main() -> int:
     """List, measure an array element's graphs, or merge."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--method', help="a method as compare_methods names it, e.g. 'ego-splitting' or 'CoDA'")
+    parser.add_argument('--method', help="a method by its compare_methods name, e.g. 'ego-splitting' or 'CoDA'")
     parser.add_argument('--suite', help='a suite of compare_methods.SUITES, e.g. lfr50k-replicated')
     parser.add_argument(
         '--runs-dir',
         type=Path,
         action='append',
         default=None,
-        help='a run root; repeat it for each root the sweeps are spread over',
+        help='a run root. Repeat it for each root holding some of the sweeps',
     )
     parser.add_argument('--data-dir', default='data')
     parser.add_argument('--list', action='store_true', help='print the graphs, numbered, and exit')
@@ -284,7 +284,7 @@ def main() -> int:
             parser.error('--merge needs --out')
         return merge(args.merge, args.out)
     if not (args.method and args.suite and args.runs_dir):
-        parser.error('--method, --suite and at least one --runs-dir are required')
+        parser.error('--method, --suite, and at least one --runs-dir are required')
     if args.suite not in cm.SUITES or args.method not in cm.SUITES[args.suite]['sweep']:
         parser.error(f'{args.method!r} has no sweeps in suite {args.suite!r}')
     found = graphs(args.runs_dir, args.suite, args.method)
@@ -293,7 +293,7 @@ def main() -> int:
         for i, stem in enumerate(stems, start=1):
             print(f'{i}\t{stem}\t{" ".join(d.name for d in found[stem])}')
         elements = -(-len(stems) // args.per_task)
-        print(f'{len(stems)} graphs; at --per-task {args.per_task}: --array=1-{elements}', file=sys.stderr)
+        print(f'{len(stems)} graphs. At --per-task {args.per_task}: --array=1-{elements}', file=sys.stderr)
         return 0
     if args.out_dir is None:
         parser.error('--out-dir is required to measure')

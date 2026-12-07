@@ -29,7 +29,7 @@ from coverchecks.metrics.overlapping_modularity import modularity_ov
 SEEDS = (42, 43, 44, 45, 46)
 # re-attach wherever the hub touches this share of a community
 REATTACH_SHARE = 0.25
-# how many top-degree nodes the last arm removes
+# the number of top-degree nodes the last arm removes
 TOP_HUBS = 5
 DEBRIS_MAX = 5
 # seconds per OSLOM call, as `scripts/eval_diagnostics.py`
@@ -47,7 +47,7 @@ def _neighbours(graph: nx.DiGraph, node: Any) -> set:
 
 
 def connector_profile(graph: nx.Graph, cover: dict[Any, list[Any]], candidates: list[Any]) -> list[dict[str, Any]]:
-    """Measure how many communities each candidate touches, against how many it is placed in.
+    """Measure the number of communities each candidate touches, against the number it is placed in.
 
     Arguments:
         graph: the corpus.
@@ -95,23 +95,23 @@ def _arm(  # noqa: PLR0913
     dataset: str = 'graph',
     timeout: int = OSLOM_TIMEOUT,
 ) -> dict[str, Any]:
-    """Measure one conditioning rule over `seeds`, scoring against the graph the hub lives in.
+    """Measure one conditioning rule over `seeds`, scoring against the graph holding the hub.
 
     Arguments:
-        graph: the graph detection runs on--the hub may already be removed from it.
+        graph: the graph used for detection--the hub may already be removed from it.
         label: the arm's name.
-        hub: the connector node this rule is defined around.
-        scored_on: the graph modularity is measured against, when it differs from `graph`.
-        reattach_rule: None, 'adjacency', 'degree' or 'er'.
+        hub: the connector node at the centre of this rule.
+        scored_on: the graph used to measure modularity, when it differs from `graph`.
+        reattach_rule: None, 'adjacency', 'degree', or 'er'.
         seeds: the seeds to average over.
-        oslom_runs: overrides OSLOM's `-r`/`-hr` together, as `coverchecks.diagnostics` does.
+        oslom_runs: overrides OSLOM's `-r`/`-hr` together, like `coverchecks.diagnostics`.
         oslom_higher_runs: `-hr` apart from `-r`, for the depth ladder.
         keep_covers: a directory to write every seed's cover to, or None to keep nothing.
         dataset: the corpus name, used to name kept covers.
         timeout: seconds per OSLOM call.
 
     Returns:
-        One row of the hub-conditioning table. Beside the means the table prints, the row
+        One row of the hub-conditioning table. Beside the means printed by the table, the row
         carries every seed's own figures (`per_seed`) and every pair of seeds' agreement
         (`agreement_pairs`), with jackknife and seed-bootstrap intervals on the stability
         figures.
@@ -220,9 +220,9 @@ def hub_conditioning(  # noqa: PLR0913
 
     Arguments:
         graph: the corpus, weights already stripped.
-        hub: the connector the re-attachment rules are defined around.
+        hub: the connector at the centre of the re-attachment rules.
         top: the highest-degree nodes, for the bulk-removal arm.
-        seeds: the seeds each arm averages over.
+        seeds: the seeds averaged over by each arm.
         oslom_runs: OSLOM's `-r`/`-hr`, or None for its own 10/50.
         oslom_higher_runs: OSLOM's `-hr` apart from `-r`.
         rules: 1-based positions in the plan below to run, or None for all six.
@@ -292,7 +292,7 @@ def rule_indices(rules: list[int] | None) -> list[int]:
 
 
 def _checked_rules(parser: argparse.ArgumentParser, args: argparse.Namespace) -> list[int]:
-    """Refuse an incomplete depth or a bad rule list before any detection; return the rules."""
+    """Refuse an incomplete depth or a bad rule list before any detection. Return the rules."""
     if args.oslom_higher_runs is not None and args.oslom_runs is None:
         parser.error('--oslom-higher-runs needs --oslom-runs, so the depth is stated in full')
     try:
@@ -303,7 +303,7 @@ def _checked_rules(parser: argparse.ArgumentParser, args: argparse.Namespace) ->
 
 
 def _resolve(requested: str | None, profile: list[dict[str, Any]], dataset: str) -> Any:
-    """Return the node to condition on, as the graph spells it.
+    """Return the node to condition on, in the graph's own spelling.
 
     Arguments:
         requested: the `--connector` value, or None to take the highest-degree candidate.
@@ -311,10 +311,10 @@ def _resolve(requested: str | None, profile: list[dict[str, Any]], dataset: str)
         dataset: the dataset name, for the error message.
 
     Returns:
-        The node, typed as the graph types it.
+        The node, with the graph's own type.
 
     Raises:
-        SystemExit: if `requested` names no profiled candidate.
+        SystemExit: if `requested` points to no profiled candidate.
 
     """
     if requested is None:
@@ -323,7 +323,7 @@ def _resolve(requested: str | None, profile: list[dict[str, Any]], dataset: str)
         if str(row['node']) == requested:
             return row['node']
     names = ', '.join(str(r['node']) for r in profile)
-    msg = f'--connector {requested!r} is not among the profiled candidates on {dataset}. Profiled: {names}'
+    msg = f'--connector {requested!r} is not amongst the profiled candidates on {dataset}. Profiled: {names}'
     raise SystemExit(msg)
 
 
@@ -336,7 +336,7 @@ def main() -> int:
     parser.add_argument(
         '--connector',
         default=None,
-        help='the node to condition on; default is the highest-degree node',
+        help='the node to condition on. Default is the highest-degree node',
     )
     parser.add_argument(
         '--profile-only',
@@ -348,13 +348,13 @@ def main() -> int:
         '--oslom-runs',
         type=int,
         default=None,
-        help="OSLOM's -r and -hr together; default is its own 10/50",
+        help="OSLOM's -r and -hr together. Default is its own 10/50",
     )
     parser.add_argument(
         '--oslom-higher-runs',
         type=int,
         default=None,
-        help="OSLOM's -hr apart from -r (needs --oslom-runs); the depth ladder runs 3/3, 5/5, 10/10, 10/50 and 20/50",
+        help="OSLOM's -hr apart from -r (needs --oslom-runs). The depth ladder runs 3/3, 5/5, 10/10, 10/50, and 20/50",
     )
     parser.add_argument(
         '--timeout',
@@ -373,12 +373,12 @@ def main() -> int:
         nargs='+',
         default=None,
         help=f'run only these rules, by position 1..{ARM_COUNT} in the plan '
-        '(1 is the baseline); default all. Each job then has its own --out',
+        '(1 is the baseline). Default all. Each job then has its own --out',
     )
     parser.add_argument('--out', type=Path, default=None)
     args = parser.parse_args()
     if args.keep_covers and args.out is None:
-        parser.error('--keep-covers needs --out, which names the covers directory')
+        parser.error('--keep-covers needs --out, which points to the covers directory')
     covers_dir = args.out.with_name(f'{args.out.stem}_covers') if args.keep_covers else None
     rules = _checked_rules(parser, args)
 
@@ -413,8 +413,8 @@ def main() -> int:
     hub = _resolve(args.connector, profile, args.dataset)
     if not any(r['is_connector'] for r in profile):
         print(
-            f'\n⚠️  NO node in the top {len(profile)} meets the connector criterion on '
-            f'{args.dataset}. The conditioning rules describe a situation this graph is not in.',
+            f'\nwarning: NO node in the top {len(profile)} meets the connector criterion on '
+            f'{args.dataset}. The conditioning rules describe a situation absent from this graph.',
             flush=True,
         )
 
@@ -434,7 +434,7 @@ def main() -> int:
     }
 
     def save() -> None:
-        """Write what has been measured so far."""
+        """Write the measurements so far."""
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(payload, indent=1) + '\n')

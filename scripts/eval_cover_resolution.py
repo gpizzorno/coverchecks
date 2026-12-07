@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure how much of each real graph is resolved by the retained cover.
+"""Measure the share of each real graph resolved by the retained cover.
 
 python scripts/eval_cover_resolution.py                  # runs/cover_resolution.json
 

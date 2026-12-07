@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Fetch and build OSLOM 2.5 into `oslom2/` in the tools folder, where `coverchecks/methods/oslom.py` looks for it.
+# Fetch and build OSLOM 2.5 into `oslom2/` in the tools folder, the location searched by `coverchecks/methods/oslom.py`.
 #
 #   bash scripts/build_oslom.sh
 #
 # Needed on any new machine: the tools folder ($COVERCHECKS_TOOLS, else ~/.local/share/coverchecks) is per user
 # and machine, the distribution is the authors' and not in this repository, and the binary is
-# platform-specific -- a macOS arm64 build will not run on a Linux cluster node.
+# platform-specific—a macOS arm64 build will not run on a Linux cluster node.
 #
 # ---------------------------------------------------------------------------
 # Tarball source, in priority order:
@@ -31,7 +31,7 @@ URL="${OSLOM_URL:-https://oslom.org/code/OSLOM2.tar.gz}"
 VENDORED="$REPO_ROOT/vendor/oslom/OSLOM2.tar.gz"
 EXPECTED_SHA256="3d1ff087449dbb715d1f74f37a5e064d0b61bfba29d64411e4f454d407d96d5e"
 
-# Prefer an explicit override, then the local copy, then the network.
+# prefer an explicit override, then the local copy, then the network
 TARBALL="${OSLOM_TARBALL:-}"
 if [[ -z "$TARBALL" && -f "$VENDORED" ]]; then
   TARBALL="$VENDORED"
@@ -96,7 +96,7 @@ tar -xzf "$WORK/oslom.tar.gz" -C "$WORK"
 
 SRC_ROOT="$(dirname "$(find "$WORK" -name 'main_directed.cpp' -path '*OSLOM_files*' | head -1)")"
 if [[ -z "$SRC_ROOT" ]]; then
-  echo "FATAL: main_directed.cpp not found in the tarball -- layout changed upstream?" >&2
+  echo "FATAL: main_directed.cpp not found in the tarball—layout changed upstream?" >&2
   find "$WORK" -maxdepth 3 -type d | sed 's/^/  /' >&2
   exit 1
 fi

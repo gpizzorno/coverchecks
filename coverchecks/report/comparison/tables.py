@@ -74,7 +74,7 @@ def _scientific(value: float) -> str:
 
 @comparison_tables.register('tab:corpora')
 def corpora_comparison() -> str:
-    """Describe the datasets the paper uses."""
+    """Describe the datasets used by the paper."""
     return _corpora('comparison')
 
 
@@ -182,7 +182,7 @@ _PROJECTION_PROTOCOLS = {
 
 @comparison_tables.register('tab:recovery-methods')
 def recovery_methods() -> str:
-    """Tabulate what every method's selected covers recover of the planted overlap on the overlap subset."""
+    """Tabulate the planted overlap recovered by every method's selected covers on the overlap subset."""
     rows = {row.method: row for row in sources.recovery_by_method()}
     [graphs] = {row.graphs for row in rows.values()}
     [levels] = {row.levels for row in rows.values()}
@@ -407,7 +407,7 @@ def validation() -> str:
     methods = [*sources.COMPARISON_METHODS, *sources.SECOND_BASELINES, 'WECAN']
     if sorted(row[0] for row in VALIDATION_ROWS) != sorted(methods):
         msg = (
-            f'VALIDATION_ROWS must name every overlapping method, the baseline, each control and WECAN once: {methods}'
+            f'VALIDATION_ROWS must name every overlapping method, the baseline, each control, and WECAN once: {methods}'
         )
         raise ValueError(msg)
     rows = [
@@ -568,7 +568,7 @@ def grids() -> str:
 
 @comparison_tables.register('tab:overlap-subset')
 def overlap_subset() -> str:
-    """Report the subset where the mechanism predicts a win, with paired margins and significance."""
+    """Report the subset with a win predicted by the mechanism, with paired margins and significance."""
     subset = [name for name, _ in sources.SUBSETS][-1]
     ranked = sources.methods_ranked(subset, methods=sources.COMPARISON_METHODS)
     # parameter sets
@@ -623,7 +623,7 @@ def overlap_subset() -> str:
 
 @comparison_tables.register('tab:cover-shape')
 def cover_shape_comparison() -> str:
-    """Describe what each method configuration returns, for the comparison paper."""
+    """Describe the covers returned by each method configuration, for the comparison paper."""
     return _cover_shape('comparison')
 
 
@@ -805,7 +805,7 @@ def methods_controls() -> str:
         body += [*([_rule(len(subsets) + 3)] if body else []), *(['', *row] for row in _grouped_rows(upright, block))]
     if len(counts) != 1 or len(realisations) != 1 or len(grids) != 1:
         msg = (
-            'the header gives one n per column and the caption one grid and one count of realisations for every family'
+            'the header gives one n per column and the caption one grid and one count of realizations for every family'
         )
         raise ValueError(msg)
     [count], [n_realisations], [_grid] = counts, realisations, grids
@@ -903,7 +903,7 @@ def transfer() -> str:
 
 @comparison_tables.register('tab:size-floor')
 def size_floor() -> str:
-    """Report what discarding small communities does to accuracy on real data."""
+    """Report the effect of discarding small communities on accuracy, on real data."""
     floors = sources.size_floor()
     oslom_seeds = sources.transfer_seeds()['wiki-topcats', 'OSLOM']
     body = [
@@ -946,7 +946,7 @@ def _signed(value: float, places: int) -> str:
     return _num(f'{value:+.{places}f}')
 
 
-# the replication of the WERW-Kpath experiment as described in the original study
+# the replication of the WERW-Kpath experiment described in the original study
 WERW_REPLICATION_LABELS = {'none': 'No weights', 'constant': 'Constant', 'werw': 'WERW-Kpath', 'werw_u': 'Uniform'}
 
 
@@ -1007,7 +1007,7 @@ WERW_LAYOUT = 'slashes'  # narrower
 
 
 def _werw_choices(arm: str) -> list[str]:
-    """Split a variant's name into its four choices as printed."""
+    """Split a variant's name into its four choices, in their printed form."""
     selection, traversal, kappa, start = arm.split('/')
     return [WERW_CHOICES[selection], WERW_CHOICES[traversal], kappa.removeprefix('k'), WERW_CHOICES[start]]
 
@@ -1089,7 +1089,7 @@ def werw() -> str:
 
 @comparison_tables.register('tab:inertness')
 def inertness() -> str:
-    """Tabulate how much of OSLOM's accuracy on each suite is reachable by tuning."""
+    """Tabulate the range of OSLOM's accuracy on each suite reachable by tuning."""
     columns = 7
     by_suite: dict[str, dict[str, list[list[str]]]] = {}
     for row in sources.inertness():
@@ -1287,7 +1287,10 @@ def _contrast(value: float) -> str:
 
 @comparison_tables.register('tab:weight-map')
 def weight_map() -> str:
-    """Tabulate where withholding the weights stops helping OSLOM, by weight contrast and topological mixing."""
+    """Tabulate the point at which withholding the weights stops helping OSLOM.
+
+    By weight contrast and topological mixing.
+    """
     cells = sources.weight_map()
     graphs = sources.weight_map_graphs()
     mus = sorted({cell.mu for cell in cells})  # ty: ignore[invalid-argument-type]
@@ -1334,7 +1337,7 @@ def weight_map() -> str:
 # weights-only suite's channels
 WEIGHT_ONLY_CHANNELS = {'two-level': 'Two-valued', 'power law': 'Power law'}
 
-# weight-only suite's columns
+# weights-only suite's columns
 WEIGHT_ONLY_COLUMNS = (
     ('two-level', '150-300'),
     ('two-level', '30-100'),
@@ -1345,7 +1348,7 @@ WEIGHT_ONLY_COLUMNS = (
 
 @comparison_tables.register('tab:weight-only')
 def weight_only() -> str:
-    """Tabulate how much of a cover planted only in the weights is recovered by each method."""
+    """Tabulate each method's recovery of a cover planted only in the weights."""
     methods = {
         method: {(c.weight_mu, c.channel, c.communities): c for c in sources.weight_map('weight-only', method)}
         for method in ('OSLOM', 'Leiden')
@@ -1415,7 +1418,7 @@ def _margin_cell(margin: float, wins: int, graphs: int) -> str:
 
 @comparison_tables.register('tab:partition-ceiling')
 def partition_ceiling() -> str:
-    """Tabulate OSLOM's margin beside the best a partition can score and beside its own collapsed covers."""
+    """Tabulate OSLOM's margin beside the best score reachable by a partition and beside its own collapsed covers."""
     general = {(c.suite, c.planted_overlap): (c.margin, c.wins) for c in sources.generalisation()}
     general |= {
         (sources.MULTIPLICITY_SUITES[c.cap], c.planted_overlap): (c.margin['omega'], c.positive['omega'])

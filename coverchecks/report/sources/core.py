@@ -179,11 +179,11 @@ PRODUCERS.update(
 )
 _FIRST_REALISATION = False
 PLANTED_SUITE_NODES = 1000  # nodes per graph in the planted suites
-MIXING = 'requested'  # the mixing parameter every threshold and subset reads, one of :data:`MIXING_CHOICES`
+MIXING = 'requested'  # the mixing parameter read by every threshold and subset, one of :data:`MIXING_CHOICES`
 MIXING_CHOICES = ('requested', 'realised')
 _PLANTED_CACHE: dict[tuple[str, int], dict[str, PlantedGraph]] = {}
 ACCURACY_INDICES = ('omega', 'onmi', 'f1')  # the three accuracy indices
-INDEX_SELECTIONS = ('omega', 'own')  # where a second index is read
+INDEX_SELECTIONS = ('omega', 'own')  # the setting used to read a second index
 SELECTION_PROTOCOLS = ('oracle', 'heldout_graph', 'heldout_mu', 'default', 'median_setting')
 BASELINE = 'Leiden'
 FAMILY_METHODS: tuple[str, ...] = ('CPMd', 'link communities', 'CoDA')
@@ -308,7 +308,7 @@ def run(name: str) -> Any:
     """
     if not _FIRST_REALISATION:
         name = REPLICATED_COVER_RESULTS.get(name, name)
-    # a registry of this one file, in the run folder as it is now, which a test may have pointed at a fixture
+    # a registry of this one file, in the current run folder, possibly pointed at a fixture by a test
     command = PRODUCERS.get(name)
     if command is not None:
         return Results(RUNS, {name: command}).read(name)
@@ -327,7 +327,7 @@ def _gzipped_json(path: Path) -> Any:
 
 
 def mixing_parameter(requested: float, realised: float) -> float:
-    """Return whichever of the two mixing parameters :data:`MIXING` declares.
+    """Return whichever of the two mixing parameters is declared by :data:`MIXING`.
 
     Raises:
         MissingResultError: if the realized value is wanted and was not recorded (NaN).
@@ -341,8 +341,8 @@ def mixing_parameter(requested: float, realised: float) -> float:
         raise ValueError(msg)
     if math.isnan(realised):
         msg = (
-            f'no realised mixing parameter recorded for a graph at requested mu {requested}; '
-            f'run {PRODUCERS["planted_graphs.json"]}'
+            f'no realized mixing parameter recorded for a graph at requested mu {requested}. '
+            f'Run {PRODUCERS["planted_graphs.json"]}'
         )
         raise MissingResultError(msg)
     return realised
@@ -369,7 +369,7 @@ def declared_mixing(choice: str) -> Generator[None, None, None]:
 
 @dataclass(frozen=True)
 class PlantedGraph:
-    """A planted graph as its suite's build script measured it."""
+    """A planted graph, measured by its suite's build script."""
 
     stem: str
     # the index file it was read from, relative to `data/`
@@ -386,7 +386,7 @@ class PlantedGraph:
     weight_mu: float | None = None
     realised_weight_mu: float | None = None
     weight_contrast: float | None = None
-    # the percentage of arcs whose reverse is also an arc
+    # the percentage of arcs with a reverse arc
     reciprocity_pct: float | None = None
 
 
@@ -430,7 +430,7 @@ class Score:
     gt_omega: float
     # the same graph under the unmatched protocol, the best single run over seeds and settings
     gt_omega_lottery: float = 0.0
-    # the single runs the method was given on this graph
+    # the single runs given to the method on this graph
     runs: int = 0
     # the communities returned, averaged over the method's whole grid and not at its best setting
     k: float = 0.0
@@ -438,7 +438,7 @@ class Score:
     planted_k: float = 0.0
     # measured on the built graph, NaN where the planted index lacks the stem
     realised_mu: float = math.nan
-    # NMI_max and F1 at the setting Omega selects, and each at its own best, NaN where the file lacks them
+    # NMI_max and F1 at the setting selected by Omega, and each at its own best, NaN where the file lacks them
     gt_onmi_at_omega: float = math.nan
     gt_f1_at_omega: float = math.nan
     gt_onmi: float = math.nan
@@ -448,20 +448,20 @@ class Score:
     gt_omega_heldout_mu: float = math.nan
     gt_omega_default: float = math.nan
     gt_omega_median_setting: float = math.nan
-    # the setting the matched protocol selects, the first of any tied on Omega
+    # the setting selected by the matched protocol, the first of any tied on Omega
     selected_setting: tuple[tuple[str, Any], ...] = ()
-    # the protocols whose score the harness sampled and nothing has scored exactly
+    # the protocols with a score sampled by the harness and scored exactly by nothing
     sampled_readings: tuple[str, ...] = ()
     # the communities returned at the selected setting, averaged over seeds and tied settings
     k_selected: float = math.nan
 
     @property
     def mixing(self) -> float:
-        """Return the mixing parameter :data:`MIXING` declares, which every threshold reads."""
+        """Return the mixing parameter declared by :data:`MIXING`, read by every threshold."""
         return mixing_parameter(self.mu, self.realised_mu)
 
     def accuracy(self, index: str = 'omega', selection: str = 'omega', protocol: str = 'oracle') -> float:
-        """Return the score under `index`, at the setting Omega selects or at the index's own best.
+        """Return the score under `index`, at the setting selected by Omega or at the index's own best.
 
         Arguments:
             index: one of :data:`ACCURACY_INDICES`.
@@ -637,7 +637,7 @@ def margin_over_baseline(scores: list[Score], method: str) -> list[Score]:
         method: the method to difference against :data:`BASELINE`.
 
     Returns:
-        One :class:`Score` per graph, whose `gt_omega` is the margin.
+        One :class:`Score` per graph, with the margin as its `gt_omega`.
 
     Raises:
         ValueError: if a graph carries no baseline score to pair against.
@@ -670,12 +670,12 @@ class WeightArm:
 
     @property
     def mixing(self) -> float:
-        """Return the mixing parameter :data:`MIXING` declares."""
+        """Return the mixing parameter declared by :data:`MIXING`."""
         return mixing_parameter(self.mu, self.realised_mu)
 
 
 def _battery_stem(cell: dict[str, Any]) -> str:
-    """Return a `weighted_battery.json` record's graph stem as the planted index names it, such as `r03_wlfr_...`."""
+    """Return a `weighted_battery.json` record's graph stem in the planted index's form, such as `r03_wlfr_...`."""
     return cell['graph'] if int(cell['realisation']) == 0 else f'r{int(cell["realisation"]):02d}_{cell["graph"]}'
 
 
@@ -793,7 +793,7 @@ class WeightedSuite:
 
 
 def _baseline_weight_arms() -> dict[str, dict[str, Any]]:
-    """Reduce the baseline's weighted-suite runs the same way OSLOM's are reduced.
+    """Reduce the baseline's weighted-suite runs like OSLOM's.
 
     The runs are read from `weighted_battery.json` and its extension, or from `wlfr_leiden_baseline.json` inside
     :func:`first_realisation`. The `'_keep'` entry maps each stem to its mixing parameter and planted overlap.
@@ -916,12 +916,12 @@ class SettingPoint:
 
     @property
     def mixing(self) -> float:
-        """Return the mixing parameter :data:`MIXING` declares."""
+        """Return the mixing parameter declared by :data:`MIXING`."""
         return mixing_parameter(self.mu, self.realised_mu)
 
 
 def _stability_file(suite: str) -> str:
-    """Return the file a stability suite key reads, for a family, its first realization (`-r0`), or `-realdata`."""
+    """Return the file read by a stability suite key, for a family, its first realization (`-r0`), or `-realdata`."""
     if suite.endswith('-realdata'):
         return REALDATA_CONFIG_SUITES[suite.removesuffix('-realdata')]
     return {**STABILITY_SUITES, **FIRST_REALISATION_STABILITY}[suite]

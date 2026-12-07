@@ -17,7 +17,7 @@ INDEX_READINGS: tuple[tuple[str, str], ...] = (
     ('f1', 'omega'),
     ('f1', 'own'),
 )
-# method the comparison paper finds the most accurate
+# method found the most accurate by the comparison paper
 WINNER = 'OSLOM'
 # threshold of "near zero" for the tie at the bottom
 NEAR_ZERO = 0.05

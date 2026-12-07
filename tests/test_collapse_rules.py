@@ -1,4 +1,4 @@
-"""The gap between Omega and the Adjusted Rand index under several collapse rules (the criteria paper's Table 11)."""
+"""The gap between Omega and the Adjusted Rand index under four collapse rules (the criteria paper's Table 11)."""
 
 from __future__ import annotations
 

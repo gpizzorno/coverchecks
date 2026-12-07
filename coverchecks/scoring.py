@@ -90,7 +90,7 @@ def _score_against_reference(
 def reference_sampling_note(scored: Sequence[dict[str, Any]]) -> dict[str, Any]:
     """Return the columns of the scored results that indicate partial estimation.
 
-    The estimate stays in `gt_omega_*`, which the selection protocols read, and is flagged by these
+    The estimate stays in `gt_omega_*`, read by the selection protocols, and is flagged by these
     columns, added only when at least one seed was scored past the budget.
 
     Arguments:
@@ -198,6 +198,22 @@ def stability_summary(
 
     Omega past the memory budget is computed exactly by binomial moments (:func:`_moments_omega_stability`), and
     sampled (:func:`_sampled_omega_stability`) only beyond their cost limit. The NMI variants are always exact.
+
+    Arguments:
+        communities_list: one cover per seed, each as node -> the communities holding it.
+        stability_metrics: names from `STABILITY_METRICS`.
+
+    Returns:
+        `<metric>_mean` and `<metric>_min` for each metric requested, both 1.0 for a single cover. Over two or
+        more seeds, each of `omega`, `onmi`, and `onmi_max` also gives `<metric>_max`, the jackknife standard
+        error `<metric>_se`, and the bounds `<metric>_boot_low` and `<metric>_boot_high` of a 95 percent
+        seed-bootstrap interval, the last three NaN below three seeds. Omega past the memory budget also gives
+        the provenance of its value (`omega_method` or `omega_sampled`, `omega_pairs`, and others).
+
+    Raises:
+        ValueError: if a requested metric is not in `STABILITY_METRICS`, or if `ari` is requested and the
+            seeds' covers do not all place the same nodes.
+
     """
     stability: dict[str, float] = {}
     if 'ari' in stability_metrics:
@@ -205,7 +221,7 @@ def stability_summary(
         stability['ari_mean'], stability['ari_min'] = ari_mean, ari_min
     unknown = set(stability_metrics) - set(STABILITY_METRICS)
     if unknown:
-        msg = f'unknown stability metrics {sorted(unknown)}; valid: {list(STABILITY_METRICS)}'
+        msg = f'unknown stability metrics {sorted(unknown)}. Valid: {list(STABILITY_METRICS)}'
         raise ValueError(msg)
     wanted = [name for name in _PAIRWISE_STABILITY if name in stability_metrics]
     if wanted:
@@ -253,10 +269,10 @@ def flatten_arms(params: dict[str, Any]) -> dict[str, Any]:
 
     Returns:
         A copy with each bundle's keys at the top level. `target_size_range` inside a bundle is
-        restored to the tuple SLPA expects, as the grid does for a top-level value.
+        restored to the tuple expected by SLPA, like a top-level value in the grid.
 
     Raises:
-        ValueError: if a bundle sets a key that the top level or another bundle also sets.
+        ValueError: if a bundle sets a key also set by the top level or another bundle.
 
     """
     flat = dict(params)
@@ -267,7 +283,7 @@ def flatten_arms(params: dict[str, Any]) -> dict[str, Any]:
         for name, value in bundle.items():
             if name in params or name in claimed:
                 owner = claimed.get(name, 'the top level')
-                msg = f'{key} sets {name!r}, which {owner} also sets'
+                msg = f'{key} sets {name!r}, and {owner} also sets it'
                 raise ValueError(msg)
             claimed[name] = key
             flat[name] = tuple(value) if name == 'target_size_range' and isinstance(value, list) else value
@@ -363,7 +379,7 @@ def score_parameter_set(  # noqa: PLR0913, PLR0915
     """Test a single parameter combination for SLPA.
 
     Arguments:
-        graph: the graph every measure is scored on.
+        graph: the graph used to score every measure.
         params: one grid combination, with `graph_label`, `threshold`, `max_iterations`, and
             optionally the size settings.
         n_seeds: number of seeds to run.
@@ -376,12 +392,12 @@ def score_parameter_set(  # noqa: PLR0913, PLR0915
             O(|communities|^2) set intersections per pair.
 
     Returns:
-        The result row, in which a stability measure not requested is absent rather than zero.
+        The result row, omitting rather than zeroing a stability measure not requested.
 
     """
     unknown = set(stability_metrics) - set(STABILITY_METRICS)
     if unknown:
-        msg = f'unknown stability metrics {sorted(unknown)}; valid: {list(STABILITY_METRICS)}'
+        msg = f'unknown stability metrics {sorted(unknown)}. Valid: {list(STABILITY_METRICS)}'
         raise ValueError(msg)
     bundles = {key: value for key, value in params.items() if key.endswith(ARM_SUFFIX) and isinstance(value, dict)}
     params = flatten_arms(params)

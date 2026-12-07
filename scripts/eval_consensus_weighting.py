@@ -36,7 +36,7 @@ MAX_ITERATIONS = 3
 
 
 def seed_base(stream: int) -> int:
-    """Return a stream's seed base, as the sweep's configs set it (`random_seed_base`)."""
+    """Return a stream's seed base, set by the sweep's configs (`random_seed_base`)."""
     return 42 + 1000 * stream
 
 
@@ -61,7 +61,7 @@ def run_stream(
     n_runs: list[int],
     pool: ProcessPoolExecutor,
 ) -> dict[str, dict[str, Any]]:
-    """Run one stream's cells under both arms; return each cell's cover and report, keyed by `_key`."""
+    """Run one stream's cells under both arms. Return each cell's cover and report, keyed by `_key`."""
     base_seed = seed_base(stream)
     largest = max(n_runs)
     started = time.time()

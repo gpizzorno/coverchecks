@@ -562,7 +562,7 @@ def test_oslom_is_continued_below_its_lowest_pooled_threshold_on_the_real_graphs
     real = generator.build('realdata-oslom-threshold', generator.REALDATA_GRAPHS, tmp_path / 'r')
     assert [run_dir for _, run_dir in real][:1] == ['runs/rthr_oslomt_email_eu_core']
     assert len(real) == 6
-    assert 'dataset_options' not in config, 'the directed graphs; the projections have their own campaign'
+    assert 'dataset_options' not in config, 'the directed graphs. The projections have their own campaign'
 
 
 def test_the_lower_thresholds_run_on_the_projections_as_on_the_directed_graphs(tmp_path) -> None:

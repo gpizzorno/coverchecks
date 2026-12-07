@@ -38,8 +38,8 @@ def clear_cache() -> None:
 def reduce_arcs(graph: nx.Graph | nx.DiGraph) -> tuple[list[Any], np.ndarray, np.ndarray, int]:
     """Return the nodes, the links kept as source and target indices, and the number of reverse arcs dropped.
 
-    Loops are dropped, and so is every arc whose node pair has already appeared in `graph.edges()`, as `linkcomm`'s
-    `edge.duplicates` does, so the result depends on the edge order. Nodes keep the graph's order, isolated ones
+    Loops are dropped, and so is every arc with a node pair that has already appeared in `graph.edges()`, like
+    `linkcomm`'s `edge.duplicates`, so the result depends on the edge order. Nodes keep the graph's order, isolated ones
     included.
     """
     nodes = list(graph.nodes())
@@ -120,7 +120,7 @@ def _dissimilarities(  # noqa: PLR0913
 
     The nodes are compared by their inclusive neighbourhoods n+(i), a node with all its in- and out-neighbours.
     Undirected, the dissimilarity is the Soergel distance, one minus Ahn et al.'s Jaccard coefficient. Directed, it
-    is one minus the Tanimoto coefficient of Kalinka & Tomancak (2011), in which a common neighbour weighs 1 if both
+    is one minus the Tanimoto coefficient of Kalinka & Tomancak (2011), with a common neighbour weighing 1 if both
     nodes link to it the same way and `dirweight` otherwise.
     """
     ones = np.ones(len(source), dtype=np.float32)
@@ -151,8 +151,8 @@ class LinkDendrogram:
     """A single-linkage dendrogram of a graph's links.
 
     Attributes:
-        nodes: The graph's nodes, the list the indices below refer to.
-        source: Each link's source node index, in the order the links were kept.
+        nodes: The graph's nodes, the list referred to by the indices below.
+        source: Each link's source node index, in the order of the kept links.
         target: Each link's target node index.
         heights: The height of each merge, nondecreasing. Merges at height 1 between links that share no
             node are implicit.
@@ -178,8 +178,8 @@ class LinkDendrogram:
     def clusters_at(self, height: float, *, rounded: bool = False) -> list[np.ndarray]:
         """Return the clusters of two or more links merged at or below `height`, as arrays of link indices.
 
-        `rounded` compares heights rounded to :data:`HEIGHT_DECIMALS` decimals, as the package does
-        when it cuts at the maximal partition density. At height 1 or above every link is in one cluster.
+        `rounded` compares heights rounded to :data:`HEIGHT_DECIMALS` decimals, like the package's cut
+        at the maximal partition density. At height 1 or above every link is in one cluster.
         """
         if self.n_links == 0:
             return []
@@ -209,7 +209,7 @@ class LinkDendrogram:
 
         D = (2 / M) * sum over clusters of m (m - n + 1) / ((n - 2)(n - 1)), with m a cluster's links and n
         its nodes, and a cluster of two nodes contributing zero (Ahn et al., Eq. 1). Links still apart after the
-        spanning tree merge at height 1, as the package's do.
+        spanning tree merge at height 1, like the package's.
         """
         n_links = self.n_links
         if n_links == 0:
@@ -351,10 +351,10 @@ def link_communities(  # noqa: PLR0913
             :data:`RELATIVE` for the density cut's similarity scaled by `factor`.
         height: The dendrogram height to cut at, required with :data:`HEIGHT`.
         factor: The multiple of the density cut's similarity threshold to cut at, required with
-            :data:`RELATIVE`. The height 1 - factor * (1 - density cut) is compared after rounding, as the
-            density cut is, so that factor 1 is exactly the density cut.
+            :data:`RELATIVE`. The height 1 - factor * (1 - density cut) is compared after rounding, like the
+            density cut, so that factor 1 is exactly the density cut.
         dirweight: The weight of a common neighbour linked in opposite orientations.
-        removetrivial: Drop clusters of exactly two links, as the package's main function does.
+        removetrivial: Drop clusters of exactly two links, like the package's main function.
         directed: Whether to read directions, by default whether the graph is a DiGraph.
 
     Returns:
@@ -382,7 +382,7 @@ def link_communities(  # noqa: PLR0913
         target = None if at is None else round(1.0 - factor * (1.0 - at), HEIGHT_DECIMALS)
         clusters = [] if target is None else dendrogram.clusters_at(target, rounded=True)
     else:
-        msg = f'cut must be {DENSITY!r}, {HEIGHT!r} or {RELATIVE!r}, got {cut!r}'
+        msg = f'cut must be {DENSITY!r}, {HEIGHT!r}, or {RELATIVE!r}, got {cut!r}'
         raise ValueError(msg)
     if removetrivial:
         clusters = [cluster for cluster in clusters if len(cluster) != 2]  # noqa: PLR2004

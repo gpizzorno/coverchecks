@@ -97,7 +97,7 @@ class RealCoarseness:
 
 
 def real_coarseness() -> list[RealCoarseness]:
-    """Return every real-data configuration whose covers were kept, joined to its row of the cover-shape table."""
+    """Return every real-data configuration with its covers kept, joined to its row of the cover-shape table."""
     shapes = {(c.corpus, c.method.lower(), c.arm): c for c in cover_shapes()}
     rows = []
     for row in run('cover_resolution.json'):

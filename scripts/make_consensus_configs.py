@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 CONFIG_DIR = Path('configs/consensus')
 
-# per-dataset settings: the graph, the `n_runs` ladder, the cells already done, the cores a task requests, and
+# per-dataset settings: the graph, the `n_runs` ladder, the cells already done, the cores requested by a task, and
 # the cost model (`seconds_per_run`, `seconds_fixed`) that sizes wall clocks
 DATASETS: dict[str, dict[str, Any]] = {
     'advogato': {
@@ -92,7 +92,7 @@ TAUS = [0.5, 0.7]
 STREAMS = 4
 MAX_ITERATIONS = 3
 
-# the per-call OSLOM limit the printed submission lines export (`coverchecks.cluster.methods.stream_timeout`)
+# the per-call OSLOM limit exported by the printed submission lines (`coverchecks.cluster.methods.stream_timeout`)
 STREAM_TIMEOUT_SECONDS = 86400
 
 # OSLOM -r/-hr per base run; mirrors `_OslomStreamDetector.DEFAULT_BASE_RUNS`
@@ -204,12 +204,12 @@ def undirected_spec(
     Arguments:
         dataset: a key of :data:`DATASETS`.
         max_runs: stop the ladder here (Enron's is cut for cost): one cap for every threshold, or a
-            cap per threshold (a threshold missing from it keeps its whole ladder); None keeps all.
-        taus: the thresholds to run; None keeps both.
+            cap per threshold (a threshold missing from it keeps its whole ladder). None keeps all.
+        taus: the thresholds to run. None keeps both.
         tag: a campaign tag inserted into the run-directory names.
 
     Returns:
-        A copy of the dataset's settings with the rerun's name, ladders and thresholds, nothing done.
+        A copy of the dataset's settings with the rerun's name, ladders, and thresholds, nothing done.
 
     """
     spec = dict(DATASETS[dataset])
@@ -255,12 +255,12 @@ def published_hours(spec: dict[str, Any], runs_dir: Path = Path('runs')) -> Hour
 
 
 def rerun_hours(spec: dict[str, Any], runs_dir: Path = Path('runs')) -> Hours:
-    """Return the wall hours of every stream of each cell the rerun itself has already run (collected)."""
+    """Return the wall hours of every stream of each cell already run by the rerun itself (collected)."""
     return _cell_hours(spec['name'], runs_dir)
 
 
 def rerun_done(spec: dict[str, Any], measured: Hours) -> set[tuple[float, int]]:
-    """Return the `(tau, n_runs)` cells every stream of the rerun has finished; they are not resubmitted."""
+    """Return the `(tau, n_runs)` cells finished by every stream of the rerun. They are not resubmitted."""
     return {cell for cell, hours in measured.items() if len(hours) >= spec.get('streams', STREAMS)}
 
 
@@ -357,7 +357,7 @@ def _print_budget(dataset: str, spec: dict[str, Any], n_configs: int, config_dir
     per_tau = ', '.join(f'{len(ladder(spec, tau))} at tau {tau}' for tau in spec.get('taus', TAUS))
     print(
         f'Wrote {n_configs} configs to {config_dir}/ for dataset {dataset!r} '
-        f'({per_tau}; {len(new_runs)} of the longest ladder new)\n',
+        f'({per_tau}, {len(new_runs)} of the longest ladder new)\n',
     )
     print(f'{"tau":>6}{"n_runs":>8}{"core-h/stream":>15}{f"wall on {cores} cores":>20}   status')
     total = 0.0
@@ -476,7 +476,7 @@ def main() -> int:
         '--tag',
         default=None,
         help='campaign tag for the run-directory names (e.g. c17): a repeat of '
-        'completed cells into fresh directories; requires --undirected',
+        'completed cells into fresh directories. Requires --undirected',
     )
     parser.add_argument(
         '--taus',
@@ -489,11 +489,11 @@ def main() -> int:
         '--runs-dir',
         type=Path,
         default=Path('runs'),
-        help="with --undirected: where the published cells' runtimes are read",
+        help="with --undirected: the directory holding the published cells' runtimes",
     )
     args = parser.parse_args()
     if (args.max_runs is not None or args.taus or args.tag) and not args.undirected:
-        parser.error('--max-runs, --taus and --tag shape a rerun; pass --undirected')
+        parser.error('--max-runs, --taus, and --tag shape a rerun. Pass --undirected')
     config_dir = args.out_dir
     spec = (
         undirected_spec(args.dataset, _caps(args.max_runs, parser), args.taus, tag=args.tag)
@@ -510,7 +510,7 @@ def main() -> int:
     if args.undirected:
         published = published_hours(spec, args.runs_dir)
         if not published and not measured:
-            print(f'  WARNING: no published runtimes under {args.runs_dir}; wall clocks come from the cost model alone')
+            print(f'  WARNING: no published runtimes under {args.runs_dir}. Wall clocks come from the cost model alone')
         lines = rerun_submit_lines(spec, config_dir, published, measured)
         script = config_dir / f'SUBMIT_{args.dataset}{UNDIR_TAG}{"_" + args.tag if args.tag else ""}.sh'
     else:
@@ -519,7 +519,7 @@ def main() -> int:
         print()
         if done:
             print(
-                f'  Resumes into runs/{prefix}{spec["name"].format(tau="*", stream="*")}; streams '
+                f'  Resumes into runs/{prefix}{spec["name"].format(tau="*", stream="*")}. Streams '
                 f'0-{done_streams - 1} already hold',
             )
             print(f'  the {"/".join(str(n) for n in sorted(done))} cells, which are not resubmitted.\n')

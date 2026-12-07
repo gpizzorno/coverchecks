@@ -76,13 +76,13 @@ def _margin(ring: sources.Ring, measure: str) -> str:
 
 
 def _remath(label: str) -> str:
-    r"""Re-set a label stored as inline maths, `\(X\)`, through `_math`, and return any other label as it is."""
+    r"""Re-set a label stored as inline maths, `\(X\)`, through `_math`, and return any other label unchanged."""
     return _math(label[2:-2]) if label.startswith('\\(') and label.endswith('\\)') else label
 
 
 @criteria_tables.register('tab:corpora')
 def corpora() -> str:
-    """Describe the datasets the paper uses."""
+    """Describe the datasets used by the paper."""
     return _corpora('criteria')
 
 
@@ -128,7 +128,7 @@ def peaks_at_truth() -> str:
 
 @criteria_tables.register('tab:resolution-limits')
 def resolution_limits() -> str:
-    """Tabulate where each measure starts preferring a pairwise-merged ring of cliques to the reference cover."""
+    """Tabulate each measure's onset of preference for a pairwise-merged ring of cliques over the reference cover."""
     rings = sources.resolution_limits()
     rows = [
         [
@@ -175,7 +175,7 @@ def consensus() -> str:
         msg = f'the caption states one stream count, and the cells have {sorted(streams)}'
         raise ValueError(msg)
     n_streams = streams.pop()
-    # built outside the f-strings below (Python 3.11 doesn't allow a backslash inside an f-string expression)
+    # built outside the f-strings below (Python 3.11 does not allow a backslash inside an f-string expression)
     tau_headers = [header(_math(f'\\tau = {tau}')) for tau in taus]
     omega, interval, overlap = header(_math('\\Omega')), header('95\\% interval'), header('Overlap')
 
@@ -213,7 +213,7 @@ def consensus() -> str:
 
 @criteria_tables.register('tab:cover-shape')
 def cover_shape() -> str:
-    """Describe what each method configuration returns."""
+    """Describe the covers returned by each method configuration."""
     return _cover_shape('criteria')
 
 
@@ -275,7 +275,7 @@ def shape_drivers() -> str:
     by_label = {d.quantity: d for d in drivers}
     methods = slices[1:]
     agreement = by_label[sources.SHAPE_QUANTITIES[-1][0]].rho['omega']
-    assert all(row.exact_p >= 0.05 for row in exact.values()), 'a coefficient is bold: say what bold marks'  # noqa: PLR2004
+    assert all(row.exact_p >= 0.05 for row in exact.values()), 'a coefficient is bold: define bold'  # noqa: PLR2004
     n_pooled, n_each = agreement['pooled'][2], agreement['OSLOM'][2]
     body = [*labelled('omega'), _rule(2 + len(slices)), *labelled('q_ov')]
     return table(
@@ -306,7 +306,7 @@ def shape_drivers() -> str:
 
 @criteria_tables.register('tab:selection-protocol')
 def selection_protocol() -> str:
-    """Measure what each method gains from an unmatched selection protocol."""
+    """Measure each method's gain from an unmatched selection protocol."""
     rows = sorted(sources.protocol_gap(), key=lambda row: _method_rank(row.method))
     readings = {row.method: row for row in sources.protocol_scores('lfr-om2')}
     for row in rows:
@@ -484,7 +484,7 @@ def blind_battery() -> str:
     shapes = [s for s in sources.cover_shapes() if s.method == 'OSLOM' and 'Enron' in s.corpus]
     missing = [f'{s.corpus} {s.arm}' for s in shapes if s.q_dwo_w is None]
     if missing:
-        msg = f'no dwo_modularity_w recorded for {", ".join(missing)}; merge the PD12 re-runs first'
+        msg = f'no dwo_modularity_w recorded for {", ".join(missing)}. Merge the PD12 re-runs first'
         raise sources.MissingResultError(msg)
     corpora = list(dict.fromkeys(s.corpus for s in shapes))
 
@@ -810,7 +810,7 @@ HUB_DOMAIN = '@enron.com'
 
 @criteria_tables.register('tab:enron-hubs')
 def enron_hubs() -> str:
-    """Report where each method configuration placed the highest-degree nodes of the email network."""
+    """Report each method configuration's placement of the highest-degree nodes of the email network."""
     hubs = sources.hub_placements()
     placed = {(hub.method, hub.arm, hub.node): hub for hub in hubs}
     order = [hub for hub in hubs if (hub.method, hub.arm) == HUB_COLUMNS[0]]
@@ -819,7 +819,7 @@ def enron_hubs() -> str:
     rows = []
     for hub in order:
         if not hub.node.endswith(HUB_DOMAIN):
-            msg = f'{hub.node!r} is not an internal address; the name column would be misleading'
+            msg = f'{hub.node!r} is not an internal address. The name column would be misleading'
             raise ValueError(msg)
         cells = []
         for column in HUB_COLUMNS:
@@ -865,7 +865,7 @@ def _k_cell(cell: sources.FailureCell) -> str:
     return f'{cell.preferred_k} ({cell.preferred_k_low}--{cell.preferred_k_high})'
 
 
-# `granularity sweep at ten draws per target
+# granularity sweep at ten draws per target
 GRANULARITY_LABELS = {
     'published': 'venues (published, 3 per target)',
     'venues': 'venues',
@@ -1012,7 +1012,7 @@ COLLAPSE_BANDS = {'at most 1': 'at most 1\\%', '1 to 10': '1\\% to 10\\%', 'more
 
 @criteria_tables.register('tab:collapse-rules')
 def collapse_rules() -> str:
-    """Report what collapsing a cover to one membership per node does to a hard-partition index, under four rules."""
+    """Report how collapsing a cover to one membership per node affects a hard-partition index, under four rules."""
     columns = 4 + len(sources.COLLAPSE_RULES)
     rows: list[list[str]] = []
     for method in ('OSLOM', 'SLPA'):
@@ -1146,7 +1146,7 @@ def _signed_rho(summary: tuple[float, int]) -> str:
 
 @criteria_tables.register('tab:coarseness')
 def coarseness() -> str:
-    """Tabulate stability, Q_ov, and accuracy against how much of a graph a cover resolves."""
+    """Tabulate stability, Q_ov, and accuracy against the resolution of a graph by a cover."""
     columns = 8
     rows: list[list[str]] = []
     for suite in sources.STABILITY_SUITES:

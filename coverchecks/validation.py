@@ -40,7 +40,7 @@ def merge_ladder(
 ) -> list[dict[int, list[Any]]]:
     """Fuse two communities `steps` times, returning the cover after each fusion.
 
-    `rule` selects which pair is fused:
+    `rule` selects the pair to fuse:
 
     * ``'smallest'``: the two smallest, the ladder of the criteria paper.
     * ``'random'``: a uniformly random pair, as a control.
@@ -164,7 +164,7 @@ def is_partition(cover: Mapping[Any, Sequence[Any]]) -> bool:
 
 
 def node_set(cover: Mapping[Any, Sequence[Any]]) -> set[Any]:
-    """Return every node the cover places."""
+    """Return every node placed by the cover."""
     return {node for members in cover.values() for node in members}
 
 
@@ -192,7 +192,7 @@ def assert_conserved(
         if missing:
             msg = (
                 f'{stem}: the {name} ladder dropped {len(missing)} node(s) at rung {index} '
-                f'(k={len(cover)}). A ladder reshapes a cover; it never shrinks its node set.'
+                f'(k={len(cover)}). A ladder reshapes a cover. It never shrinks its node set.'
             )
             raise ValueError(msg)
         if partition:
@@ -219,14 +219,14 @@ class LadderVerdict:
     ladder: str
     # the measure at the reference cover
     reference: float
-    # the highest score any rung of this ladder reaches
+    # the highest score reached by any rung of this ladder
     best_rival: float
-    # where that rival sits, 'k=<count>' on the granularity ladders and 'p=<level>' on noise
+    # the position of that rival, 'k=<count>' on the granularity ladders and 'p=<level>' on noise
     best_rival_at: str
     peaks_at_reference: bool
     # whether the ladder is passed
     passes: bool
-    # on the noise ladder, the first level whose mean rises resolvably above the one before it, else None
+    # on the noise ladder, the first level with a mean rising resolvably above the one before it, else None
     first_rise_at: str | None = None
 
 
@@ -255,7 +255,7 @@ class ProtocolVerdict:
     def failures(self) -> tuple[str, ...]:
         """List the ladders not passed, and 'degenerate' if the reference does not beat both degenerate covers.
 
-        As the criteria paper reads them, 'merge' marks a preference for coarse covers, 'split' and
+        In the criteria paper's reading, 'merge' marks a preference for coarse covers, 'split' and
         'split_structural' a preference for fine ones, and 'noise' insensitivity to structure.
         """
         failed = [ladder.ladder for ladder in self.ladders if not ladder.passes]
@@ -309,7 +309,7 @@ def first_resolved_rise(
     *,
     resolution: float = NOISE_RESOLUTION,
 ) -> str | None:
-    """Name the first level whose mean exceeds the level before it by more than `resolution` standard errors.
+    """Name the first level with a mean exceeding the level before it by more than `resolution` standard errors.
 
     `profile` holds `(label, mean, standard error)` per level in rising order, and the reference before the
     first level has no error. A rise must also exceed :data:`NOISE_TOLERANCE`, which decides it when every
@@ -355,28 +355,28 @@ def validate_measure(  # noqa: PLR0913
     `measure` scores a cover on a graph (:data:`Measure`), and `cover` is the trusted reference, community id
     to members. The merge ladder runs to a single community, the split ladder runs `split_steps` rungs under
     both rules, and the noise ladder draws `noise_draws_per_level` covers at each level of `noise_levels` above
-    zero. The paper's invariants are asserted at every rung, and the merge ladder's floor must score as the
-    one-community cover does.
+    zero. The paper's invariants are asserted at every rung, and the merge ladder's floor must score like the
+    one-community cover.
 
     Raises:
         ValueError: on a malformed reference (fewer than two communities, an empty community, or a
-            node the graph does not contain), a `split_steps` below 1, no noise level above zero, a
-            broken ladder, or a measure whose floor-rung and one-community scores disagree.
+            node absent from the graph), a `split_steps` below 1, no noise level above zero, a
+            broken ladder, or a measure with disagreeing floor-rung and one-community scores.
 
     """
     if len(cover) < 2:  # noqa: PLR2004
-        msg = 'the reference cover must hold at least two communities; the protocol compares it against coarser ones'
+        msg = 'the reference cover must hold at least two communities. The protocol compares it against coarser ones'
         raise ValueError(msg)
     if any(not members for members in cover.values()):
         msg = 'the reference cover holds an empty community'
         raise ValueError(msg)
     stray = node_set(cover) - set(graph)
     if stray:
-        msg = f'the reference cover places {len(stray)} node(s) the graph does not contain'
+        msg = f'the graph does not contain {len(stray)} node(s) placed by the reference cover'
         raise ValueError(msg)
 
     if split_steps < 1:
-        msg = 'split_steps must be at least one; the split ladder needs a rung to stand on'
+        msg = 'split_steps must be at least one. The split ladder needs a rung to stand on'
         raise ValueError(msg)
     nodes = sorted(graph, key=repr)
     merge = merge_ladder(cover, len(cover) - 1)
@@ -386,7 +386,7 @@ def validate_measure(  # noqa: PLR0913
     for level, _, drawn in noise_draws(cover, nodes, noise_levels, draws=noise_draws_per_level, seed=seed):
         noise.setdefault(level, []).append(drawn)
     if not noise:
-        msg = 'noise_levels must hold at least one level above zero; zero is the reference itself'
+        msg = 'noise_levels must hold at least one level above zero. Zero is the reference itself'
         raise ValueError(msg)
     assert_conserved('validate_measure', 'merge', merge, cover)
     assert_conserved('validate_measure', 'split', split, cover)
@@ -412,7 +412,7 @@ def validate_measure(  # noqa: PLR0913
         if not math.isclose(floor, one_community, rel_tol=1e-9, abs_tol=1e-12):
             msg = (
                 f"the merge ladder's floor scores {floor!r} but the one-community cover scores "
-                f'{one_community!r}; run to k=1 these are the same cover, so the measure is '
+                f'{one_community!r}. Run to k=1 these are the same cover, so the measure is '
                 'not a function of the cover alone'
             )
             raise ValueError(msg)

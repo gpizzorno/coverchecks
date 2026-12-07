@@ -1,4 +1,4 @@
-"""Empirical edge-weight samples, from which the real-weight suite draws its weights."""
+"""Empirical edge-weight samples, the source of the real-weight suite's weights."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def load_weight_sample(name: str, data_dir: str | Path = 'data') -> list[float]:
     """
     path = Path(data_dir) / WEIGHT_SAMPLES_DIR / f'{name}.json.gz'
     if not path.exists():
-        msg = f'{path} not found; build it with: python scripts/build_weight_samples.py --corpus {name}'
+        msg = f'{path} not found. Build it with: python scripts/build_weight_samples.py --corpus {name}'
         raise FileNotFoundError(msg)
     with gzip.open(path, 'rt', encoding='utf-8') as handle:
         payload = json.load(handle)

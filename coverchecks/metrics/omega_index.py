@@ -15,7 +15,7 @@ from coverchecks.metrics.covers import Cover, _given_universe
 
 
 def _pair_cooccurrence(cover: Cover, index: dict[Any, int]) -> Counter[tuple[int, int]]:
-    """Count, for each unordered node pair, how many communities contain both.
+    """Count, for each unordered node pair, the communities containing both.
 
     Pairs are keyed by their positions in ``index``, the smaller first, and only co-occurring
     pairs are stored.
@@ -41,7 +41,7 @@ def omega_terms(
     Arguments:
         cover_a: Dict mapping community ID -> list of node IDs
         cover_b: Dict mapping community ID -> list of node IDs
-        nodes: Node universe, as :func:`omega_index` takes it.
+        nodes: Node universe, like :func:`omega_index`'s.
 
     Returns:
         `(observed, expected)`, or `(1.0, 1.0)` where there are fewer than two nodes.
@@ -99,7 +99,7 @@ def omega_terms_by_moments(
     Arguments:
         cover_a: Dict mapping community ID -> list of node IDs.
         cover_b: The cover to compare it with.
-        nodes: Node universe, as :func:`omega_index` takes it.
+        nodes: Node universe, like :func:`omega_index`'s.
 
     Returns:
         `(observed, expected)`, or `(1.0, 1.0)` where there are fewer than two nodes.
@@ -148,8 +148,8 @@ def omega_index(
 ) -> float:
     """Calculate the Omega index between two covers.
 
-    This overlapping generalization of the adjusted Rand index, by Collins and Dent (1988), asks how
-    *many* communities two nodes share, and corrects for chance agreement,
+    This overlapping generalization of the adjusted Rand index, by Collins and Dent (1988), asks for the
+    *number* of communities shared by two nodes, and corrects for chance agreement,
 
         Omega = (Obs - Exp) / (1 - Exp)
 
@@ -182,7 +182,7 @@ def omega_index_by_moments(
 ) -> float:
     """Return :func:`omega_index` to the last bit, computed from :func:`omega_terms_by_moments`.
 
-    For covers whose largest communities make pair enumeration unaffordable. The arguments are those of
+    For covers with communities large enough to make pair enumeration unaffordable. The arguments are those of
     :func:`omega_index`.
     """
     observed, expected = omega_terms_by_moments(cover_a, cover_b, nodes)
@@ -225,7 +225,7 @@ def _draw_shared(
     samples: int,
     rng: np.random.Generator,
 ) -> tuple[npt.NDArray[np.int32], npt.NDArray[np.int32]]:
-    """Draw `samples` distinct-node pairs, returning how many communities each pair shares in each cover."""
+    """Draw `samples` distinct-node pairs, returning the number of communities each pair shares in each cover."""
     n_nodes = len(node_list)
     first = rng.integers(0, n_nodes, samples)
     offset = rng.integers(1, n_nodes, samples)

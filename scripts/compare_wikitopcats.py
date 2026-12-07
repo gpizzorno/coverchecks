@@ -37,8 +37,8 @@ SETTING_KEYS: dict[str, tuple[str, ...]] = {
     'OSLOM': ('threshold', 'coverage'),
 }
 
-# per corpus: the graphs, where each method's sweep landed, the ground-truth name of each graph,
-# and where the summary is written
+# per corpus: the graphs, the location of each method's sweep, the ground-truth name of each graph,
+# and the path of the summary
 CORPORA: dict[str, dict[str, Any]] = {
     'wikitopcats': {
         'stems': SUBSAMPLES,
@@ -147,8 +147,8 @@ def further_sweeps(corpus: str, sweeps: dict[str, str]) -> dict[str, str]:
         return {}
     if missing:
         msg = (
-            f'{len(missing)} of {len(paths)} sweeps on the further subsamples are missing (first: {missing[0]}); '
-            'collect them all, or none is pooled'
+            f'{len(missing)} of {len(paths)} sweeps on the further subsamples are missing (first: {missing[0]}). '
+            'Collect them all, or none is pooled'
         )
         raise FileNotFoundError(msg)
     return sweeps
@@ -162,9 +162,9 @@ METRICS = {'gt_f1_mean': 'f1', 'gt_omega_mean': 'omega', 'gt_onmi_mean': 'onmi'}
 
 
 def _read(path: Path) -> list[dict[str, Any]]:
-    """Read one sweep's `results.csv`, or explain which sweep is missing."""
+    """Read one sweep's `results.csv`, or report the missing sweep."""
     if not path.exists():
-        msg = f'{path} not found; the transfer sweeps must be present under runs/'
+        msg = f'{path} not found. The transfer sweeps must be present under runs/'
         raise FileNotFoundError(msg)
     with path.open() as handle:
         return list(csv.DictReader(handle))
@@ -180,8 +180,8 @@ def _setting_table(
     """Read one method's sweeps into setting -> graph -> row, pooling the sweeps that continue its grid (`extra`).
 
     Raises:
-        ValueError: if two pooled sweeps hold one setting on one graph. A continuation runs only settings the sweep it
-            continues lacks, so a setting met twice means the wrong sweeps were pooled.
+        ValueError: if two pooled sweeps hold one setting on one graph. A continuation runs only settings missing
+            from the continued sweep, so a setting met twice means the wrong sweeps were pooled.
 
     """
     table: dict[tuple, dict[str, dict[str, Any]]] = defaultdict(dict)
@@ -219,7 +219,7 @@ def extension_sweeps(corpus: str, sweeps: dict[str, tuple[str, ...]]) -> dict[st
     if missing:
         msg = (
             f'{len(missing)} of {len(paths)} continuation sweeps are missing on {corpus} '
-            f'(first: {missing[0]}); collect them all, or none is pooled'
+            f'(first: {missing[0]}). Collect them all, or none is pooled'
         )
         raise FileNotFoundError(msg)
     return sweeps
@@ -231,9 +231,10 @@ def heldout_by_graph(
     stems: tuple[str, ...],
     related: dict[str, set[str]] | None = None,
 ) -> dict[str, float]:
-    """Return each graph's held-out score, as :func:`heldout` averages them (empty with fewer than two graphs).
+    """Return each graph's held-out score, the scores averaged by :func:`heldout` (empty with fewer than two graphs).
 
-    `related` names, for a graph, the graphs its setting is not chosen on besides itself (those sharing articles with it).
+    `related` lists, for a graph, the graphs left out of choosing its setting besides itself (those sharing articles
+    with it).
     """
     if len(stems) < 2:  # noqa: PLR2004
         return {}
@@ -274,7 +275,7 @@ def grid_edges(
     column: str,
     stems: tuple[str, ...],
 ) -> dict[str, Any]:
-    """Return the setting one index selects and, for each numeric parameter on which it sits at an edge, the last step."""
+    """Return one index's selection and, for each numeric parameter on which it sits at an edge, the last step."""
     score = {
         setting: statistics.fmean(float(rows[stem][column]) for stem in stems)
         for setting, rows in table.items()
@@ -318,7 +319,7 @@ def _grid_summary(  # noqa: PLR0913
     extra: tuple[str, ...] = (),
     further: str | None = None,
 ) -> dict[str, Any]:
-    """Average each setting over the corpus's graphs, then report its best, median and held-out.
+    """Average each setting over the corpus's graphs, then report its best, median, and held-out.
 
     Arguments:
         method: a key of :data:`SETTING_KEYS`, or a label when `source` is given.
@@ -367,7 +368,7 @@ def _grid_summary(  # noqa: PLR0913
 
 
 def c7_summary(corpus: str, *, pool: bool = True) -> dict[str, Any] | None:
-    """Summarise every :data:`C7_SWEEPS` sweep on a corpus, or None until they are all under `runs/`."""
+    """Summarize every :data:`C7_SWEEPS` sweep on a corpus, or None until they are all under `runs/`."""
     stems = C7_STEMS[corpus]
     if not all(Path(pattern.format(stem=stem)).exists() for pattern, _ in C7_SWEEPS.values() for stem in stems):
         return None
@@ -379,7 +380,7 @@ def c7_summary(corpus: str, *, pool: bool = True) -> dict[str, Any] | None:
     # `C36_SWEEPS` continues one method below the continued grid
     lower = extension_sweeps(corpus, C36_SWEEPS)
     if lower and not extension:
-        msg = f"the rthr_ sweeps are under runs/ on {corpus} but the rext_ sweeps are not; rthr_ continues rext_'s grid"
+        msg = f"the rthr_ sweeps are under runs/ on {corpus} but the rext_ sweeps are not. rthr_ continues rext_'s grid"
         raise FileNotFoundError(msg)
     extension = {label: (*patterns, *lower.get(label, ())) for label, patterns in extension.items()}
     methods = {
@@ -398,7 +399,7 @@ def c7_summary(corpus: str, *, pool: bool = True) -> dict[str, Any] | None:
         if all(present):
             methods[label] = _grid_summary(label, corpus, source=source, stems=pooled, further=further.get(label))
         elif any(present):
-            msg = f'{label} has sweeps on {sum(present)} of {len(stems)} {corpus} graphs; collect them all'
+            msg = f'{label} has sweeps on {sum(present)} of {len(stems)} {corpus} graphs. Collect them all'
             raise FileNotFoundError(msg)
     oslom = _setting_table(*C7_SWEEPS['OSLOM'], pooled, extension.get('OSLOM', ()), further.get('OSLOM'))
     by_depth: dict[str, dict[str, dict[str, float]]] = defaultdict(dict)
@@ -412,7 +413,7 @@ def c7_summary(corpus: str, *, pool: bool = True) -> dict[str, Any] | None:
             for column in METRICS
         }
         for column, metric in METRICS.items():
-            # `mean` over the depth's settings is the reading the parameter spreads use
+            # `mean` over the depth's settings is the reading used by the parameter spreads
             by_depth[f'{runs}/{higher}'][metric] = {
                 'best': max(means[column]),
                 'median': statistics.median(means[column]),
@@ -423,7 +424,7 @@ def c7_summary(corpus: str, *, pool: bool = True) -> dict[str, Any] | None:
 
 
 def undirected_summary(corpus: str) -> dict[str, Any] | None:
-    """Summarise every :data:`C28_SWEEPS` sweep on a corpus's undirected projection, or None until any is under `runs/`.
+    """Summarize every :data:`C28_SWEEPS` sweep on a corpus's undirected projection, or None until any is under `runs/`.
 
     Raises:
         FileNotFoundError: if some of the corpus's projected sweeps are present and others are not.
@@ -438,13 +439,13 @@ def undirected_summary(corpus: str) -> dict[str, Any] | None:
         return None
     partial = sorted(label for label, flags in present.items() if not all(flags))
     if partial:
-        msg = f'projected sweeps of {", ".join(partial)} are missing on some {corpus} graphs; collect them all'
+        msg = f'projected sweeps of {", ".join(partial)} are missing on some {corpus} graphs. Collect them all'
         raise FileNotFoundError(msg)
     extension = extension_sweeps(corpus, C33_UNDIRECTED_SWEEPS)
     # `C37_UNDIRECTED_SWEEPS` continues OSLOM below the continued grid on the projection
     lower = extension_sweeps(corpus, C37_UNDIRECTED_SWEEPS)
     if lower and not extension:
-        msg = f"the rundt_ sweeps are under runs/ on {corpus} but the rundx_ sweeps are not; rundt_ continues rundx_'s grid"
+        msg = f"the rundt_ sweeps are under runs/ on {corpus} but the rundx_ sweeps are not. rundt_ continues rundx_'s grid"
         raise FileNotFoundError(msg)
     extension = {label: (*patterns, *lower.get(label, ())) for label, patterns in extension.items()}
     # the projections of the 20 further subsamples
@@ -473,7 +474,7 @@ def shared_article_readings(limit: int = SHARED_ARTICLES, *, projected: bool = F
     order = tuple(f'wikitopcats_{s["stem"]}' for s in screen['subsamples'])
     stems = (*C7_STEMS['wikitopcats'], *FURTHER_SUBSAMPLES)
     if set(order) != set(stems):
-        msg = 'runs/wikitopcats_screen.json does not record the 25 subsamples; re-run scripts/record_wikitopcats_screen.py'
+        msg = 'runs/wikitopcats_screen.json does not record the 25 subsamples. Re-run scripts/record_wikitopcats_screen.py'
         raise ValueError(msg)
     related: dict[str, set[str]] = defaultdict(set)
     for pair, count in screen['shared_articles'].items():
@@ -526,7 +527,7 @@ def _as_cover(node_to_labels: dict[str, list[int]], cast: type, floor: int) -> d
     """Invert a node-to-labels mapping into a cover, keeping communities of at least `floor`.
 
     Arguments:
-        node_to_labels: node id -> the community labels it holds, as the sweep engine stored it.
+        node_to_labels: node id -> the community labels it holds, stored by the sweep engine.
         cast: the graph's node type.
         floor: smallest community to keep.
 
@@ -548,10 +549,10 @@ def _debris_pct(cover: dict[int, list[Any]]) -> float:
 
 
 def oslom_debris(stem: str) -> dict[str, Any]:
-    """Return OSLOM's debris fraction on one subsample at every control setting, and which setting was selected.
+    """Return OSLOM's debris fraction on one subsample at every control setting, and the selected setting.
 
     Returns:
-        `selected` (the setting the floor curve's covers come from: best `gt_omega_mean` on this graph) and
+        `selected` (the source setting of the floor curve's covers: best `gt_omega_mean` on this graph) and
         `by_setting` (combination id -> mean debris over seeds, with its threshold and coverage).
 
     """
@@ -622,7 +623,7 @@ def _floor_curve(stem: str) -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    """Summarise both methods on the subsamples and write the records."""
+    """Summarize both methods on the subsamples and write the records."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--corpus', choices=sorted(CORPORA), default='wikitopcats')
     parser.add_argument('--out', type=Path, default=None, help="default: the corpus's own file under runs/")
@@ -704,7 +705,7 @@ def _summarise_only(corpus: str, spec: dict[str, Any], out: Path) -> int:
     Arguments:
         corpus: a key of :data:`CORPORA`.
         spec: its entry.
-        out: where to write.
+        out: the path written to.
 
     Returns:
         0.

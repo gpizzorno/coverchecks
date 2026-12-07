@@ -13,7 +13,7 @@ from coverchecks.report.sources.core import BASELINE, MULTIPLICITY_SUITES, metho
 if TYPE_CHECKING:
     from coverchecks.report.sources.core import Score
 
-# the indices at which the Omega, ONMI, and F1 margins are recorded
+# the keys recording the Omega, ONMI, and F1 margins, by index
 MULTIPLICITY_INDICES: dict[str, str] = {'omega': 'gt_omega', 'onmi': 'gt_onmi_at_omega', 'f1': 'gt_f1_at_omega'}
 
 
@@ -27,10 +27,10 @@ class MultiplicityCell:
     # by index, the mean paired margin and the number of graphs on which it is positive
     margin: dict[str, float]
     positive: dict[str, int]
-    # the realizations whose mean Omega margin is positive, and the number of realizations
+    # the realizations with a positive mean Omega margin, and the number of realizations
     realisations_positive: int
     realisations: int
-    # the parameter sets at this overlap level whose mean Omega margin is positive, and their number
+    # the parameter sets at this overlap level with a positive mean Omega margin, and their number
     points_positive: int = 0
     points: int = 0
 
@@ -39,7 +39,7 @@ def multiplicity_margins(method: str = 'OSLOM', mu_max: float = 0.5) -> list[Mul
     """Compare a method with the partition baseline as the membership cap rises from two to five.
 
     The comparison is paired graph by graph within a cap, over every realization, at mu <= `mu_max` and a planted
-    overlap above zero. NMI_max and F1 are read at the setting Omega selects.
+    overlap above zero. NMI_max and F1 are read at the setting selected by Omega.
     """
     cells = []
     for cap, suite in MULTIPLICITY_SUITES.items():

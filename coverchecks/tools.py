@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-# variable naming the tools folder
+# variable pointing to the tools folder
 TOOLS_ENV = 'COVERCHECKS_TOOLS'
 
 

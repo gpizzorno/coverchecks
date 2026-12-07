@@ -21,7 +21,7 @@ from coverchecks.benchmarks.wikitopcats import CATEGORIES_FILE, EDGES_FILE
 REAL_DATA = Path('data/wiki-topcats')
 needs_real_data = pytest.mark.skipif(
     not (REAL_DATA / CATEGORIES_FILE).exists(),
-    reason='wiki-topcats not present; see data/README.md',
+    reason='wiki-topcats not present. See data/README.md',
 )
 
 

@@ -60,7 +60,7 @@ def test_directed_modularity_simple():
     print(f'Perfect Graph DQ: {dq_perfect:.4f}')
     assert dq_perfect > dq, 'Perfect communities should have higher DQ'
 
-    print('✓ Directed modularity test passed\n')
+    print('Directed modularity test passed\n')
 
 
 def test_linkrank_modularity_simple():
@@ -98,7 +98,7 @@ def test_linkrank_modularity_simple():
     print(f'Perfect Graph LQ: {lq_perfect:.4f}')
     assert lq_perfect > lq, 'Perfect communities should have higher LQ'
 
-    print('✓ LinkRank modularity test passed\n')
+    print('LinkRank modularity test passed\n')
 
 
 def test_random_partition():
@@ -137,7 +137,7 @@ def test_random_partition():
     assert dq_good > dq_random, 'Good partition should have higher DQ'
     assert lq_good > lq_random, 'Good partition should have higher LQ'
 
-    print('✓ Random partition test passed\n')
+    print('Random partition test passed\n')
 
 
 def test_empty_graph():
@@ -152,7 +152,7 @@ def test_empty_graph():
     assert dq == 0.0, 'Empty graph should have DQ of 0'
     assert lq == 0.0, 'Empty graph should have LQ of 0'
 
-    print('✓ Empty graph test passed\n')
+    print('Empty graph test passed\n')
 
 
 if __name__ == '__main__':
@@ -165,4 +165,4 @@ if __name__ == '__main__':
     test_empty_graph()
 
     print('=' * 60)
-    print('All tests passed! ✓')
+    print('All tests passed!')

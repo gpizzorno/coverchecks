@@ -33,7 +33,7 @@ WERW_REPLICATION_ARMS: tuple[str, ...] = ('none', 'constant', 'werw', 'werw_u')
 WERW_DIRECTED_DIR = 'c10'
 WERW_DIRECTED_SENTINEL = f'{WERW_DIRECTED_DIR}/werw_g2_b1_k20_B_mu60.json'
 PRODUCERS[WERW_DIRECTED_SENTINEL] = (
-    'the first run in `runs/c10/` (`oslom_dir`), superseded by `runs/c10_undir/`; not re-run'
+    'the first run in `runs/c10/` (`oslom_dir`), superseded by `runs/c10_undir/`. Not re-run'
 )
 PRODUCERS['omega_terms.json'] = 'python scripts/eval_omega_terms.py --workers 8'
 
@@ -48,7 +48,7 @@ class WerwArm:
     median_delta: float
     wins: int
     losses: int
-    # the same mean, restricted to the graphs where the technique was reported to help
+    # the same mean, restricted to the graphs reported to gain from the technique
     mean_delta_hard: float
     # the mean number of communities returned, and the control's, None in a record that lacks them
     communities: float | None = None
@@ -103,7 +103,7 @@ def unit_weight_arm() -> UnitWeightArm:
     """
     payload = run('oslom_configuration.json')
     if 'unit_weight_arm' not in payload:
-        msg = f'oslom_configuration.json has no unit_weight_arm block; re-run: {PRODUCERS["oslom_configuration.json"]}'
+        msg = f'oslom_configuration.json has no unit_weight_arm block. Re-run: {PRODUCERS["oslom_configuration.json"]}'
         raise MissingResultError(msg)
     record = payload['unit_weight_arm']
     fields = {field.name for field in dataclasses.fields(WerwArm)}
@@ -246,6 +246,6 @@ def real_inertness() -> list[Inertness]:
     """Return OSLOM's parameter spread on the two real datasets with a reference."""
     payload = run('oslom_configuration.json')
     if 'inertness_real' not in payload:
-        msg = f'oslom_configuration.json has no inertness_real block; re-run: {PRODUCERS["oslom_configuration.json"]}'
+        msg = f'oslom_configuration.json has no inertness_real block. Re-run: {PRODUCERS["oslom_configuration.json"]}'
         raise MissingResultError(msg)
     return [Inertness(suite=corpus, **row) for corpus, rows in payload['inertness_real'].items() for row in rows]

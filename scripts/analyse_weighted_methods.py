@@ -13,7 +13,7 @@ import json
 import re
 from pathlib import Path
 
-# the run-directory prefix of each method, and its printed name, in the order the cells are written
+# the run-directory prefix of each method, and its printed name, in the order of the cells written
 METHODS = {'wmet_cddawn_': 'CD-DAWN', 'wmet_egosplit_': 'ego-splitting', 'wbat_slpa_': 'SLPA'}
 ARMS = {'none': 'unweighted', 'real': 'weighted'}
 RUN_DIR = re.compile(

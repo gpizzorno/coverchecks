@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure how Omega and NMI_max respond to debris, holding the real disagreement fixed.
+"""Measure the response of Omega and NMI_max to debris, holding the real disagreement fixed.
 
 python scripts/eval_index_debris.py --out runs/index_debris.json
 
@@ -107,7 +107,7 @@ def measure(stem: str, n_disagree: int) -> dict[str, Any]:
 
 
 def _summary(records: list[dict[str, Any]], arm: str, scramble: float | None = None) -> dict[str, Any]:
-    """Return the mean index at the first and last rung, and how many graphs move which way."""
+    """Return the mean index at the first and last rung, and the number of graphs moving each way."""
 
     def rungs(record):
         rows = record[arm]
@@ -136,8 +136,8 @@ def main() -> int:
     parser.add_argument(
         '--pattern',
         default='lfr_mu*_on0_om2',
-        help='benchmark stems to measure; the partition subset by default, the '
-        'same subset tab:peaks-at-truth is built on',
+        help='benchmark stems to measure. The partition subset by default, the '
+        'same subset used to build tab:peaks-at-truth',
     )
     parser.add_argument(
         '--disagree',

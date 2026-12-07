@@ -57,7 +57,7 @@ def infomap_partition(  # noqa: PLR0913
         num_trials: Optimizations to run, the one of shortest description length kept (`--num-trials`).
         seed: Infomap's random seed (`--seed`), a positive integer.
         weight: Edge attribute to read as the link weight, or None for unit weights.
-        to_nodes: Teleport to a node chosen uniformly (`--to-nodes`), not to a link as the package does by default.
+        to_nodes: Teleport to a node chosen uniformly (`--to-nodes`), not to a link, the package's default.
         recorded_teleportation: Count the teleportation steps in the description length
             (`--recorded-teleportation`). With `to_nodes`, this is Rosvall and Bergstrom's walk.
 
@@ -65,17 +65,17 @@ def infomap_partition(  # noqa: PLR0913
         Module -> members, every node of `graph` in exactly one module.
 
     Raises:
-        ValueError: if `seed` is not positive, or `markov_time` or `num_trials` is not.
+        ValueError: if `seed`, `markov_time`, or `num_trials` is not positive.
         ImportError: if the `infomap` package is not installed.
 
     """
     if seed < 1 or markov_time <= 0 or num_trials < 1:
-        msg = f'Infomap needs a positive seed, Markov time and trial count; got {seed}, {markov_time}, {num_trials}'
+        msg = f'Infomap needs a positive seed, Markov time, and trial count. Got {seed}, {markov_time}, {num_trials}'
         raise ValueError(msg)
     try:
         from infomap import Infomap  # noqa: PLC0415
     except ImportError as error:
-        msg = 'the infomap package is not installed; run: pip install "infomap==2.15.1" (pinned in pyproject.toml)'
+        msg = 'the infomap package is not installed. Run: pip install "infomap==2.15.1" (pinned in pyproject.toml)'
         raise ImportError(msg) from error
     nodes = list(graph.nodes())
     index = {node: i for i, node in enumerate(nodes)}

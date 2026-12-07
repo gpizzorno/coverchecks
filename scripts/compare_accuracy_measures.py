@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure what a partition index loses when it is applied to an overlapping cover.
+"""Measure the loss of a partition index applied to an overlapping cover.
 
 python scripts/compare_accuracy_measures.py [--out runs/accuracy_measures.json]
 

@@ -39,7 +39,7 @@ SEEDS = tuple(range(42, 62))
 INDICES = ('omega', 'onmi_max')
 # each seed's recorded values, averaged over seeds and paired against the baseline
 PER_SEED = ('k', 'debris_pct', 'overlap_pct', 'hub_memberships', 'ov_modularity')
-# how far a recomputed mean may sit from the run's rounded summary
+# the distance a recomputed mean may sit from the run's rounded summary
 TOLERANCE = {
     'k': 0.05,
     'debris_pct': 5e-4,

@@ -53,7 +53,7 @@ def main() -> int:
     args = parser.parse_args()
     qv = _module('qv', 'validate_quality_measures.py')
     qv.measures = lazar_and_q_ov
-    qv.cpm_windows = lambda _record: {}  # the CPM window needs counts these measures do not record
+    qv.cpm_windows = lambda _record: {}  # the CPM window needs counts not recorded by these measures
     records = qv._lfr_records('index.json')  # noqa: SLF001
     for directory in args.dblp:
         dblp = qv._dblp_records(directory)  # noqa: SLF001

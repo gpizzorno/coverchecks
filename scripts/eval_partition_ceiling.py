@@ -4,7 +4,7 @@
 python scripts/eval_partition_ceiling.py --suite lfr-om2 --workers 8     # runs/partition_ceiling.json
 python scripts/eval_partition_ceiling.py --suite lfr-om3 --workers 8     # ..._om3.json
 python scripts/eval_partition_ceiling.py --suite sbm --workers 8         # ..._sbm.json
-python scripts/eval_partition_ceiling.py --suite lfr-om2-replicated --workers 8   # ten realisations
+python scripts/eval_partition_ceiling.py --suite lfr-om2-replicated --workers 8   # ten realizations
 
 """
 
@@ -66,7 +66,7 @@ def collapse(cover: dict[Any, list[Any]], choose: Any) -> dict[Any, list[Any]]:
 
 
 def arc_majority(graph: nx.DiGraph, cover: dict[Any, list[Any]]) -> Any:
-    """Keep a node where most of its arcs go: in and out, to the community's other members."""
+    """Keep a node in the community receiving most of its arcs: in and out, to the community's other members."""
     members = {community: set(nodes) for community, nodes in cover.items()}
 
     def choose(node: Any, communities: list[Any]) -> Any:
@@ -78,7 +78,7 @@ def arc_majority(graph: nx.DiGraph, cover: dict[Any, list[Any]]) -> Any:
 
 
 def by_size(cover: dict[Any, list[Any]], *, largest: bool) -> Any:
-    """Keep a node in its largest (or smallest) community; ties go to the lower label."""
+    """Keep a node in its largest (or smallest) community. Ties go to the lower label."""
     size = {community: len(nodes) for community, nodes in cover.items()}
 
     def choose(_node: Any, communities: list[Any]) -> Any:
@@ -154,7 +154,7 @@ def oslom_collapsed(
 
 
 def leiden_matched(source: list[dict[str, Any]] | tuple[str, ...], stem: str) -> dict[str, float]:
-    """Score Leiden at the resolution the matched protocol selects on Omega, with its other two scores there.
+    """Score Leiden at the resolution selected on Omega by the matched protocol, with its other two scores there.
 
     Arguments:
         source: the one-seed flat file's rows, or the paths of the graph's five-seed sweeps.

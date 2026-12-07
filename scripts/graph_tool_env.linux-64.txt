@@ -1,5 +1,5 @@
-# graph-tool 3.9 for the DC-SBM control, linux-64: the exact packages scripts/build_graph_tool_env.sh installs
-# there, without a solve. Solved by micromamba 2.9.0 from conda-forge:
+# graph-tool 3.9 for the DC-SBM control, linux-64: the exact packages installed there by
+# scripts/build_graph_tool_env.sh, without a solve. Solved by micromamba 2.9.0 from conda-forge:
 #   CONDA_OVERRIDE_ARCHSPEC=x86_64 CONDA_OVERRIDE_GLIBC=2.28 micromamba create --dry-run --platform linux-64 \
 #     -c conda-forge --override-channels python=3.12 "graph-tool-base[version='==3.9',build='*_100']"
 # graph-tool-base is the generic x86-64 build (level 1), which runs on every x86-64 node. Dependencies come before

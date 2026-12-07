@@ -41,7 +41,7 @@ SHAPE_INSTRUMENTS: dict[str, str] = {'omega': 'omega', 'q_ov': 'q_ov'}
 
 @dataclass(frozen=True)
 class CoverShape:
-    """The shape of the covers that a method configuration returns on a graph with no reference cover."""
+    """The shape of the covers returned by a method configuration on a graph with no reference cover."""
 
     corpus: str
     method: str
@@ -76,7 +76,7 @@ class CoverShape:
     # seed-bootstrap intervals on the two stability figures, where the run recorded them
     omega_interval: tuple[float, float] | None = None
     onmi_interval: tuple[float, float] | None = None
-    # the seeds the configuration was run at, None where the file does not say
+    # the seeds used for the configuration, None where the file does not say
     n_seeds: int | None = None
     # the share of the graph's nodes the cover places in at least one community, mean over seeds
     # None where the file does not record it
@@ -120,7 +120,7 @@ def _onmi_max(row: dict[str, Any], source: str) -> float | None:
         preset = _PRESET_FOR.get(source, f'<the preset that writes {source}>')
         msg = (
             f"{source} carries 'onmi_mean' (LFK) but not 'onmi_max_mean'. It predates the "
-            'switch to NMI_max and cannot be read into a table that Section 3.3 says uses '
+            'switch to NMI_max and cannot be read into a table stated by Section 3.3 to use '
             'NMI_max. Re-run the diagnostic arms that wrote it:\n'
             '  sbatch scripts/slurm/script.sbatch scripts/eval_diagnostics.py '
             f'--preset {preset}{_EXTRA_FLAGS.get(source, "")} --out runs/{source} --no-resume\n'
@@ -182,14 +182,14 @@ def cover_shapes() -> list[CoverShape]:
             )
     if not shapes:
         listed = ', '.join(sorted({name for name, _ in SHAPE_ROWS}))
-        msg = f'no diagnostic results found; expected one of {listed} under {core.RUNS}/'
+        msg = f'no diagnostic results found. Expected one of {listed} under {core.RUNS}/'
         raise MissingResultError(msg)
     for (name, graph), corpus in SHAPE_ROWS.items():
         if (core.RUNS / name).exists() and not any(s.corpus == corpus for s in shapes):
             msg = (
                 f'{name} exists but holds no row with graph == {graph!r}, so {corpus} would '
                 f'be missing from the table rather than reported as absent. Check the graph '
-                f'label the producer recorded.'
+                f'label recorded by the producer.'
             )
             raise MissingResultError(msg)
     corpora_order = list(dict.fromkeys(SHAPE_ROWS.values()))
@@ -212,7 +212,7 @@ def shape_drivers() -> list[ShapeDriver]:
     """Rank-correlate each shape quantity with stability and with Q_ov, across the configurations.
 
     The coefficients are descriptive, since the configurations are not a sample,
-    and the p-values only mark which a test would pass.
+    and the p-values only mark the coefficients that would pass a test.
 
     Returns:
         One :class:`ShapeDriver` per :data:`SHAPE_QUANTITIES` entry.

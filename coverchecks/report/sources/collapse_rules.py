@@ -44,11 +44,11 @@ class CollapseAtScale:
     method: str
     suite: str
     graphs: int
-    # the mean paired margin over the baseline's matched score, for the detected covers at the setting Omega selects
-    # and for the collapsed covers at the setting selected again on them
+    # the mean paired margin over the baseline's matched score, for the detected covers at the setting selected by
+    # Omega and for the collapsed covers at the setting selected again on them
     detected_margin: float
     collapsed_margin: float
-    # graphs on which the collapsed cover scored above the baseline, and the Wilcoxon p of the collapsed margins
+    # graphs with the collapsed cover scoring above the baseline, and the Wilcoxon p of the collapsed margins
     collapsed_ahead: int
     collapsed_p: float
     # the mean number of communities assigned at the selected setting to a node planted in two, pooled over those nodes

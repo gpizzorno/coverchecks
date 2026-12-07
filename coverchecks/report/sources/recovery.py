@@ -1,4 +1,4 @@
-"""Module for reading how much of the planted overlap each method detects and recovers."""
+"""Module for reading the share of the planted overlap detected and recovered by each method."""
 
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ SELECTED_RECOVERY_METHODS: dict[str, str] = {
     'CoDA': 'coda',
     BASELINE: 'leiden',
 }
-# the quantities `tab:recovery-methods` prints for every method
+# the quantities printed by `tab:recovery-methods` for every method
 METHOD_RECOVERY_QUANTITIES = (
     'detected_overlap_pct',
     'node_precision',
@@ -68,7 +68,7 @@ for _suite, _name in RECOVERY_SUITES.items():
 
 @dataclass(frozen=True)
 class RecoveryCell:
-    """The share of the planted overlap that a method detects and recovers, over one mixing range and overlap level."""
+    """The share of the planted overlap detected and recovered by a method, over one mixing range and overlap level."""
 
     suite: str
     method: str
@@ -85,7 +85,7 @@ def _read_setting(rows: list[dict[str, Any]], reading: str) -> dict[str, float |
         top = max(row['gt_omega'] for row in rows)
         rows = [row for row in rows if row['gt_omega'] == top]
     elif reading != 'mean':
-        msg = f'unknown reading {reading!r}; choose from {RECOVERY_READINGS}'
+        msg = f'unknown reading {reading!r}. Choose from {RECOVERY_READINGS}'
         raise ValueError(msg)
     out: dict[str, float | None] = {}
     for quantity in RECOVERY_QUANTITIES:
@@ -105,7 +105,7 @@ def overlap_recovery(suite: str = 'lfr-om2', reading: str = 'best') -> list[Reco
 
     """
     if suite != 'lfr-om2':
-        msg = f'{suite}: only lfr-om2 has a pooled recovery file; the others were deleted as unread'
+        msg = f'{suite}: only lfr-om2 has a pooled recovery file. The others were deleted as unread'
         raise ValueError(msg)
     realised = _realised_mu()
     graphs = run(RECOVERY_SUITES[suite])['graphs']
@@ -158,20 +158,20 @@ for _method, _slug in SELECTED_RECOVERY_METHODS.items():
 
 @dataclass(frozen=True)
 class SelectedRecovery:
-    """A method's recovery of one graph's planted cover, at the setting the matched protocol selects."""
+    """A method's recovery of one graph's planted cover, at the setting selected by the matched protocol."""
 
     stem: str
-    # the graph's mixing parameter, read as :data:`MIXING` declares
+    # the graph's mixing parameter, in the reading declared by :data:`MIXING`
     mixing: float
     planted_overlap: float
     # means over the method's seeds of :data:`RECOVERY_QUANTITIES` and of the membership pair on overlapping nodes
-    # the recall is over nodes planted in several communities, the precision over nodes the cover places in several
+    # the recall is over nodes planted in several communities, the precision over nodes placed in several by the cover
     # None where undefined
     values: dict[str, float | None]
 
 
 def selected_recovery(method: str, suite: str) -> list[SelectedRecovery]:
-    """Read what one method's selected covers recover on one suite.
+    """Read the recovery by one method's selected covers on one suite.
 
     Each community is matched to the community of the other cover that shares most of its members, so the matching
     is many-to-one.
@@ -211,24 +211,24 @@ def selected_recovery(method: str, suite: str) -> list[SelectedRecovery]:
 
 @dataclass(frozen=True)
 class MethodRecovery:
-    """The planted overlap that a method's selected covers recover, over a suite's overlap subset."""
+    """The planted overlap recovered by a method's selected covers, over a suite's overlap subset."""
 
     method: str
     graphs: int
-    # the planted overlap levels the graphs span, as percentages of nodes
+    # the planted overlap levels spanned by the graphs, as percentages of nodes
     levels: tuple[float, ...]
     # the mean of each of :data:`METHOD_RECOVERY_QUANTITIES` over the graphs on which it is defined, or None
     values: dict[str, float | None]
 
 
 def recovery_by_method(suite: str = 'om2') -> list[MethodRecovery]:
-    """Average what every method recovers at its matched setting over a suite's overlap subset.
+    """Average each method's recovery at its matched setting over a suite's overlap subset.
 
     The subset is the graphs with planted overlap at a mixing parameter of at most :data:`DETECTABLE_MU`
     (comparison paper, Section 5.1).
 
     Arguments:
-        suite: a key of :data:`SELECTED_RECOVERY_SUITES`, of which only 'om2' holds every method.
+        suite: a key of :data:`SELECTED_RECOVERY_SUITES`, with only 'om2' holding every method.
 
     Returns:
         One record per method of :data:`SELECTED_RECOVERY_METHODS`, in that order.

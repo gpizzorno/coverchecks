@@ -142,7 +142,7 @@ def ego_split_stats(
     local: str = 'components',
     weight: str | None = None,
 ) -> dict[str, float]:
-    """Return how far the persona graph blows up, without partitioning it.
+    """Return the extent of the persona graph's blow-up, without partitioning it.
 
     A ``personas_per_node`` near the mean degree means the ego-nets have no internal edges,
     and the cover will be shattered.

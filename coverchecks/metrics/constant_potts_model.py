@@ -10,13 +10,13 @@ import networkx as nx
 
 
 def cpm_components(graph: nx.DiGraph, cover: Mapping[Any, Sequence[Any]]) -> tuple[int, int]:
-    """Reduce a cover to the two counts the constant Potts model uses to score it.
+    """Reduce a cover to the two counts used by the constant Potts model to score it.
 
     The constant Potts model of Traag, Van Dooren, and Nesterov (2011, Eq. 5) is
     `H = -sum_ij (A_ij w_ij - gamma) delta(sigma_i, sigma_j)`. Its quality `-H / m` on a partition
     is `(E - gamma * P) / m`, where
 
-    * `E` is the number of directed edges whose ends share a community, and
+    * `E` is the number of directed edges with ends sharing a community, and
     * `P` is the number of ordered pairs of distinct nodes that share one, `sum_c n_c (n_c - 1)`.
 
     The `i = j` terms, a constant over partitions of one node set, are left out, and every edge

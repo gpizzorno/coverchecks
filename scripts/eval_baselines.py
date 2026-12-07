@@ -24,7 +24,7 @@ from coverchecks.metrics.average_best_match_f1 import average_f1
 from coverchecks.metrics.omega_index import omega_index
 from coverchecks.metrics.overlapping_normalized_mutual_information import overlapping_nmi
 
-# method -> (output file stem, the settings swept, the seeds each setting is run at)
+# method -> (output file stem, the settings swept, the seeds run for each setting)
 SUITES: dict[str, tuple[str, list[dict[str, Any]], list[int]]] = {
     'Leiden': (
         'leiden_baseline',
@@ -78,7 +78,7 @@ def _score(cover: dict[int, list[Any]], truth: dict[int, list[Any]], nodes: list
         nodes: Every node in the graph.
 
     Returns:
-        The three accuracy columns the comparison reads.
+        The three accuracy columns read by the comparison.
 
     """
     return {
@@ -109,7 +109,7 @@ def _find_index(data_dir: Path, index: str) -> Path:
     found = [data_dir / d / index for d in SUITE_DIRS if (data_dir / d / index).exists()]
     if len(found) > 1:
         listed = ', '.join(str(p) for p in found)
-        msg = f'{index} is ambiguous -- it exists in more than one suite directory: {listed}'
+        msg = f'{index} is ambiguous—it exists in more than one suite directory: {listed}'
         raise FileNotFoundError(msg)
     if found:
         return found[0]
@@ -117,7 +117,7 @@ def _find_index(data_dir: Path, index: str) -> Path:
         f'{suite_dir}/{p.name}' for suite_dir in SUITE_DIRS for p in (data_dir / suite_dir).glob('*index.json')
     )
     msg = (
-        f'{index} not found under {" or ".join(SUITE_DIRS)}; build a suite first with '
+        f'{index} not found under {" or ".join(SUITE_DIRS)}. Build a suite first with '
         f'scripts/build_lfr.py or scripts/build_sbm.py. '
         f'Indexes present: {", ".join(available) or "<none>"}'
     )
@@ -125,7 +125,7 @@ def _find_index(data_dir: Path, index: str) -> Path:
 
 
 def _suite(dataset: str | None, data_dir: Path, index: str) -> list[dict[str, Any]]:
-    """Resolve what to score: one registered dataset, or every graph in an LFR suite index.
+    """Resolve the graphs to score: one registered dataset, or every graph in an LFR suite index.
 
     Arguments:
         dataset: A registered dataset name, or None to read the suite index.
@@ -136,7 +136,7 @@ def _suite(dataset: str | None, data_dir: Path, index: str) -> list[dict[str, An
         One entry per graph. A single dataset carries none of a planted suite's descriptors--
         there is no requested mixing parameter and no planted overlap fraction--and those keys
         are absent rather than zero, because inventing 0.0 would put a made-up number into a
-        column the comparison reads.
+        column read by the comparison.
 
     Raises:
         FileNotFoundError: if the suite index does not exist.
@@ -163,10 +163,10 @@ def _write_cover(
         root: directory for this method's covers.
         stem: the graph, which names the subdirectory.
         cover: community id -> members.
-        params: the settings and seed this cover came from.
+        params: the settings and seed that produced this cover.
 
     Returns:
-        The twelve-character id, to be recorded on the scored row.
+        The 12-character id, to be recorded on the scored row.
 
     """
     identifier = combination_id(params)
@@ -205,13 +205,13 @@ def main() -> int:
         help='write every detected cover under '
         'runs/<prefix><method>_covers/<stem>/<combination_id>.json and add '
         'that id to each scored row. Off by default, so the result files '
-        'stay field for field what compare_methods.py already reads.',
+        'stay field for field the files already read by compare_methods.py.',
     )
     args = parser.parse_args()
 
     unknown = set(args.methods) - set(SUITES)
     if unknown:
-        parser.error(f'unknown methods: {sorted(unknown)}; choose from {sorted(SUITES)}')
+        parser.error(f'unknown methods: {sorted(unknown)}. Choose from {sorted(SUITES)}')
 
     suite = _suite(args.dataset, Path(args.data_dir), args.index)
 

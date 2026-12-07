@@ -50,11 +50,11 @@ def consensus_graph(
     nodes: list[Any],
     tau: float,
 ) -> nx.Graph:
-    """Build the thresholded consensus graph, reconnecting any vertex the threshold orphans.
+    """Build the thresholded consensus graph, reconnecting any vertex orphaned by the threshold.
 
     Arguments:
         matrix: Output of :func:`coassociation`.
-        nodes: Every node that must appear, including any the covers never placed.
+        nodes: Every node that must appear, including any never placed by the covers.
         tau: Entries below this are dropped.
 
     Returns:
@@ -127,8 +127,8 @@ def consensus_cover(  # noqa: PLR0913
             seeds on the same graph once `n_runs` exceeds 1,000.
         initial_covers: Covers for iteration 1, if already computed. Must come from `n_runs`
             runs on `graph` itself.
-        map_fn: Runs each iteration's `n_runs` method calls, which a process pool's `map`
-            parallelizes if the method and graph are picklable.
+        map_fn: Runs each iteration's `n_runs` method calls, parallelized by a process pool's `map`
+            if the method and graph are picklable.
         retain_dir: A directory to write every examined ensemble into, as
             `iter<k>_run<j>.json.gz`, with `report.json` holding the report and the fallback rule
             applied, or None to keep nothing.
@@ -225,7 +225,7 @@ def consensus_cover(  # noqa: PLR0913
 def most_representative(covers: list[dict[Any, list[Any]]]) -> dict[Any, list[Any]]:
     """Return the cover sharing the most pairs with the rest of the ensemble.
 
-    The score, the co-association mass over the pairs a cover co-clusters, never falls when
+    The score, the co-association mass over the pairs co-clustered by a cover, never falls when
     communities merge, so the rule favours the coarser, less overlapping covers.
     """
     matrix = coassociation(covers)
@@ -243,7 +243,7 @@ def fallback_cover(
     rule: str = 'representative',
     seed: int | None = None,
 ) -> dict[Any, list[Any]]:
-    """Return the cover a non-converged stream reports under `rule`.
+    """Return the cover reported by a non-converged stream under `rule`.
 
     `'representative'` takes :func:`most_representative`, `'first'` takes run 0, and `'random'`
     draws uniformly with `seed`.
@@ -255,5 +255,5 @@ def fallback_cover(
     if rule == 'random':
         chosen = random.Random(seed).choice(covers)
         return {cid: list(members) for cid, members in chosen.items()}
-    msg = f"rule must be 'representative', 'first' or 'random', got {rule!r}"
+    msg = f"rule must be 'representative', 'first', or 'random', got {rule!r}"
     raise ValueError(msg)

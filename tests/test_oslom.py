@@ -34,7 +34,7 @@ needs_binary = pytest.mark.skipif(
 # for a fully reciprocated graph, which `coverchecks.methods.oslom` runs with `oslom_undir`
 needs_undirected_binary = pytest.mark.skipif(
     not UNDIRECTED_BINARY.exists(),
-    reason=f'oslom_undir not built at {UNDIRECTED_BINARY}; run scripts/build_oslom.sh',
+    reason=f'oslom_undir not built at {UNDIRECTED_BINARY}. Run scripts/build_oslom.sh',
 )
 
 

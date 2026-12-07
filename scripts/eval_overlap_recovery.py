@@ -4,7 +4,7 @@
 python scripts/eval_overlap_recovery.py --suite lfr-om2    # runs/overlap_recovery.json
 python scripts/eval_overlap_recovery.py --suite lfr-om3    # ..._om3.json
 python scripts/eval_overlap_recovery.py --suite sbm        # ..._sbm.json
-python scripts/eval_overlap_recovery.py --suite lfr-om2-replicated --workers 10   # ten realisations
+python scripts/eval_overlap_recovery.py --suite lfr-om2-replicated --workers 10   # ten realizations
 
 """
 
@@ -77,7 +77,7 @@ def recovery(cover: dict[Any, list[Any]], truth: dict[Any, list[Any]], n_nodes: 
     """Score one cover's detected overlap and the four recovery quantities against the planted one.
 
     Returns:
-        Each of :data:`QUANTITIES`; a precision is None where the cover has nothing to be precise
+        Each of :data:`QUANTITIES`. A precision is None where the cover has nothing to be precise
         about, a recall None where nothing was planted.
 
     """

@@ -84,7 +84,7 @@ def consensus_curve(tau: float | None = None, corpus: str = 'Advogato') -> list[
 
     """
     if corpus not in CONSENSUS_CURVES:
-        msg = f'no consensus sweep for {corpus!r}; choose from {", ".join(CONSENSUS_CURVES)}'
+        msg = f'no consensus sweep for {corpus!r}. Choose from {", ".join(CONSENSUS_CURVES)}'
         raise ValueError(msg)
     return _consensus_cells(CONSENSUS_CURVES[corpus], tau)
 
@@ -147,7 +147,7 @@ def consensus_streams(corpus: str, tau: float | None = None) -> list[ConsensusSt
     rows: dict[tuple[float, int], list[dict[str, str]]] = defaultdict(list)
     paths = sorted(core.RUNS.glob(f'{prefix}consensus_tau*_s*/results.csv'))
     if not paths:
-        msg = f'no stream results under {core.RUNS}/{prefix}consensus_tau*_s*; pull the run directories'
+        msg = f'no stream results under {core.RUNS}/{prefix}consensus_tau*_s*. Pull the run directories'
         raise MissingResultError(msg)
     for path in paths:
         with path.open() as handle:
@@ -278,7 +278,7 @@ def consensus_paired_doublings(corpus: str = 'Advogato') -> list[PairedDoubling]
     """Judge each doubling of a consensus curve on the difference between its two settings.
 
     The streams are the same at every run count, so two settings of a curve are paired and judged on
-    their difference. The streams are resampled with replacement, the same draw for both settings, and
+    their difference. Resampling draws the streams with replacement, the same draw for both settings, and
     each setting's agreement is recomputed over pairs of distinct streams.
 
     Raises:

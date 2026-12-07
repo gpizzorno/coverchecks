@@ -42,10 +42,10 @@ def main() -> int:
         if row.get('omega_mean') is None and row.get('omega_sampled_mean') is not None:
             sampled.append((path, row))
     if not sampled:
-        print(f'no sampled arms under {args.runs_dir}; nothing to complete')
+        print(f'no sampled arms under {args.runs_dir}. Nothing to complete')
         return 0
 
-    # the cost guard `score_weight_arms_omega_exact.py` applies to its check arms
+    # the cost guard applied by `score_weight_arms_omega_exact.py` to its check arms
     affordable, refused = [], []
     for path, row in sampled:
         _seeds, covers = weight_arms_exact._covers(row)  # noqa: SLF001
@@ -53,8 +53,8 @@ def main() -> int:
         (affordable if cost <= weight_arms_exact.CHECK_COST else refused).append((path, row, cost))
     for path, _row, cost in refused:
         print(
-            f'{path.name}: moments unaffordable too (cost {cost:.1e} against the cap {weight_arms_exact.CHECK_COST:.0e}); '
-            'the sampled estimate stands'
+            f'{path.name}: moments unaffordable too (cost {cost:.1e} against the cap {weight_arms_exact.CHECK_COST:.0e}). '
+            'The sampled estimate stands'
         )
     sampled = [(path, row) for path, row, _cost in affordable]
     if not sampled:
@@ -77,7 +77,7 @@ def main() -> int:
         }
         by_seeds = {tuple(pair['seeds']): pair['omega'] for pair in arm['pairs']}
         if set(by_seeds) != {tuple(pair['seeds']) for pair in row['agreement_pairs']}:
-            msg = f'{path.name}: the exact scoring covers other seed pairs than the run recorded'
+            msg = f'{path.name}: the exact scoring covers other seed pairs than those recorded by the run'
             raise ValueError(msg)
         pairs = [{**pair, 'omega': by_seeds[tuple(pair['seeds'])]} for pair in row['agreement_pairs']]
         completed = {**row, **exact, 'agreement_pairs': pairs, 'omega_method': 'moments'}

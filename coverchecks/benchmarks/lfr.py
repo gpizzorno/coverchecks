@@ -14,7 +14,7 @@ from typing import Any
 import networkx as nx
 
 # passes of stub re-matching
-# each retries only the stubs the previous one could not place
+# each retries only the stubs left unplaced by the previous one
 _WIRE_ROUNDS = 6
 
 # tolerance for treating the power-law exponent as exactly 1
@@ -92,7 +92,7 @@ class LFRBenchmark:
             'n_edges': n_edges,
             'n_communities': len(self.ground_truth),
             'requested_mu': self.params.get('mu'),
-            # the fraction of edges whose endpoints share no community
+            # the fraction of edges with endpoints sharing no community
             'realised_mu': round(1 - internal / n_edges, 4) if n_edges else 0.0,
             'overlap_pct': round(100 * overlapping / labelled, 2) if labelled else 0.0,
             'mean_memberships': round(sum(memberships.values()) / labelled, 3) if labelled else 0.0,
@@ -387,7 +387,7 @@ def _assign_tilted_weights(
 
 _DEFAULT_WEIGHT_EXPONENT = 1.5
 
-# topologies that `generate_lfr` can build
+# topologies available to `generate_lfr`
 TOPOLOGIES = ('planted', 'random')
 
 # degree-preserving swaps per edge
@@ -476,7 +476,7 @@ def _validate(  # noqa: PLR0913
         warnings.warn(
             f'max_degree {max_degree} with mu {mu} needs up to {largest_internal:.0f} internal '
             f'neighbours, but the largest community holds {max_community - 1}. Internal stubs '
-            f'will be capped and realised mu will exceed {mu}. Lower max_degree or raise '
+            f'will be capped and realized mu will exceed {mu}. Lower max_degree or raise '
             f'max_community.',
             stacklevel=3,
         )
@@ -587,7 +587,7 @@ def generate_lfr(  # noqa: PLR0913
     if _check_topology(topology, weighted=weighted) == 'random':
         _randomise_topology(graph, rng)
 
-    # resolve the default once and record the value the weights were drawn with
+    # resolve the default once and record the value used to draw the weights
     used_weight_mu = (_DEFAULT_WEIGHT_MU if weight_mu is None else weight_mu) if weighted else None
     if weighted:
         assert used_weight_mu is not None

@@ -15,8 +15,8 @@ from coverchecks.benchmarks.lfr import LFRBenchmark
 # location to write a generated suite
 SBM_DIR = 'sbm-benchmarks'
 
-# spread of the log-normal that
-# out- and in-propensities are drawn from
+# spread of the log-normal
+# used to draw out- and in-propensities
 DEFAULT_SIGMA = 0.7
 
 
@@ -24,7 +24,7 @@ def _sizes(n_nodes: int, min_community: int, max_community: int, rng: random.Ran
     """Draw community sizes uniformly until they cover the node set.
 
     Arguments:
-        n_nodes: Nodes the communities must cover between them.
+        n_nodes: Nodes to be covered by the communities between them.
         min_community: Smallest permitted community.
         max_community: Largest permitted community.
         rng: Seeded generator.
@@ -52,7 +52,7 @@ def _assign(  # noqa: PLR0913
     Arguments:
         n_nodes: Number of nodes.
         sizes: Target community sizes.
-        on: How many nodes get more than one membership.
+        on: Number of nodes getting more than one membership.
         om: Memberships for those nodes.
         min_community: Smallest size the last community may have without being merged into the one before.
         rng: Seeded generator.
@@ -160,7 +160,7 @@ def generate_sbm(  # noqa: PLR0913
         seed: Seeds the community sizes, the assignment, the propensities, and the edge draw.
 
     Returns:
-        The graph and its planted cover, in the same container the LFR suite uses.
+        The graph and its planted cover, in the same container as the LFR suite.
 
     Raises:
         ValueError: if `mu` is outside [0, 1) or `om` exceeds the number of communities.

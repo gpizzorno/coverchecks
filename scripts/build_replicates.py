@@ -30,12 +30,12 @@ SUITES: dict[str, tuple[str, str, str, str, Any]] = {
 }
 
 # generator seeds are `SEED_BASE + r`. The original suites were built at 42, so no replicate
-# shares a seed with realisation 0 or with another replicate.
+# shares a seed with realization 0 or with another replicate
 SEED_BASE = 1000
 
 
 def _kwargs(params: dict[str, Any], generator: Any, data_dir: Path = Path('data')) -> dict[str, Any]:
-    """Return the recorded parameters the generator accepts, without the seed."""
+    """Return the recorded parameters accepted by the generator, without the seed."""
     accepted = set(inspect.signature(generator).parameters) - {'seed'}
     kwargs = {k: v for k, v in params.items() if k in accepted}
     if generator is generate_lfr and not params.get('weighted'):
@@ -55,14 +55,14 @@ def suite_spec(suite: str, data_dir: Path = Path('data')) -> tuple[str, str, str
 
     Raises:
         ValueError: if the index is itself a replicate's (`r01_...`): replicates are built from
-            realisation 0, never from another replicate.
+            realization 0, never from another replicate.
         FileNotFoundError: if the index is in neither suite directory, or in both.
 
     """
     if suite in SUITES:
         return SUITES[suite]
     if _REPLICATE_INDEX.match(suite):
-        msg = f'{suite} is a replicate index; build replicates from the realisation-0 index'
+        msg = f'{suite} is a replicate index. Build replicates from the realization-0 index'
         raise ValueError(msg)
     families = [
         (LFR_DIR, 'lfr', generate_lfr),
@@ -71,7 +71,7 @@ def suite_spec(suite: str, data_dir: Path = Path('data')) -> tuple[str, str, str
     ]
     found = [(d, prefix, gen) for d, prefix, gen in families if (data_dir / d / suite).exists()]
     if len(found) != 1:
-        msg = f'{suite} found in {len(found)} suite directories under {data_dir}; it must be in one'
+        msg = f'{suite} found in {len(found)} suite directories under {data_dir}. It must be in one'
         raise FileNotFoundError(msg)
     directory, prefix, generator = found[0]
     return directory, suite, suite, prefix, generator
@@ -86,7 +86,7 @@ def verify_generator(path: Path, generator: Any, data_dir: Path = Path('data')) 
     """Regenerate a stored graph at its own seed and require it to match exactly.
 
     Raises:
-        RuntimeError: if the edges, weights or planted cover differ.
+        RuntimeError: if the edges, weights, or planted cover differ.
 
     """
     payload = _stored(path)
@@ -108,7 +108,7 @@ def verify_generator(path: Path, generator: Any, data_dir: Path = Path('data')) 
 
 
 def build(suite: str, realisation: int, data_dir: Path, *, force: bool = False) -> Path:
-    """Write one realisation of one suite and its index; return the index path.
+    """Write one realization of one suite and its index. Return the index path.
 
     Raises:
         FileExistsError: if a replicate graph already exists and `force` is not set.
@@ -127,7 +127,7 @@ def build(suite: str, realisation: int, data_dir: Path, *, force: bool = False) 
         stem = tag + source
         path = root / f'{stem}.json.gz'
         if path.exists() and not force:
-            msg = f'{path} exists; pass --force to overwrite'
+            msg = f'{path} exists. Pass --force to overwrite'
             raise FileExistsError(msg)
         benchmark.save(path)
         row = {
@@ -148,7 +148,7 @@ def build(suite: str, realisation: int, data_dir: Path, *, force: bool = False) 
 
 
 def main() -> int:
-    """Verify each suite's generator, then write the requested realisations."""
+    """Verify each suite's generator, then write the requested realizations."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     which = parser.add_mutually_exclusive_group()
     which.add_argument('--suite', choices=[*SUITES, 'all'], default=None)
@@ -156,7 +156,7 @@ def main() -> int:
         '--index',
         nargs='+',
         default=None,
-        help='realisation-0 suite index file(s), e.g. wenr20_index.json',
+        help='realization-0 suite index file(s), e.g. wenr20_index.json',
     )
     parser.add_argument('--realisations', type=int, nargs='+', default=list(range(1, 10)))
     parser.add_argument('--data-dir', type=Path, default=Path('data'))
@@ -164,7 +164,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if any(r < 1 for r in args.realisations):
-        print('realisation 0 is the original suite; replicates start at 1', file=sys.stderr)
+        print('realization 0 is the original suite. Replicates start at 1', file=sys.stderr)
         return 1
     everything = list(SUITES) if args.suite in (None, 'all') else [args.suite]
     suites = list(args.index) if args.index else everything

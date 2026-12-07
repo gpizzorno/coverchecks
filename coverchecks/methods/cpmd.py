@@ -70,7 +70,7 @@ def _find_cycle(members: tuple[int, ...], one_way: set[tuple[int, int]]) -> list
 
 
 def _acyclic_subsets(clique: tuple[int, ...], one_way: set[tuple[int, int]], k_min: int) -> set[frozenset[int]]:
-    """Return the maximal subsets of `clique` of size >= `k_min` whose one-way arcs are acyclic.
+    """Return the maximal subsets of `clique` of size >= `k_min` with acyclic one-way arcs.
 
     The search branches on the nodes of one cycle at a time, since an acyclic subset leaves out at least one node
     of every cycle.
@@ -92,7 +92,7 @@ def _acyclic_subsets(clique: tuple[int, ...], one_way: set[tuple[int, int]], k_m
 
 
 def directed_cliques(graph: nx.Graph | nx.DiGraph, k_min: int = MIN_K) -> tuple[list[frozenset[int]], list[Any]]:
-    """Return the directed cliques of size >= `k_min` (as node indices) that percolation needs, and the node list.
+    """Return the directed cliques of size >= `k_min` (as node indices) needed by percolation, and the node list.
 
     Each maximal clique of the skeleton contributes its maximal acyclic subsets. The result for the
     smallest `k_min` asked of a graph is cached on the graph object, and a larger `k_min` filters it.
@@ -121,7 +121,7 @@ def percolate(cliques: list[frozenset[int]], k: int) -> list[set[int]]:
     """Return the modules at `k`: unions of the cliques of size >= k that share a (k - 1)-subset.
 
     Arguments:
-        cliques: Directed cliques, as returned by :func:`directed_cliques`.
+        cliques: Directed cliques returned by :func:`directed_cliques`.
         k: The clique size, at least :data:`MIN_K`.
 
     Returns:
@@ -158,7 +158,7 @@ def cpmd(graph: nx.Graph | nx.DiGraph, k: int) -> dict[int, list[Any]]:
     """Return the CPMd modules of `graph` at clique size `k`, as community ID -> member nodes.
 
     A module is the union of the directed k-cliques reachable from one another through cliques that share k - 1
-    nodes, and a directed k-clique is a k-clique whose one-way arcs are acyclic (Palla et al. 2007). The result is
+    nodes, and a directed k-clique is a k-clique with acyclic one-way arcs (Palla et al. 2007). The result is
     deterministic, and modules are numbered by their smallest member's position in the graph's node order.
 
     Arguments:
@@ -212,6 +212,6 @@ def no_giant_k(graph: nx.Graph | nx.DiGraph) -> int | None:
 
 
 def cpmd_no_giant(graph: nx.Graph | nx.DiGraph) -> dict[int, list[Any]]:
-    """Return the CPMd modules at the k :func:`no_giant_k` selects, or no modules if the graph has no clique."""
+    """Return the CPMd modules at the k selected by :func:`no_giant_k`, or no modules if the graph has no clique."""
     k = no_giant_k(graph)
     return {} if k is None else cpmd(graph, k)

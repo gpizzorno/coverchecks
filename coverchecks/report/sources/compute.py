@@ -1,4 +1,4 @@
-"""Module for reading the compute that the scheduler recorded for the cluster jobs."""
+"""Module for reading the compute recorded by the scheduler for the cluster jobs."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from coverchecks.report.sources.core import run
 
-# job names the accounting table may carry
+# job names allowed in the accounting table
 COMPUTE_JOB_NAMES = frozenset(
     {'mltc-sweep', 'mltc-queue', 'mltc-script', 'mltc-tar-covers', 'interactive', 'enron-diag', 'enron-diag-full'}
 )
@@ -14,7 +14,7 @@ COMPUTE_JOB_NAMES = frozenset(
 
 @dataclass(frozen=True)
 class ComputeTotal:
-    """The compute that the scheduler recorded for the cluster jobs."""
+    """The compute recorded by the scheduler for the cluster jobs."""
 
     core_hours: float
     allocations: int

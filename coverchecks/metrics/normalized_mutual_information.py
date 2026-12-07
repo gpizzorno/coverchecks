@@ -9,7 +9,7 @@ from typing import Any
 
 
 def danon_nmi(reference: Mapping[Any, Sequence[Any]], detected: Mapping[Any, Sequence[Any]]) -> float:
-    """Return the normalized mutual information index of Danon et al. (2005), as De Meo et al. (2013, Eq. 11) define it.
+    """Return the normalized mutual information index of Danon et al. (2005), following De Meo et al. (2013, Eq. 11).
 
     From the confusion matrix `N_ij = |A_i & B_j|` between reference communities `A_i` and detected
     ones `B_j`, with row sums `N_i.`, column sums `N_.j`, and total `N`::
@@ -17,7 +17,7 @@ def danon_nmi(reference: Mapping[Any, Sequence[Any]], detected: Mapping[Any, Seq
         NMI = -2 sum_ij N_ij log(N_ij N / (N_i. N_.j))
               / (sum_i N_i. log(N_i. / N) + sum_j N_.j log(N_.j / N))
 
-    The matrix counts memberships, so a node that no community holds drops out of the score
+    The matrix counts memberships, so a node held by no community drops out of the score
     rather than counting against it, unless it is passed in as a singleton.
 
     Returns:

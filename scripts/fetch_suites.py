@@ -90,11 +90,11 @@ def read_manifest(path: Path | None = None) -> dict[str, dict[str, str]]:
 
 
 def survey(recorded: dict[str, str], data_dir: Path) -> Survey:
-    """Hash what is present of one archive's members.
+    """Hash the members of one archive already in `data_dir`.
 
     Arguments:
         recorded: the archive's members and their digests.
-        data_dir: the folder the archive unpacks into.
+        data_dir: the folder receiving the unpacked archive.
 
     Returns:
         The members missing from `data_dir`, and those present with other bytes.
@@ -178,14 +178,14 @@ def download(url: str, destination: Path, size: int = 0) -> Path:
 
     Arguments:
         url: the file's download link.
-        destination: where to write it.
+        destination: the path written to.
         size: its size in bytes, for the progress line and the check.
 
     Returns:
         The file written.
 
     Raises:
-        SystemExit: if fewer or more bytes arrive than the record lists.
+        SystemExit: if fewer or more bytes arrive than listed in the record.
 
     """
     written = 0
@@ -199,7 +199,7 @@ def download(url: str, destination: Path, size: int = 0) -> Path:
     if progress:
         print()
     if size and written != size:
-        msg = f'{destination.name}: {written:,} bytes arrived of the {size:,} the record lists. Run again'
+        msg = f'{destination.name}: {written:,} bytes arrived of the {size:,} listed in the record. Run again'
         raise SystemExit(msg)
     return destination
 
@@ -217,9 +217,9 @@ def _member_name(member: tarfile.TarInfo, archive: str, recorded: dict[str, str]
         raise SystemExit(msg)
     if str(name) not in recorded:
         msg = (
-            f'{archive}.tar.gz holds {member.name}, which {MANIFEST.name} does not record. The record may be a '
-            'later version of the deposit than this clone describes: update the clone, or pass --doi the '
-            'version DOI that this clone describes'
+            f'{MANIFEST.name} does not record {member.name}, held by {archive}.tar.gz. The record may be a '
+            'later version of the deposit than the one described by this clone: update the clone, or pass --doi '
+            'the version DOI described by this clone'
         )
         raise SystemExit(msg)
     return str(name)
@@ -265,11 +265,11 @@ def unpack(archive: Path, name: str, recorded: dict[str, str], wanted: set[str],
                     hasher.update(block)
                     handle.write(block)
             if hasher.hexdigest() != recorded[member_name]:
-                msg = f'{member.name} has other bytes than {MANIFEST.name} records'
+                msg = f'{member.name} has other bytes than recorded in {MANIFEST.name}'
                 raise SystemExit(msg)
         absent = sorted(set(recorded) - seen)
         if absent:
-            msg = f'{archive.name} lacks {len(absent):,} of the files {MANIFEST.name} records, first {absent[0]}'
+            msg = f'{archive.name} lacks {len(absent):,} of the files recorded in {MANIFEST.name}, first {absent[0]}'
             raise SystemExit(msg)
         for member_name in sorted(wanted):
             destination = data_dir / member_name
@@ -300,7 +300,7 @@ def _warn_differing(surveys: dict[str, Survey]) -> int:
         sys.stdout.flush()
         print(
             f"\n{len(differing):,} file(s) in data/ differ from the deposit's copies and were kept: {named}. "
-            'A graph regenerated under other library versions can differ from the one the papers read. '
+            'A graph regenerated under other library versions can differ from the one read by the papers. '
             "Run again with --force to replace them with the deposit's copies.",
             file=sys.stderr,
         )
@@ -308,7 +308,7 @@ def _warn_differing(surveys: dict[str, Survey]) -> int:
 
 
 def fetch(names: list[str], data_dir: Path, *, doi: str, force: bool, api: str = API) -> int:
-    """Download, check, and unpack the archives that `data_dir` does not yet hold in full.
+    """Download, check, and unpack the archives not yet held in full by `data_dir`.
 
     Arguments:
         names: the archives to fetch, e.g. ['sbm-benchmarks'].
@@ -364,7 +364,7 @@ def fetch(names: list[str], data_dir: Path, *, doi: str, force: bool, api: str =
 
 
 def list_record(names: list[str], data_dir: Path, *, doi: str, api: str = API) -> None:
-    """Print what each archive holds and how much of it `data_dir` holds."""
+    """Print the contents of each archive and the share of it held by `data_dir`."""
     record = fetch_record(doi, api)
     files = record_files(record)
     print(f'{_describe(record)}, {len(files)} files, of which the planted suites:\n')
@@ -379,7 +379,7 @@ def main() -> None:
     parser.add_argument('archives', nargs='*', help=f'of {", ".join(ARCHIVES)}. Default is all three')
     parser.add_argument('--doi', default=DEPOSIT_DOI, help="the deposit's DOI, a version's, or a record id")
     parser.add_argument('--data-dir', type=Path, default=ROOT / 'data', help='the folder to unpack into')
-    parser.add_argument('--list', action='store_true', help='show what each archive holds and how much is here')
+    parser.add_argument('--list', action='store_true', help="show each archive's contents and the share in --data-dir")
     parser.add_argument('--force', action='store_true', help="also replace files that differ from the deposit's")
     args = parser.parse_args()
 

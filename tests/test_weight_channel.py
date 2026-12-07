@@ -31,7 +31,7 @@ def test_the_emitter_reads_k1s_recorded_values() -> None:
     base, replicates = sources.PLANTED_FAMILIES['weighted']
     indexes = [Path('data') / base, *sorted(Path('data').glob(replicates))]
     if len(indexes) == 1 or not all(index.exists() for index in indexes):
-        pytest.skip('the weighted suite indexes of all ten realisations are deposited, not shipped; fetch them')  # ty: ignore[too-many-positional-arguments]
+        pytest.skip('the weighted suite indexes of all ten realizations are deposited, not shipped. Fetch them')  # ty: ignore[too-many-positional-arguments]
     recorded = {row['stem']: row for index in indexes for row in json.loads(index.read_text())}
     for w in sources.weight_channels():
         assert w.realised_weight_mu == recorded[w.stem]['realised_weight_mu']
@@ -44,7 +44,7 @@ def test_the_assessments_ranges_are_reproduced() -> None:
         channels = sources.weight_channels()
     assert (min(w.realised_weight_mu for w in channels), max(w.realised_weight_mu for w in channels)) == (0.1792, 0.4242)
     assert (min(w.weight_contrast for w in channels), max(w.weight_contrast for w in channels)) == (2.2514, 2.4738)
-    assert {w.weight_mu for w in channels} == {0.3}, 'a contrast parameter, not the realised mixing'
+    assert {w.weight_mu for w in channels} == {0.3}, 'a contrast parameter, not the realized mixing'
 
 
 def test_the_weighted_view_is_less_mixed_than_the_topology_on_every_graph() -> None:

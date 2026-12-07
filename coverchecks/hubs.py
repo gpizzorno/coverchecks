@@ -30,7 +30,7 @@ def highest_degree(graph: nx.Graph | nx.DiGraph, count: int | None = None) -> li
 
     Arguments:
         graph: directed or undirected.
-        count: how many to return, or None for all.
+        count: the number to return, or None for all.
 
     Returns:
         Nodes, highest first.
@@ -42,7 +42,7 @@ def highest_degree(graph: nx.Graph | nx.DiGraph, count: int | None = None) -> li
 
 
 def distinct_degree(graph: nx.Graph | nx.DiGraph, node: Any) -> int:
-    """Return the number of distinct neighbours of `node` in either direction, as :func:`highest_degree` ranks."""
+    """Return the number of distinct neighbours of `node` in either direction, :func:`highest_degree`'s ranking key."""
     if graph.is_directed():
         return len(set(graph.predecessors(node)) | set(graph.successors(node)))  # ty: ignore[missing-attribute]
     return graph.degree(node)
@@ -73,12 +73,12 @@ def attachment_pvalues(
     """Return the p-value for `node` being attached more than expected, per community.
 
     Arguments:
-        graph: The graph the cover was detected on.
+        graph: The graph used to detect the cover.
         cover: Community id -> members.
         node: The node to test, excluded from each community before testing. Members not in
             `graph` are skipped.
-        null: ``'degree'`` for the hypergeometric conditioned on the node's degree, as OSLOM uses,
-            or ``'er'`` for the binomial against the graph's density, as Surprise uses. The choice
+        null: ``'degree'`` for the hypergeometric conditioned on the node's degree, used by OSLOM,
+            or ``'er'`` for the binomial against the graph's density, used by Surprise. The choice
             changes the answer substantially and must be reported.
 
     Returns:
@@ -131,9 +131,9 @@ def connector_hubs(
     """Find nodes that reach most of the cover but were placed in almost none of it.
 
     Arguments:
-        graph: The graph the cover was detected on.
+        graph: The graph used to detect the cover.
         cover: Community id -> members.
-        touch_ratio: Minimum share of communities the node must be adjacent to.
+        touch_ratio: Minimum share of communities adjacent to the node.
         max_placed: Maximum memberships it may already hold to still count as a connector.
 
     Returns:
@@ -172,7 +172,7 @@ def reattach(  # noqa: PLR0913
     Existing memberships are never removed.
 
     Arguments:
-        graph: The graph the cover was detected on.
+        graph: The graph used to detect the cover.
         cover: Community id -> members. Not modified.
         nodes: Nodes to re-attach, such as those of :func:`connector_hubs`.
         null: ``'degree'`` or ``'er'``, as in :func:`attachment_pvalues`, recorded in the report.
@@ -181,7 +181,7 @@ def reattach(  # noqa: PLR0913
 
     Returns:
         `(new_cover, report)`, the report recording `null`, `alpha`, `corrected`, and, per node, the
-        communities added and how many were tested.
+        communities added and the number tested.
 
     """
     new_cover = {cid: list(members) for cid, members in cover.items()}
@@ -201,8 +201,8 @@ def reattach(  # noqa: PLR0913
         values = np.array([pvalues[c] for c in communities])
         keep = _benjamini_hochberg(values, alpha) if correct else values < alpha
 
-        # `added` counts only communities the node was not already in
-        # `memberships_after` counts every membership the node holds
+        # `added` counts only communities not already holding the node
+        # `memberships_after` counts every membership held by the node
         already = sum(1 for members in cover.values() if node in members)
         added = []
         for community, is_kept in zip(communities, keep, strict=True):

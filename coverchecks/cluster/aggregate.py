@@ -113,7 +113,7 @@ def compare_dlpa(aggregated: pd.DataFrame, metric: str = 'ov_modularity_mean') -
 
     Arguments:
         aggregated: Output of :func:`aggregate_runs`, which must include ``use_dlpa_weights``
-        metric: Result column as passed to :func:`aggregate_runs`
+        metric: Result column passed to :func:`aggregate_runs`
 
     Returns:
         One row per setting, with the standard value, the DLPA value, and the delta

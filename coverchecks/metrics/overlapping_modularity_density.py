@@ -41,7 +41,7 @@ def modularity_density_ov(graph: nx.Graph | nx.DiGraph, cover: Mapping[Any, Sequ
                    - \left( \frac{2|E_c^{in}| + |E_c^{out}|}{2|E|} d_c \right)^2
                    - \sum_{c' \ne c} \frac{|E_{c,c'}|}{2|E|} d_{c,c'} \right]
 
-    as defined by their Eqs. 16 and 19, where :math:`d_c` is the belonging-weighted internal density
+    defined by their Eqs. 16 and 19, where :math:`d_c` is the belonging-weighted internal density
     of community `c` and :math:`d_{c,c'}` the density between two communities. Every term weights an
     edge by the *product* of its endpoints' belonging coefficients, each :math:`1/O_i` for a node in
     :math:`O_i` communities (Eq. 6). On a partition it is their modularity density :math:`Q_{ds}`
@@ -49,7 +49,7 @@ def modularity_density_ov(graph: nx.Graph | nx.DiGraph, cover: Mapping[Any, Sequ
 
     Where the definition is silent, a singleton takes :math:`d_c = 0`, and the pair-density
     denominator :math:`\sum_{i \in c, j \in c'} a_{i,c} a_{j,c'}` keeps the :math:`i = j` terms of
-    nodes the two communities share. Nodes in no community contribute nothing, and directed input
+    nodes shared by the two communities. Nodes in no community contribute nothing, and directed input
     is symmetrized as in :func:`modularity_eq`.
 
     Returns:

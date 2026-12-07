@@ -17,7 +17,7 @@ def linkrank_modularity(  # noqa: C901
 ) -> float:
     """Calculate the LinkRank modularity LQ of a cover of a directed graph.
 
-    The measure of Kim et al. (2010), as Li (2019) uses it, is
+    The measure of Kim et al. (2010), in the form used by Li (2019), is
 
         LQ = sum_ij [ L_ij - pi_i * pi_j ] * delta(c_i, c_j)
 
