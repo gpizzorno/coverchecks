@@ -125,25 +125,30 @@ def _extract(archive: Path, names: set[str], cache_root: Path) -> None:
     """Copy the named sweeps' covers out of one archive in a single pass, and mark each sweep complete."""
     print(f'cover_store: extracting {len(names):,} sweeps from {archive.name}', file=sys.stderr, flush=True)
     found: set[str] = set()
-    with (
-        subprocess.Popen(['zstd', '-dcq', str(archive)], stdout=subprocess.PIPE) as proc,
-        tarfile.open(fileobj=proc.stdout, mode='r|') as tar,
-    ):
-        for info in tar:
-            parts = info.name.split('/')
-            if not info.isfile() or parts[0] not in names:
-                continue
-            if len(parts) != 3 or parts[1] != COVERS or parts[2] in ('', '.', '..'):  # noqa: PLR2004
-                msg = f'{archive.name}: unexpected member {info.name}'
-                raise ValueError(msg)
-            target = cache_root / info.name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            # written beside the target and renamed
-            partial = target.with_name(f'{target.name}.{os.getpid()}.partial')
-            with cast('IO[bytes]', tar.extractfile(info)) as source, partial.open('wb') as sink:
-                shutil.copyfileobj(source, sink)
-            partial.replace(target)
-            found.add(parts[0])
+    # zstd skips a symbolic link, so it is given the file the link points to
+    with subprocess.Popen(['zstd', '-dcq', str(archive.resolve())], stdout=subprocess.PIPE) as proc:
+        # opened before the `with`, so that an unreadable stream is reported as zstd's failure
+        try:
+            tar = tarfile.open(fileobj=proc.stdout, mode='r|')  # noqa: SIM115
+        except tarfile.ReadError as error:
+            msg = f'zstd failed reading {archive}'
+            raise OSError(msg) from error
+        with tar:
+            for info in tar:
+                parts = info.name.split('/')
+                if not info.isfile() or parts[0] not in names:
+                    continue
+                if len(parts) != 3 or parts[1] != COVERS or parts[2] in ('', '.', '..'):  # noqa: PLR2004
+                    msg = f'{archive.name}: unexpected member {info.name}'
+                    raise ValueError(msg)
+                target = cache_root / info.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                # written beside the target and renamed
+                partial = target.with_name(f'{target.name}.{os.getpid()}.partial')
+                with cast('IO[bytes]', tar.extractfile(info)) as source, partial.open('wb') as sink:
+                    shutil.copyfileobj(source, sink)
+                partial.replace(target)
+                found.add(parts[0])
     if proc.returncode:
         msg = f'zstd failed reading {archive}'
         raise OSError(msg)
