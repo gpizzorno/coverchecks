@@ -79,7 +79,7 @@ python -m pytest -n auto                          # the tests (see Tests)
 
 Each `--check` renders every table and figure for the corresponding paper from `runs/` and compares the output, byte for byte, with the copy in `build/`. The process needs no detection method, no cluster, and no download, and it reports any table or figure that no longer matches its data.
 
-The results were computed under Python 3.12 and with the dependencies pinned in [`pyproject.toml`](pyproject.toml). They depend on the pins: separate releases of `leidenalg`, for example, return different partitions of the same graph at the same seed.
+The results were computed under Python 3.12 and with the dependencies pinned in [`pyproject.toml`](pyproject.toml). They depend on the pins: separate releases of `leidenalg`, for example, return different partitions of the same graph at the same seed. The sweeps ran on a cluster's Linux x86-64 nodes. On another platform, a method can return a different cover at the same seed (the criteria paper, Section 9.4).
 
 ## Using the Package
 
@@ -133,7 +133,7 @@ The results can be reproduced at three levels. The first needs only this reposit
 
 **1. Every table and figure, using the results in the repository.** The two `--check` commands of the [Quick Start](#quick-start) do this. Using `--install` instead rewrites the tables and figures in `build/`.
 
-**2. Any result file, from the deposit.** The deposit ([10.5281/zenodo.24541807](https://doi.org/10.5281/zenodo.24541807)) is downloaded, checked, and restored into the clone with the commands listed in its README. Each archive restores into one folder of the clone, `runs/`, `data/`, or `logs/`. The covers need not be unpacked. [`coverchecks.cover_store`](coverchecks/cover_store.py) reads each sweep's covers from its archive when they are needed, using the indices kept beside each archive, and needs `zstd` on the path. It looks for the deposit in the folder set by `COVERCHECKS_DEPOSIT`, by default `~/Deposits/coverchecks`.
+**2. Any result file, from the deposit.** The deposit ([10.5281/zenodo.24541807](https://doi.org/10.5281/zenodo.24541807)) is downloaded, checked, and restored into the clone with the commands listed in its README. Each archive restores into one folder of the clone, `runs/`, `data/`, or `logs/`. The covers need not be unpacked, except those of `covers_37.tar.gz`, which is restored into `runs/` (`coverchecks.cover_store` reads only the `.tar.zst` archives). [`coverchecks.cover_store`](coverchecks/cover_store.py) reads each sweep's covers from its archive when they are needed, using the indices kept beside each archive, and needs `zstd` on the path. It looks for the deposit in the folder set by `COVERCHECKS_DEPOSIT`, by default `~/Deposits/coverchecks`.
 
 ```sh
 export COVERCHECKS_DEPOSIT=/path/to/deposit # set COVERCHECKS_DEPOSIT
@@ -145,7 +145,7 @@ export COVERCHECKS_DEPOSIT=/path/to/deposit # set COVERCHECKS_DEPOSIT
 
 - **The harness.** `python -m coverchecks.cluster` runs parameter sweeps using the [`research-helpers`](https://github.com/gpizzorno/research-helpers) package. Its guides to [one sweep](https://gpizzorno.github.io/research-helpers/guide/sweeps.html) and to [many sweeps through few arrays](https://gpizzorno.github.io/research-helpers/guide/queues.html) cover planning, sizing, resuming, and collecting.
 - **The configurations.** [`scripts/make_battery_configs.py`](scripts/make_battery_configs.py), [`make_oslom_configs.py`](scripts/make_oslom_configs.py), [`make_consensus_configs.py`](scripts/make_consensus_configs.py), and [`make_realdata_jobs.py`](scripts/make_realdata_jobs.py) write the configurations for each campaign.
-- **The job templates.** Those in [`scripts/slurm/`](scripts/slurm/) carry the module, partition, and Conda environment names of the cluster they ran on (`python/3.12.5-fasrc01`, `shared`, `coverchecks`). On a different cluster, those three names would need changing.
+- **The job templates.** Those in [`scripts/slurm/`](scripts/slurm/) carry the module, partition, and Conda environment names of the cluster they ran on (`python/3.12.5-fasrc01`, `shared`, `coverchecks`). On a different cluster, those three names would need changing. The environment is made with `conda create -n coverchecks python=3.12` and `pip install -e .` from the clone.
 
 ### Method Builds
 
