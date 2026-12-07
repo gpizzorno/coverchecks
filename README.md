@@ -18,15 +18,15 @@ This repository is a companion to the following papers:
 
 The `coverchecks` package holds the detection methods, the measures, the harness that ran the parameter sweeps, and the code that writes every table and figure in the papers.
 
-- **Methods:** seven overlapping methods (OSLOM, SLPA, ego-splitting, CD-DAWN, CPMd, LinkCommunities, CoDA) | a partition baseline, [Leiden](https://github.com/vtraag/leidenalg) | two controls, Infomap and the DC-SBM
-- **Graphs:** ten [planted suites](data/README.md) of 1,000-node directed graphs, and the main suite again at 10,000 and 50,000 nodes | six [real networks](data/README.md)
+- **Methods:** seven overlapping methods (OSLOM, SLPA, ego-splitting, CD-DAWN, CPMd, LinkCommunities, CoDA) | a partition baseline, [Leiden](https://github.com/vtraag/leidenalg) | two controls, Infomap and the degree-corrected stochastic block model (DC-SBM)
+- **Graphs:** ten [planted suites](data/README.md) of 1,000-node directed graphs, and the main suite again at 10,000 nodes, and at 50,000 nodes up to a mixing of 0.6 | six [real networks](data/README.md)
 - **Results:** 46 tables and nine figures across both papers, rebuilt from [`runs/`](runs/) and checked byte for byte ([Quick Start](#quick-start))
 - **Compute:** 172,197 core-hours of cluster jobs
-- **Deposit:** the manifest and per-run table of every sweep, the covers retained for every scored run, all ten realizations of the planted suites, and the scheduler logs @ [10.5281/zenodo.24541807](https://doi.org/10.5281/zenodo.24541807)
+- **Deposit:** the manifest and per-run table of every sweep, the covers retained for every scored run, every realization of the planted suites, and the scheduler logs @ [10.5281/zenodo.24541807](https://doi.org/10.5281/zenodo.24541807)
 
 ## Findings
 
-*Quality, Stability, and Selection* (**criteria**) tests the three criteria by which overlapping community detection is evaluated, on benchmark graphs whose correct cover is known.
+*Quality, Stability, and Selection* (the **criteria paper**) tests the three criteria used to evaluate overlapping community detection, on benchmark graphs with a known correct cover.
 
 - None of four quality measures could reliably rank covers of different granularity (Section 4).
 - Stability tracked accuracy only while communities were being recovered. It could stay high after detection failed, because a method that finds nothing can return the same structureless cover every time (Section 5).
@@ -43,12 +43,12 @@ Methods for detecting overlapping communities return covers, in which communitie
 
 </details>
 
-*Covers and Partitions* (**comparison**) compares seven overlapping methods with a partition baseline, Leiden, on the same directed graphs under one selection protocol, with accuracy measured chiefly by the Omega index.
+*Covers and Partitions* (the **comparison paper**) compares seven overlapping methods with a partition baseline, Leiden, on the same directed graphs under one selection protocol, with accuracy measured chiefly by the Omega index.
 
 - At 1,000 nodes and about 14 arcs per node, only OSLOM outscored the baseline on average over the graphs with planted overlap at low to moderate mixing (Section 5.1).
-- On the LFR benchmark, OSLOM's covers scored below the baseline once collapsed to one membership per node, so its advantage came from the memberships it added (Section 5.3).
+- On the Lancichinetti–Fortunato–Radicchi (LFR) benchmark, OSLOM's covers scored below the baseline once collapsed to one membership per node, so its advantage came from the memberships it added (Section 5.3).
 - The advantage persisted under a second generator and closed as overlapping nodes were given four and five memberships (Section 5.4).
-- OSLOM recovered fewer than half of the planted second memberships. What set its covers apart was the precision of the overlap they reported, not its amount (Section 5.5).
+- OSLOM recovered fewer than half of the planted second memberships. Its covers stood apart in the precision of the overlap they reported, not in its amount (Section 5.5).
 - With a third as many arcs per node, the baseline outscored all seven methods (Section 5.6).
 - At 50,000 nodes, OSLOM was overtaken by ego-splitting and was also the slowest method (Sections 5.9 and 8).
 - On two real directed networks scored against node metadata, the baseline scored highest under the Omega index (Section 6).
@@ -63,7 +63,7 @@ Overlapping community detection allows a node to belong to several communities, 
 
 </details>
 
-Every table and figure is a file in [`build/criteria/`](build/criteria/) or [`build/comparison/`](build/comparison/). `python -m coverchecks.report.criteria --list` prints each one with a line on what it reports, as does `python -m coverchecks.report.comparison --list`.
+Every table and figure is a file in [`build/criteria/`](build/criteria/) or [`build/comparison/`](build/comparison/). `python -m coverchecks.report.criteria --list` and `python -m coverchecks.report.comparison --list` print each one, with a line on its content.
 
 ## Quick Start
 
@@ -109,11 +109,11 @@ The protocol builds three ladders of rival covers from the planted one, and scor
 | Noise | A growing share of memberships reassigned at random. | Insensitivity to structure. |
 | Degenerate | One community, and all singletons. | An outright failure. |
 
-Each noise level is drawn 30 times, and a rise in the mean score counts only where it exceeds two standard errors. The cost is one call of the measure for each rung and each noise draw. The docstrings of [`coverchecks/validation.py`](coverchecks/validation.py) give the verdict's fields.
+Each noise level is drawn 30 times, and a rise in the mean score counts only where it exceeds two standard errors. The cost is one call of the measure for each rung and each noise draw. The comments in [`coverchecks/validation.py`](coverchecks/validation.py) give the verdict's fields.
 
 ### Omega Without Enumerating Pairs
 
-The usual computation of the Omega index holds a count for every pair of nodes that shares a community, so its memory grows with the square of the largest community. On a cover with a very large community that can be tens to hundreds of gigabytes. [`omega_index_by_moments`](coverchecks/metrics/omega_index.py) computes the same value from binomial moments of the nodes' membership sets (criteria paper, Section 3.3). Its cost depends on how many communities a node belongs to, not on their sizes.
+The usual computation of the Omega index holds a count for every pair of nodes that shares a community, so its memory grows with the square of the largest community. On a cover with a very large community, that memory can reach tens to hundreds of gigabytes. [`omega_index_by_moments`](coverchecks/metrics/omega_index.py) computes the same value from binomial moments of the nodes' membership sets (criteria paper, Section 3.3). Its cost depends on the number of communities per node, not on their sizes.
 
 ```python
 from coverchecks.metrics.omega_index import omega_index, omega_index_by_moments
@@ -133,47 +133,47 @@ The results can be reproduced at three levels. The first needs only this reposit
 
 **1. Every table and figure, using the results in the repository.** The two `--check` commands of the [Quick Start](#quick-start) do this. Using `--install` instead rewrites the tables and figures in `build/`.
 
-**2. Any result file, from the deposit.** The deposit ([10.5281/zenodo.24541807](https://doi.org/10.5281/zenodo.24541807)) is downloaded, checked, and restored into the clone with the commands listed in its README. Each archive restores into one folder of the clone, `runs/`, `data/`, or `logs/`. The covers need not be unpacked. Once `COVERCHECKS_DEPOSIT` points to the folder that holds the deposit, [`coverchecks.cover_store`](coverchecks/cover_store.py) reads each sweep's covers from its archive when they are needed, using the indices that the deposit keeps beside each archive.
+**2. Any result file, from the deposit.** The deposit ([10.5281/zenodo.24541807](https://doi.org/10.5281/zenodo.24541807)) is downloaded, checked, and restored into the clone with the commands listed in its README. Each archive restores into one folder of the clone, `runs/`, `data/`, or `logs/`. The covers need not be unpacked. [`coverchecks.cover_store`](coverchecks/cover_store.py) reads each sweep's covers from its archive when they are needed, using the indices kept beside each archive, and needs `zstd` on the path. It looks for the deposit in the folder set by `COVERCHECKS_DEPOSIT`, by default `~/Deposits/coverchecks`.
 
 ```sh
 export COVERCHECKS_DEPOSIT=/path/to/deposit # set COVERCHECKS_DEPOSIT
 ```
 
-[`coverchecks.report.sources.PRODUCERS`](coverchecks/report/sources/) maps every result file that a table or figure reads to the command that generates it. A reported number can be traced to its cover through the 12-character identifier of its parameter combination. The identifier is a hash of the parameter values alone, so it is the same however the grid was expanded and on whichever machine it ran. It is carried on the sweep's result row, appears in the job log, and names the retained cover file, `runs/<sweep>/covers/<identifier>.json`.
+[`coverchecks.report.sources.PRODUCERS`](coverchecks/report/sources/) maps every result file read by a table or figure to the command that generates it. A reported number can be traced to its cover through the 12-character identifier of its parameter combination. The identifier is a hash of the parameter values alone, so it is the same however the grid was expanded and on whichever machine it ran. It is carried on the sweep's result row, appears in the job log, and names the retained cover file, `runs/<sweep>/covers/<identifier>.json`.
 
 **3. The sweeps themselves, from the graphs.** This level needs the methods built ([Method Builds](#method-builds)), the planted suites from the deposit (`python scripts/fetch_suites.py`, [`data/README.md`](data/README.md)), the real networks ([`data/README.md`](data/README.md)), and a cluster. The jobs behind the two papers took 172,197 core-hours over 47,801 allocations, failed and timed-out jobs included. [`scripts/eval_compute_total.py`](scripts/eval_compute_total.py) computes the total from the scheduler's accounting table in the deposit's `logs.tar.gz`, and [`runs/compute_total.json`](runs/compute_total.json) records it by kind of job.
 
 - **The harness.** `python -m coverchecks.cluster` runs parameter sweeps using the [`research-helpers`](https://github.com/gpizzorno/research-helpers) package. Its guides to [one sweep](https://gpizzorno.github.io/research-helpers/guide/sweeps.html) and to [many sweeps through few arrays](https://gpizzorno.github.io/research-helpers/guide/queues.html) cover planning, sizing, resuming, and collecting.
 - **The configurations.** [`scripts/make_battery_configs.py`](scripts/make_battery_configs.py), [`make_oslom_configs.py`](scripts/make_oslom_configs.py), [`make_consensus_configs.py`](scripts/make_consensus_configs.py), and [`make_realdata_jobs.py`](scripts/make_realdata_jobs.py) write the configurations for each campaign.
-- **The job templates.** Those in [`scripts/slurm/`](scripts/slurm/) carry the module and partition names of the cluster they ran on (`python/3.12.5-fasrc01`, `shared`). On a different cluster, those two lines would need changing.
+- **The job templates.** Those in [`scripts/slurm/`](scripts/slurm/) carry the module, partition, and Conda environment names of the cluster they ran on (`python/3.12.5-fasrc01`, `shared`, `coverchecks`). On a different cluster, those three names would need changing.
 
 ### Method Builds
 
-The methods in the table below are third-party code that `pip` cannot install. Scripts are provided to build each of them. Except for [graph-tool](https://graph-tool.skewed.de), which has a [Conda](https://docs.conda.io/en/latest/) environment of its own, the builds are kept in a tools folder outside the package, by default `~/.local/share/coverchecks`, or wherever `$COVERCHECKS_TOOLS` points ([`coverchecks/tools.py`](coverchecks/tools.py)). The package's wrappers look for each build there, regardless of how the package was installed.
+The methods in the table below are third-party code not installable by `pip`. Scripts are provided to build each of them. Except for [graph-tool](https://graph-tool.skewed.de), which has a [Conda](https://docs.conda.io/en/latest/) environment of its own, the builds are kept in a tools folder outside the package, by default `~/.local/share/coverchecks`, or in the folder set by `$COVERCHECKS_TOOLS` ([`coverchecks/tools.py`](coverchecks/tools.py)). The package's wrappers look for each build there, regardless of how the package was installed.
 
 | Method | Needs | Built by |
 |---|---|---|
 | [OSLOM](https://oslom.org/) 2.5 | Its authors' archive, downloaded and checked against the SHA-256 in [`vendor/oslom/README.md`](vendor/oslom/README.md). | [`bash scripts/build_oslom.sh`](scripts/build_oslom.sh) |
-| CoDA | [SNAP](https://snap.stanford.edu/snap/)'s sources, vendored in [`vendor/coda/`](vendor/coda/), and a C++ compiler. | [`bash scripts/build_coda.sh`](scripts/build_coda.sh) |
+| CoDA | [SNAP](https://snap.stanford.edu/snap/)'s sources, vendored in [`vendor/coda/`](vendor/coda/), and GCC with OpenMP, selectable through `CXX`. | [`bash scripts/build_coda.sh`](scripts/build_coda.sh) |
 | DC-SBM | A Conda environment of its own, with [graph-tool](https://graph-tool.skewed.de/) 3.9. | [`bash scripts/build_graph_tool_env.sh`](scripts/build_graph_tool_env.sh) |
-| [WECAN](https://github.com/HaominLi7/WECAN) | R, and its authors' package, vendored in [`vendor/wecan/`](vendor/wecan/) ([`docs/wecan_setup.md`](docs/wecan_setup.md)). | [`bash scripts/build_wecan_rlib.sh`](scripts/build_wecan_rlib.sh) |
-| LinkCommunities (as reference check) | R, and the package [`linkcomm`](https://github.com/alextkalinka/linkcomm), vendored in [`vendor/linkcomm/`](vendor/linkcomm/). | [`bash scripts/build_linkcomm_rlib.sh`](scripts/build_linkcomm_rlib.sh) |
+| [WECAN](https://github.com/HaominLi7/WECAN) | R on macOS, and its authors' package, vendored in [`vendor/wecan/`](vendor/wecan/) ([`docs/wecan_setup.md`](docs/wecan_setup.md)). | [`bash scripts/build_wecan_rlib.sh`](scripts/build_wecan_rlib.sh) |
+| [`linkcomm`](https://github.com/alextkalinka/linkcomm), the R reference for LinkCommunities | R on macOS, or on Linux with the package's CRAN dependencies installed, and its sources, vendored in [`vendor/linkcomm/`](vendor/linkcomm/). | [`bash scripts/build_linkcomm_rlib.sh`](scripts/build_linkcomm_rlib.sh) |
 
-SLPA, ego-splitting, CD-DAWN, CPMd, and LinkCommunities are implemented in the package. Leiden and [Infomap](https://www.mapequation.org/infomap/) are installed by `pip`. The comparison paper's Appendix A records how each implementation was validated. In addition, [`vendor/lfr/`](vendor/lfr/) holds the reference LFR generator that [`scripts/eval_reference_lfr_ladders.py`](scripts/eval_reference_lfr_ladders.py) builds.
+SLPA, ego-splitting, CD-DAWN, CPMd, and LinkCommunities are implemented in the package. Leiden and [Infomap](https://www.mapequation.org/infomap/) are installed by `pip`. The comparison paper's Appendix A records how each implementation was validated. In addition, [`vendor/lfr/`](vendor/lfr/) holds the reference LFR generator, built by [`scripts/eval_reference_lfr_ladders.py`](scripts/eval_reference_lfr_ladders.py).
 
 ## Tests
 
 ```sh
-python -m pytest -n auto -q          # every test that doesn't need anything besides this repository
+python -m pytest -n auto -q          # every test needing nothing besides this repository
 python -m pytest -m oslom -q         # tests that need a built method: e.g. oslom, coda, wecan, or linkcomm (Method Builds)
 python -m pytest -m deposit -q       # needs the deposit's archives restored (Reproducing the Results)
 python -m pytest -m network -q       # needs the real networks downloaded (data/README.md)
 python -m pytest -m '' -n auto -q    # run all tests
 ```
 
-A test that needs a method build, the deposit, or a real network carries a marker, and runs only when that marker is selected. [`pyproject.toml`](pyproject.toml) lists the markers. Tests whose requirements are missing are skipped.
+A test that needs a method build, the deposit, or a real network carries a marker, and runs only when that marker is selected. [`pyproject.toml`](pyproject.toml) lists the markers. A test lacking its requirements is skipped.
 
-Continuous integration runs the linters, the type checker, the two checks of the tables and figures, and the tests.
+Continuous integration runs the linter, the type checker, the two checks of the tables and figures, and the tests.
 
 ## Repository Layout
 
@@ -182,33 +182,35 @@ coverchecks/    the package: methods, measures, sweep harness, tables and figure
 scripts/        the builders of the result files, the third-party methods, and the job templates
 tests/          the tests, including oracles for the published equations
 build/          the tables and figures typeset by both papers
-runs/           every result file that a table or figure reads
+runs/           every result file read by a table or figure
 data/           the planted suites' first realization and the weight samples
 configs/        the configurations read by the tests, and the cluster submission scripts
 vendor/         third-party sources, with their provenance and licences
 docs/           notes on scripts, wiki-topcats subsamples, WECAN's installation, and conventions
 ```
 
-The repository separates results from what is rendered from them. [`runs/`](runs/) holds the result files, and [`build/`](build/) holds the tables and figures written from them. The rest of the result data from each sweep is in the deposit.
+The repository separates the results from the tables and figures rendered from them. [`runs/`](runs/) holds the result files, and [`build/`](build/) holds the tables and figures written from them. The rest of the result data from each sweep is in the deposit.
+
+[`docs/scripts.md`](docs/scripts.md) lists every file in `scripts/` with a line on each, and [`docs/conventions.md`](docs/conventions.md) pairs the names kept by the code and the result files with the papers' terms.
 
 ### The Package
 
 | Module | Description |
 |---|---|
-| [`metrics`](coverchecks/metrics/) | The accuracy indices (Omega, also by binomial moments, NMI_max, and F1) and the quality measures (Q_ov, Q_dwo, Q_lr, and others). |
+| [`metrics`](coverchecks/metrics/) | The accuracy indices and the quality measures. The indices are the Omega index (also computed by binomial moments), the overlapping normalized mutual information NMI_max, and F1. The measures include overlapping modularity Q_ov, directed weighted overlapping modularity Q_dwo, and LinkRank modularity Q_lr. |
 | [`validation`](coverchecks/validation.py) | The criteria paper's validation protocol for a quality measure, `validate_measure`. |
-| [`diagnostics`](coverchecks/diagnostics.py) | The reference-free diagnostics on a graph without a reference cover: stability, cover shape, and the quality measures. |
+| [`diagnostics`](coverchecks/diagnostics.py) | The diagnostics on a graph without a reference cover: stability, cover shape, and the quality measures. |
 | [`methods`](coverchecks/methods/) | The methods: [`oslom`](coverchecks/methods/oslom.py), [`slpa`](coverchecks/methods/slpa.py), [`ego_splitting`](coverchecks/methods/ego_splitting.py), [`cd_dawn`](coverchecks/methods/cd_dawn.py), [`cpmd`](coverchecks/methods/cpmd.py), [`link_communities`](coverchecks/methods/link_communities.py), and [`coda`](coverchecks/methods/coda.py); the two partition controls, [`infomap_detector`](coverchecks/methods/infomap_detector.py) and [`dcsbm`](coverchecks/methods/dcsbm.py) ([`dcsbm_fit`](coverchecks/methods/dcsbm_fit.py) runs in graph-tool's interpreter); and [`wecan`](coverchecks/methods/wecan.py), through R. |
 | [`tools`](coverchecks/tools.py) | The folder for the methods' built binaries and R libraries, outside the package. |
 | [`consensus`](coverchecks/consensus.py) | Consensus clustering over repeated runs. |
 | [`scoring`](coverchecks/scoring.py) | The scores of one parameter combination across its seeds. |
-| [`weights`](coverchecks/weights.py) | The four forms in which a graph's edge weights are passed to a method: removed, as recorded, permuted, or set to a constant. |
+| [`weights`](coverchecks/weights.py) | The four forms of a graph's edge weights passed to a method: removed, as recorded, permuted, or set to a constant. |
 | [`werw`](coverchecks/werw.py) | WERW-Kpath, De Meo et al.'s scheme for weighting the edges of a graph before detection. |
 | [`hubs`](coverchecks/hubs.py) | Rules for placing a hub that connects many communities. |
 | [`mailcorpus`](coverchecks/mailcorpus.py) | The conversion of the Enron mail corpus into a directed, timestamped edge list. |
 | [`cover_store`](coverchecks/cover_store.py) | The lookup of a sweep's covers, in its run folder or in the deposit's archives. |
 | [`benchmarks`](coverchecks/benchmarks/) | The planted generators (`lfr`, `sbm`, `lfr_undirected`, `ring`), the *wiki-topcats* and *DBLP* subsamples, and the weight samples. |
-| [`datasets`](coverchecks/datasets.py) | The registry of named datasets, with every graph that a sweep, script, or test loads by name and how to obtain any that is missing. |
+| [`datasets`](coverchecks/datasets.py) | The registry of named datasets, with every graph loaded by name by a sweep, script, or test, and the command that obtains any graph missing. |
 | [`cluster`](coverchecks/cluster/) | The sweep harness (`python -m coverchecks.cluster`): grids, method dispatch, and aggregation, run through the sweep orchestration of research-helpers (the job runner, queues, and collection). |
 | [`report`](coverchecks/report/) | The tables and figures: [`sources`](coverchecks/report/sources/), the only code that opens a result file; [`criteria`](coverchecks/report/criteria/) and [`comparison`](coverchecks/report/comparison/), each paper's tables and figures; and [`common`](coverchecks/report/common.py), shared code between the two. |
 
@@ -223,7 +225,7 @@ The repository separates results from what is rendered from them. [`runs/`](runs
 
 ## Citation
 
-Cite the papers for their findings, this repository for the code, and the deposit for the data. [`CITATION.cff`](CITATION.cff) gives all three.
+[`CITATION.cff`](CITATION.cff) gives a citation for each part of the work: the papers, for their findings; this repository, for the code; and the deposit, for the data.
 
 ```bibtex
 @misc{pizzorno_quality_stability_selection,
