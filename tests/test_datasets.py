@@ -113,6 +113,20 @@ def test_a_missing_wikitopcats_subsample_gives_the_command_that_builds_the_paper
         load_dataset('wikitopcats:sub00', tmp_path)
 
 
+def test_a_missing_advogato_export_is_fetched_from_its_archived_copy(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match=r'curl -sL --compressed .*web\.archive\.org/web/20260227133427id_/'):
+        load_dataset('advogato', tmp_path)
+
+
+def test_an_advogato_export_other_than_the_papers_is_refused(tmp_path: Path) -> None:
+    """Netzschleuder replaced the export, so a fresh download is a different graph, which the loader refuses."""
+    folder = tmp_path / 'advogato'
+    folder.mkdir()
+    (folder / 'edges.csv').write_text('# source, target, level, weight\n0,1,Journeyer,0.8\n')
+    with pytest.raises(ValueError, match='not the export read by the papers'):
+        load_dataset('advogato', tmp_path)
+
+
 def test_a_large_suite_loads_from_its_own_directory(tmp_path) -> None:
     """`lfr-large:` reads `data/lfr-large`, which git ignores, and never `data/lfr-benchmarks`."""
     from coverchecks.benchmarks import LFR_LARGE_DIR, generate_lfr  # noqa: PLC0415

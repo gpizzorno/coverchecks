@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -32,20 +33,52 @@ def _from_edge_csv(path: Path, source: str = 'source', target: str = 'target') -
     return graph
 
 
+# the SHA-256 of `edges.csv` in the Netzschleuder export read by the papers, which Netzschleuder has since replaced
+# with a later snapshot
+ADVOGATO_EDGES_SHA256 = 'a7522f659331decb987d3fbca5bbc5bf8b86b814c26407eb36f65e71cd5d4aa6'
+# the Wayback Machine's capture of that export
+ADVOGATO_URL = (
+    'https://web.archive.org/web/20260227133427id_/https://networks.skewed.de/net/advogato/files/advogato.csv.zip'
+)
+
+
+def _advogato_fetch(folder: Path) -> str:
+    """Return the commands that download the export read by the papers into `folder`."""
+    return (
+        f'  mkdir -p {folder} && cd {folder}\n'
+        f'  curl -sL --compressed -o advogato.csv.zip "{ADVOGATO_URL}"\n'
+        '  unzip -o advogato.csv.zip'
+    )
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open('rb') as handle:
+        for block in iter(lambda: handle.read(1 << 20), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def _advogato(data_dir: Path, _options: dict[str, Any]) -> nx.DiGraph:
     """Load the Advogato trust network, keeping its declared-trust edge weights.
 
     A weight is a declared trust level (0.6, 0.8, or 1.0 in the export), not a count.
+
+    Raises:
+        FileNotFoundError: if the export has not been downloaded.
+        ValueError: if `edges.csv` is not the export read by the papers.
+
     """
     path = data_dir / 'advogato' / 'edges.csv'
     if not path.exists():
-        msg = (
-            f'{path} not found. Download it once:\n'
-            '  mkdir -p data/advogato && cd data/advogato\n'
-            '  curl -O https://networks.skewed.de/net/advogato/files/advogato.csv.zip\n'
-            '  unzip -o advogato.csv.zip'
-        )
+        msg = f'{path} not found. Download it once:\n{_advogato_fetch(path.parent)}'
         raise FileNotFoundError(msg)
+    if _sha256(path) != ADVOGATO_EDGES_SHA256:
+        msg = (
+            f'{path} is not the export read by the papers. Netzschleuder now serves a later snapshot of Advogato, '
+            f"and the papers' export is kept by the Wayback Machine:\n{_advogato_fetch(path.parent)}"
+        )
+        raise ValueError(msg)
     frame = _read_edge_table(path)
     graph = nx.DiGraph()
     for u, v, w in zip(frame['source'], frame['target'], frame['weight'], strict=True):
