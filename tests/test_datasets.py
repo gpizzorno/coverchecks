@@ -103,6 +103,16 @@ def test_a_missing_snap_email_enron_says_how_to_fetch_it(tmp_path) -> None:
         load_dataset('email-enron-snap', tmp_path)
 
 
+def test_a_missing_email_eu_core_says_how_to_download_it(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match=r'curl -L https://snap\.stanford\.edu/data/\$f\.txt\.gz'):
+        load_dataset('email-eu-core', tmp_path)
+
+
+def test_a_missing_wikitopcats_subsample_gives_the_command_that_builds_the_papers_subsamples(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match='--n 5 --extend 20'):
+        load_dataset('wikitopcats:sub00', tmp_path)
+
+
 def test_a_large_suite_loads_from_its_own_directory(tmp_path) -> None:
     """`lfr-large:` reads `data/lfr-large`, which git ignores, and never `data/lfr-benchmarks`."""
     from coverchecks.benchmarks import LFR_LARGE_DIR, generate_lfr  # noqa: PLC0415

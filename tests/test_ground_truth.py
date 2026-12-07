@@ -243,10 +243,12 @@ def test_the_email_eu_core_reference_cover_keeps_only_the_nodes_of_the_edge_list
     (folder / EMAIL_EU_LABELS).unlink()
     with pytest.raises(FileNotFoundError, match='no reference cover'):
         load_ground_truth('email-eu-core', tmp_path)
+    with pytest.raises(FileNotFoundError, match=r'email-Eu-core-department-labels; do curl -L'):
+        load_ground_truth('email-eu-core', tmp_path)
 
 
 def test_missing_subsample_raises_with_a_build_hint(tmp_path) -> None:
-    with pytest.raises(FileNotFoundError, match='build_wikitopcats'):
+    with pytest.raises(FileNotFoundError, match=r'build_wikitopcats\.py --data-dir .* --n 5 --extend 20'):
         load_ground_truth('wikitopcats:nonexistent', tmp_path)
 
 

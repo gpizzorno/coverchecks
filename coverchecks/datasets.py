@@ -126,8 +126,21 @@ def _email_enron_snap(data_dir: Path, _options: dict[str, Any]) -> nx.DiGraph:
     return graph
 
 
+def _email_eu_core_fetch(folder: Path) -> str:
+    """Return the commands that download the edge list and department labels of `email-eu-core` into `folder`."""
+    return (
+        f'  mkdir -p {folder} && cd {folder}\n'
+        '  for f in email-Eu-core email-Eu-core-department-labels; '
+        'do curl -L https://snap.stanford.edu/data/$f.txt.gz | gunzip > $f.txt; done'
+    )
+
+
 def _email_eu_core(data_dir: Path, _options: dict[str, Any]) -> nx.DiGraph:
-    return _from_whitespace_edgelist(data_dir / 'email-eu-core' / 'email-Eu-core.txt')
+    path = data_dir / 'email-eu-core' / 'email-Eu-core.txt'
+    if not path.exists():
+        msg = f'{path} not found. Download it once:\n{_email_eu_core_fetch(path.parent)}'
+        raise FileNotFoundError(msg)
+    return _from_whitespace_edgelist(path)
 
 
 # SNAP's department label of each `email-eu-core` member
@@ -151,7 +164,8 @@ def _email_eu_core_truth(data_dir: str | Path) -> dict[int, list[int]]:
     if not path.exists():
         msg = (
             f'{path} not found. It ships with the SNAP edge list. Without it this dataset has no '
-            'reference cover and must be read with the no-ground-truth diagnostics instead.'
+            'reference cover and must be read with the no-ground-truth diagnostics instead. Download both files '
+            f'once:\n{_email_eu_core_fetch(path.parent)}'
         )
         raise FileNotFoundError(msg)
     truth: dict[int, list[int]] = {}
@@ -168,6 +182,8 @@ def _email_eu_core_truth(data_dir: str | Path) -> dict[int, list[int]]:
 
 
 SUBSAMPLE_DIR = 'wiki-topcats-subsamples'
+# the command that builds the 25 subsamples read by the papers (data/README.md)
+_WIKITOPCATS_BUILD = '  python scripts/build_wikitopcats.py --data-dir {data_dir} --n 5 --extend 20'
 
 
 def load_wikitopcats_subsample(data_dir: str | Path, stem: str) -> nx.DiGraph:
@@ -179,7 +195,7 @@ def load_wikitopcats_subsample(data_dir: str | Path, stem: str) -> nx.DiGraph:
         available = sorted(p.name for p in (Path(data_dir) / SUBSAMPLE_DIR).glob('*.json.gz')) or ['<none>']
         msg = (
             f'{path} not found. Build subsamples first:\n'
-            f'  python scripts/build_wikitopcats.py --data-dir {data_dir}\n'
+            f'{_WIKITOPCATS_BUILD.format(data_dir=data_dir)}\n'
             f'Available: {", ".join(available)}'
         )
         raise FileNotFoundError(msg)
@@ -284,7 +300,7 @@ def load_ground_truth(
     stem = name.removeprefix('wikitopcats:')
     path = Path(data_dir) / SUBSAMPLE_DIR / f'{stem}.json.gz'
     if not path.exists():
-        msg = f'{path} not found; build subsamples with scripts/build_wikitopcats.py'
+        msg = f'{path} not found. Build subsamples first:\n{_WIKITOPCATS_BUILD.format(data_dir=data_dir)}'
         raise FileNotFoundError(msg)
     return load_subsample(path).ground_truth
 
