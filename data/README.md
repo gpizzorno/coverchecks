@@ -6,7 +6,7 @@ This folder holds the planted benchmark suites, first realization only, and thre
 |---|---|---|
 | `lfr-benchmarks/`, `sbm-benchmarks/` | the planted suites at 1,000 nodes, and the runtime comparison's size ladder | repository (first realization) and the deposit (every realization) |
 | `weight-samples/` | the edge-weight multisets of *Advogato* and the two *Enron* graphs | repository |
-| `lfr-large/` | the 10,000-node and 50,000-node suites | the deposit |
+| `lfr-large/` | the 10,000-node and 50,000-node suites, and the runtime ladder's larger graphs: 100,000 to 500,000 nodes (`scale_`), and three densities at 10,000 and 50,000 nodes (`scale_k10_`, `scale_k30_`, `scale_k60_`) | the deposit |
 | `email-eu-core/`, `wiki-topcats/`, `DBLP/`, `advogato/`, `enron/`, `email-enron-snap/` | the real networks | their publishers (below) |
 | `wiki-topcats-subsamples/`, `dblp-subsamples/`, `dblp-k60x10d/`, and the two DBLP folders' `-partition/` copies | subsamples of two of them | built by this repository's scripts |
 
@@ -40,7 +40,7 @@ python scripts/fetch_suites.py           # 0.68 GB, or name one archive; --list 
 
 ## Real Networks
 
-All six are public, and none is redistributed in this repository. Each loader reports the command that obtains its network when the files are absent. The DBLP subsamples are built by the commands below rather than loaded by name.
+All six are public, and none is redistributed in this repository. Each loader reports the command that obtains its network when the files are absent. The DBLP subsamples are built by the commands below rather than loaded by name. [`real_networks.sha256`](real_networks.sha256) records the SHA-256 of every file fetched by the commands below, as read by the papers, so a download can be checked with `cd data && shasum -a 256 -c --ignore-missing real_networks.sha256`. `python -m pytest -m network` checks the files and the graphs built from them.
 
 | Dataset | Papers | Reference Cover | Source |
 |---|---|---|---|
@@ -93,12 +93,13 @@ The criteria paper reports the five subsamples of `data/dblp-subsamples`, and th
 
 ```sh
 mkdir -p data/advogato && cd data/advogato
-curl -O https://networks.skewed.de/net/advogato/files/advogato.csv.zip   
-# SHA-256 4c2fad93f1d02585300febb48f22a133115c5b96a9324aefeaf43283ffbb64e6
+# the export read by the papers, kept by the Wayback Machine, since Netzschleuder now serves a later snapshot
+curl -sL --compressed -o advogato.csv.zip "https://web.archive.org/web/20260227133427id_/https://networks.skewed.de/net/advogato/files/advogato.csv.zip"
+echo "4c2fad93f1d02585300febb48f22a133115c5b96a9324aefeaf43283ffbb64e6  advogato.csv.zip" | shasum -a 256 -c
 unzip -o advogato.csv.zip
 ```
 
-The papers report the graph as loaded, not the graph described by the Netzschleuder catalogue. The catalogue lists 6,541 nodes, 51,127 edges, and four trust levels. The export holds three trust levels (0.6, 0.8, and 1.0), 3,992 self-loops, and 1,386 nodes absent from every edge, so the graph as loaded has 5,155 nodes and 47,135 edges. Its weights are declared levels, not counts.
+The papers report the graph as loaded from this export, not the graph described by the Netzschleuder catalogue. The catalogue listed 6,541 nodes, 51,127 edges, and four trust levels. Netzschleuder now serves a later snapshot (14,008 nodes and 56,461 edges), which the loader refuses. The export holds three trust levels (0.6, 0.8, and 1.0) and 3,992 self-loops, and 1,386 of its nodes are in no edge once the self-loops are dropped, so the graph as loaded has 5,155 nodes and 47,135 edges. Its weights are declared levels, not counts.
 
 **Enron.** The correspondence network of the Enron email corpus released by CMU (Klimt and Yang 2004), built from the corpus by this repository's script. The CMU archive, `enron_mail_20150507.tar.gz`, is 443,254,787 bytes, with SHA-256 `b3da1b3fe0369ec3140bb4fbce94702c33b7da810ec15d718b3fadf5cd748ca7`.
 
@@ -110,7 +111,7 @@ tar -xzf enron_mail_20150507.tar.gz
 cd ../.. && python scripts/build_enron.py
 ```
 
-The script counts each delivered message once. The corpus holds 517,401 files but only 240,359 distinct messages, because a message appears in its sender's and in every recipient custodian's mailbox, and every file carries its own `Message-ID`. Messages are therefore matched on sender, recipients, send time, and subject, never on that header. Those dated outside 1998 to 2002 are dropped and counted. Address aliases are not merged. If present, a custodian table from the [EnronData.org](https://enrondata.org/en/latest/) project, `data/enron/custodians.tsv`, adds job titles to the node table. The titles are ranks, not communities, so neither paper uses them as a reference. The *internal* network, which keeps only `@enron.com` addresses, is taken from the same files at load time (`load_dataset('enron', ..., {'internal_only': True})`).
+The script counts each delivered message once. The corpus holds 517,401 files, each with its own `Message-ID`, and a message appears in its sender's and in every recipient custodian's mailbox. Messages are therefore matched on sender, recipients, send time, and subject, never on that header. Of the 489,801 files left after the messages without a recipient, a usable sender, or a date from 1998 to 2002 are dropped, 249,442 are copies of a message already read, so 240,359 messages are kept. Address aliases are not merged. If present, a custodian table from the [EnronData.org](https://enrondata.org/en/latest/) project, `data/enron/custodians.tsv`, adds job titles to the node table. The titles are ranks, not communities, so neither paper uses them as a reference. The *internal* network, which keeps only `@enron.com` addresses, is taken from the same files at load time (`load_dataset('enron', ..., {'internal_only': True})`).
 
 The corpus is the real correspondence of identifiable people. It has been public for over 20 years and is a standard research corpus. Nothing in this repository or in the deposit holds message text, and the covers of the Enron networks name nodes by address, like the graph.
 
