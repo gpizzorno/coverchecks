@@ -294,7 +294,8 @@ def test_copies_with_different_message_ids_are_still_deduplicated(tmp_path: Path
 
     assert len(edges) == 1, 'the two copies should collapse into one delivery'
     assert stats.duplicate == 1
-    assert stats.distinct_message_ids == 1
+    # two identifiers for one message
+    assert stats.distinct_message_ids == 2
 
 
 def test_two_genuine_messages_to_the_same_people_at_once_are_kept(tmp_path: Path) -> None:

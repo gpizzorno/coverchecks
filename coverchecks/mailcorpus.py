@@ -205,6 +205,8 @@ def parse_maildir(
         if not message_id:
             stats.no_message_id += 1
             continue
+        # counted over every file, to show that the corpus gives each copy of a message an identifier of its own
+        seen_ids.add(message_id)
 
         screened = _screen_message(message, stats, min_year, max_year, max_recipients)
         if screened is None:
@@ -222,7 +224,6 @@ def parse_maildir(
             stats.duplicate += 1
             continue
         seen_content.add(content_key)
-        seen_ids.add(message_id)
 
         stats.messages_kept += 1
         edges.extend(MailEdge(sender, target, timestamp, message_id) for target in targets)
