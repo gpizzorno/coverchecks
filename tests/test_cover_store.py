@@ -61,6 +61,26 @@ def test_a_sweep_without_loose_covers_is_read_from_the_archive_its_list_names(de
         cover_store.cover_file(run_dir, 'c2')
 
 
+def test_an_archive_reached_through_a_link_is_read(deposit: Path, tmp_path: Path) -> None:
+    """The zstd program skips a symbolic link, so the store gives it the file the link points to."""
+    elsewhere = tmp_path / 'elsewhere'
+    elsewhere.mkdir()
+    cover = {'0': [1, 2]}
+    _archive(elsewhere, 'covers_aa', {'sweep_a': {'c1': cover}})
+    for suffix in ('.tar.zst', '.list'):
+        (deposit / f'covers_aa{suffix}').symlink_to(elsewhere / f'covers_aa{suffix}')
+    run_dir = _run_dir(tmp_path, 'sweep_a')
+    assert json.loads(cover_store.cover_file(run_dir, 'c1').read_text()) == cover
+
+
+def test_an_unreadable_archive_is_named(deposit: Path, tmp_path: Path) -> None:
+    (deposit / 'covers_aa.tar.zst').write_bytes(b'not a zstd frame')
+    (deposit / 'covers_aa.list').write_text('sweep_a/covers\n')
+    run_dir = _run_dir(tmp_path, 'sweep_a')
+    with pytest.raises(OSError, match=r'zstd failed reading .*covers_aa\.tar\.zst'):
+        cover_store.cover_file(run_dir, 'c1')
+
+
 def test_loose_covers_are_read_unless_the_deposit_is_asked_for(
     deposit: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
