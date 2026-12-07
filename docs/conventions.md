@@ -1,6 +1,6 @@
 # Naming Conventions
 
-The result files and the code keep the names used to produce the results, even though some differ from the terms ultimately used in the papers. The table below correlates both sets.
+The result files and the code keep the names used to produce the results, even though some differ from the terms ultimately used in the papers. The table pairs the two.
 
 | Code and results | Papers |
 |---|---|
@@ -11,12 +11,11 @@ The result files and the code keep the names used to produce the results, even t
 | `werw` | WERW-Kpath, De Meo et al.'s weighting scheme. |
 | `slparaw` | SLPA without its size-shaping stage, the unshaped configuration. |
 | `debris`, `debris_pct` | Very small communities (five members or fewer), and their share. |
-| `substantive`, `k_above_floor` | Communities above the size floor (20 members). |
+| `substantive`, `k_above_floor` | Communities of at least 20 members, the size floor. |
 | `realisation`, `realised_mu` | A realization, and the realized mixing parameter. |
 | `battery`: `weighted_battery`, `realistic_battery` | The reference-free diagnostics on the weighted planted suite, and on the real-weight suite. |
 | `channel`, `weight_mu` | The edge weights, and the parameter that sets how far they favour within-community edges. |
 | `cd_dawn_program.json` | The comparison with CD-DAWN's binary. |
-| Run-folder prefixes (`wbat_`, `pext_`, …) | The sweeps of one design ([`data/README.md`](../data/README.md) names the planted families by prefix). |
+| Run-folder prefixes (`pext_`, `pinfn_`, …) | The sweeps of one design. |
 
-The two papers are the **criteria paper** and the **comparison paper** in the documents, and `criteria` and `comparison`
-in the code.
+The two papers are the **criteria paper** and the **comparison paper** in the documents, and `criteria` and `comparison` in the code.

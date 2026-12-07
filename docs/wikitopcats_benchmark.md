@@ -1,10 +1,10 @@
 # The wiki-topcats Subsamples
 
-This note describes the 25 subsamples of the *wiki-topcats* network on which the comparison paper scores its methods (Section 6). It covers the choice of the network, the sampling design, the subsamples themselves, the command that rebuilds them, and the aggregation and scoring of sweeps on them.
+This note describes the 25 subsamples of the *wiki-topcats* network used by the comparison paper to score its methods (Section 6). The criteria paper also read the first five. The note covers the choice of the network, the sampling design, the subsamples themselves, the command that rebuilds them, and the aggregation and scoring of sweeps on them.
 
 ## 1. The Network
 
-The comparison paper asks whether the ranking of methods found on planted graphs transfers to real networks. A real network for that test had to be directed, as the planted graphs are. It also had to carry a reference cover that overlaps, so that the memberships a method adds can be scored, and that is not derived from the graph's own structure. *wiki-topcats* (Yin et al. 2017) meets these conditions. Its arcs are Wikipedia's hyperlinks between articles, and its reference cover is the set of categories that editors assign to each article. The categories overlap, and they record what an article is about, not the links that a method reads. The network carries no edge weights.
+The comparison paper asks whether the ranking of methods found on planted graphs transfers to real networks. A real network for that test had to be directed, like the planted graphs. It also had to carry an overlapping reference cover, so that the memberships added by a method can be scored. That cover could not be derived from the graph's own structure. *wiki-topcats* (Yin et al. 2017) meets these conditions. Its arcs are Wikipedia's hyperlinks between articles, and its reference cover is the set of categories assigned to each article by its editors. The categories overlap, and they record an article's topic, not the links read by a method. The network carries no edge weights.
 
 The full network was measured from its source files.
 
@@ -24,9 +24,9 @@ The full network was measured from its source files.
 
 ## 2. Subsampling
 
-At 1.79 million nodes, the network is beyond the reach of most of the methods compared, so they were run on subsamples of it. The measurements above rule out two simpler ways of reducing the network. The largest categories are themselves too large, since one holds 418,223 articles. A uniform sample of articles is too sparse. A sample of 8,000 articles, the budget used below, is 0.45 percent of the network, so it would keep on average fewer than one of the 149 articles of a median category, and about 570 of the 28.5 million arcs.
+At 1.79 million nodes, the network is beyond the reach of most of the methods compared, so they were run on subsamples of it. The measurements above rule out two simpler ways of reducing the network. The largest categories are themselves too large, since one holds 418,223 articles. A uniform sample of articles is too sparse. A sample of 8,000 articles, the article budget of the snowball sampling below, is 0.45 percent of the network, so it would keep on average fewer than one of the 149 articles of a median category, and about 570 of the 28.5 million arcs.
 
-Each subsample was drawn instead by snowball sampling over categories. A seed category is drawn at random, and the category that shares the most articles with the pool is added repeatedly, until a budget of categories or of articles is reached. A subsample is therefore a topically coherent region of Wikipedia, with links between its communities. An arbitrary union of unrelated categories would have few such links, and would make detection trivially easy.
+Each subsample was drawn instead by snowball sampling over categories. A seed category is drawn at random to start a pool of categories, and the category sharing the most articles with the pool is added repeatedly, until a budget of categories or of articles is reached. A subsample is therefore a topically coherent region of Wikipedia, with links between its communities. An arbitrary union of unrelated categories would have few such links, and would make detection trivially easy.
 
 The algorithm (`coverchecks/benchmarks/wikitopcats.py`) has six steps:
 
@@ -71,11 +71,11 @@ The screen of step 4 is necessary because not every seed is usable. Some categor
 | `ext18` | United_Kingdom_labour_case_law | 6,742 | 28,535 | 60 | 21.9% | 1.28 | 27.2% |
 | `ext19` | Athletes_(track_and_field)_at_the_1995_Pan_American_Games | 3,814 | 9,070 | 60 | 43.9% | 1.78 | 43.0% |
 
-Overlap is the share of nodes in more than one category, and reciprocity is the share of arcs whose reverse is also present. The 20 `ext` subsamples continue the draw of the first five.
+Overlap is the share of nodes in more than one category, and reciprocity is the share of arcs with their reverse also present. The 20 `ext` subsamples continue the draw of the first five.
 
 No two of the 25 share a category, but they can share articles. Of the 300 pairs, 58 share more than four articles and two share more than 500. The pair that shares the most, `sub02` and `ext03`, has 2,376 articles in common, 71 percent of `ext03`. The 25 are therefore not independent graphs (the comparison paper, Sections 6.1 and 10.2).
 
-`runs/wikitopcats_screen.json` records every seed drawn, whether kept or discarded, and the articles that each pair shares. `scripts/record_wikitopcats_screen.py` replays the screen.
+`runs/wikitopcats_screen.json` records every seed drawn, whether kept or discarded, and the articles shared by each pair. `scripts/record_wikitopcats_screen.py` replays the screen.
 
 ## 4. Rebuilding the Subsamples
 
@@ -85,7 +85,7 @@ python scripts/build_wikitopcats.py --data-dir data --n 5 --extend 20
 # writes data/wiki-topcats-subsamples/sub00 ... sub04 and ext00 ... ext19 (.json.gz), index.json and ext_index.json
 ```
 
-The draw is seeded, so the command rebuilds the 25 subsamples above. Its options set the design of Section 2.
+The draw is seeded, so the command rebuilds the 25 subsamples of Section 3. Its options set the design of Section 2.
 
 | Option | Default | Effect |
 |---|---:|---|
@@ -120,11 +120,11 @@ A sweep reports two kinds of agreement under similar names.
 | `omega_mean`, `onmi_mean`, `ari_mean` | The covers of different seeds. | Stability |
 | `gt_omega_mean`, `gt_onmi_mean`, `gt_f1_mean` | Each seed's cover and the categories. | Accuracy |
 
-Accuracy is scored over all of a subsample's nodes, so a node that a method leaves out of every community counts against it. `gt_onmi` is NMI_max (McDaid et al. 2013), not the normalization of Lancichinetti et al. (2009), which does not reach zero for unrelated covers. On one subsample, the latter scored a single all-node community 0.5000 and a cover detected on the same graph 0.0171, whereas NMI_max scored the single community zero (the criteria paper, Section 3.3).
+Accuracy is scored over all of a subsample's nodes, so a node left out of every community counts against the method. `gt_onmi` is NMI_max (McDaid et al. 2013), not the normalization of Lancichinetti et al. (2009), which does not reach zero for unrelated covers. On one subsample, the latter scored a single all-node community 0.5000 and a cover detected on the same graph 0.0171, whereas NMI_max scored the single community zero (the criteria paper, Section 3.3).
 
 ## 6. Limitations
 
-- **Categories are not communities.** They form a topical taxonomy, and a category can be coherent in topic and diffuse in its links. This limits the score that any method can reach, so a comparison of methods on the same subsample is more informative than the value of a score.
+- **Categories are not communities.** They form a topical taxonomy, and a category can be coherent in topic and diffuse in its links. This limits the score within reach of any method, so a comparison of methods on the same subsample is more informative than the value of a score.
 - **The subsamples are a construction.** The snowball, the size band, and the screen are choices, and each changes the difficulty of the task. Section 4 lists the options so that they can be varied.
 - **The subsamples are coherent by design.** Snowball sampling yields one topical region, which is a harder task than an arbitrary union of categories and is not representative of Wikipedia as a whole.
 - **The subsamples are not independent.** No two share a category, but 58 of the 300 pairs share more than four articles (Section 3).
