@@ -1,14 +1,8 @@
-# Vendored linkcomm source
+# Vendored linkcomm Source
 
-`coverchecks/methods/link_communities.py` reimplements link communities (Ahn, Bagrow &
-Lehmann 2010) in the directed form of the R package `linkcomm` (Kalinka & Tomancak 2011), because the
-package's clustering cannot reach the planted suites at 10,000 nodes and above. The package is the
-reference the reimplementation is checked against (`tests/test_link_communities.py`,
-`scripts/check_link_communities.py`). It was archived on CRAN on 2025-07-10,
-but the only durable copy is the tarball itself.
+`coverchecks/methods/link_communities.py` reimplements link communities (Ahn, Bagrow, and Lehmann 2010) in the directed form of the R package `linkcomm` (Kalinka and Tomancak 2011), because the package's clustering cannot reach the planted suites at 10,000 nodes and above. The package is the reference for the reimplementation's checks (`tests/test_link_communities.py`, `scripts/check_link_communities.py`). It was archived on CRAN on 2025-07-10, and the tarball is its only durable copy.
 
-`scripts/build_linkcomm_rlib.sh` installs it from this tarball into `rlib/` in the tools folder,
-which the library WECAN uses, and writes `rlib/LINKCOMM_MANIFEST.json` there.
+`scripts/build_linkcomm_rlib.sh` installs it from this tarball into `rlib/` in the tools folder, the library used by WECAN, and writes `rlib/LINKCOMM_MANIFEST.json` there. Any missing CRAN dependency of the package (`igraph`, `RColorBrewer`, and `dynamicTreeCut`) is installed as a binary. R offers no binaries on Linux, so there the script runs only once those three are installed.
 
 | | |
 |---|---|
@@ -20,12 +14,6 @@ which the library WECAN uses, and writes `rlib/LINKCOMM_MANIFEST.json` there.
 | version | 1.0-15 |
 | licence | GPL (>= 2), as its `DESCRIPTION` states, with no copy in the archive (`COPYING` here is version 2's text) |
 
-The tarball is the authors' code, unmodified, under the GNU GPL (version 2 or later). The licence is stated 
-in its `DESCRIPTION` as `GPL (>= 2)`, but the tarball carries no copy of it, so `COPYING` beside it is the text
-of version 2, as R distributes it (`share/licenses/GPL-2`).
+The tarball is the authors' code, unmodified, under the GNU GPL (version 2 or later). The licence is stated in its `DESCRIPTION` as `GPL (>= 2)`, but the tarball carries no copy of it, so `COPYING` beside it is the text of version 2 distributed with R (`share/licenses/GPL-2`).
 
-The reimplementation takes the following from the code, rather than from the application note: `edge.duplicates`
-drops one arc of every reciprocated pair, by default and in directed mode, because the directed similarity cannot
-score two arcs on one pair; the partition density is Ahn et al.'s undirected formula; the main function drops 
-clusters of two links (`removetrivial`) while `newLinkCommsAt` keeps them; and the in-memory path, which the 
-reference runs with `hcmethod = 'single'` and a raised `edglim`, is limited by R's `hclust` to 65,536 links.
+The reimplementation takes the following from the code, rather than from the application note: `edge.duplicates` drops one arc of every reciprocated pair, by default and in directed mode, because the directed similarity cannot score two arcs on one pair; the partition density is Ahn et al.'s undirected formula; the main function drops clusters of two links (`removetrivial`) while `newLinkCommsAt` keeps them; and the in-memory path, run by the reference with `hcmethod = 'single'` and a raised `edglim`, is limited by R's `hclust` to 65,536 links.

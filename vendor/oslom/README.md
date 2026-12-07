@@ -1,9 +1,6 @@
 # OSLOM 2.5
 
-`coverchecks/methods/oslom.py` runs OSLOM through its authors' compiled binaries, `oslom_dir` and `oslom_undir`, as a subprocess,
-unmodified. `scripts/build_oslom.sh` builds them from the authors' distribution into `oslom2/` in the tools folder (`coverchecks/tools.py`). The
-distribution is not in this repository since it carries no licence. This file records which
-the archive used to generate the results in the papers, so that a copy obtained elsewhere can be checked.
+`coverchecks/methods/oslom.py` runs OSLOM through its authors' compiled binaries, `oslom_dir` and `oslom_undir`, as a subprocess, unmodified. `scripts/build_oslom.sh` builds them from the authors' distribution into `oslom2/` in the tools folder (`coverchecks/tools.py`). The distribution is not in this repository since it carries no licence. This file records the archive used to generate the results in the papers, so that a copy obtained elsewhere can be checked.
 
 | | |
 |---|---|
@@ -14,8 +11,7 @@ the archive used to generate the results in the papers, so that a copy obtained 
 | source | <https://oslom.org/code/OSLOM2.tar.gz> |
 | archived copy | <https://web.archive.org/web/2016/http://www.oslom.org/code/OSLOM2.tar.gz> |
 
-Both sources served this exact archive on 2026-11-21. The authors' site has not been updated in years, and the
-archive behind its URL has been replaced at least once without the version number changing.
+Both sources served this exact archive on 2026-11-21. The authors' site has not been updated in years, and the archive behind its URL has been replaced at least once without the version number changing.
 
 ```sh
 bash scripts/build_oslom.sh                                          # downloads from the source above
@@ -28,6 +24,4 @@ If a copy exists at `vendor/oslom/OSLOM2.tar.gz`, it is used instead of a downlo
 
 ## Licence
 
-The distribution carries no licence file. Its ReadMe asks that the OSLOM paper be cited (Lancichinetti, Radicchi,
-Ramasco and Fortunato 2011, *PLoS ONE* 6(4): e18961), and its note that the tools are free refers to the third-party
-programs it bundles.
+The distribution carries no licence file. Its ReadMe asks that the OSLOM paper be cited (Lancichinetti, Radicchi, Ramasco, and Fortunato 2011, *PLoS ONE* 6, no. 4, e18961), and its note that the tools are free refers to the third-party programs it bundles.

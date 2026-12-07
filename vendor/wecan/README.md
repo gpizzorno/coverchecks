@@ -1,8 +1,6 @@
 # WECAN and aLSEC
 
-`coverchecks/methods/wecan.py` drives its authors' R packages from GitHub. Their sources are kept here,
-pinned to a commit. `scripts/build_wecan_rlib.sh` rebuilds the library from these tarballs into `rlib/` in the tools
-folder (`coverchecks/tools.py`), per user and machine.
+`coverchecks/methods/wecan.py` drives the R package WECAN, which depends on a second, aLSEC. Both come from GitHub, and their sources are kept here, pinned to a commit. `scripts/build_wecan_rlib.sh` rebuilds the library from these tarballs into `rlib/` in the tools folder (`coverchecks/tools.py`), per user and machine.
 
 **WECAN** (Li and Sewell 2025)
 
@@ -28,7 +26,4 @@ folder (`coverchecks/tools.py`), per user and machine.
 | version | 0.1.0 |
 | licence | MIT (the archive carries `LICENSE`) |
 
-The installed-version table in `docs/wecan_setup.md` is the cross-check (WECAN 0.0.0.9000, aLSEC 0.1.0), and each build
-writes `rlib/MANIFEST.json` to record what it installed. The tarballs are the authors' code, unmodified. The two local
-changes the install needs, WECAN's MASS pin relaxed by one patch level and its C++ standard raised to C++17
-(`docs/wecan_setup.md`, Section 3), are applied by the build script at build time.
+The installed-version table in `docs/wecan_setup.md` is the cross-check (WECAN 0.0.0.9000, aLSEC 0.1.0), and each build writes `rlib/MANIFEST.json` to record what it installed. The tarballs are the authors' code, unmodified. The two local changes needed by the install, WECAN's MASS pin relaxed by one patch level and its C++ standard raised to C++17 (`docs/wecan_setup.md`, "Two Local Modifications"), are applied by the build script at build time.
